@@ -1,11 +1,11 @@
 /** Scores the reverse search. It never sees a label: it gets the table, the claimed number and at most the question.
  *
- *     node eval/reverse/measure.ts dev [recorded right decoys injected joint] [-v]
- *     node eval/reverse/measure.ts test --write
+ *     node eval/reverse/measure.ts dev [wtq numeric grouped right decoys injected joint speed gbdi] [--write] [-v]
+ *     node eval/reverse/measure.ts test gbdi --gbdi=<folder made by gbdi.py> --write
  */
 
-import { readFileSync, writeFileSync } from "node:fs";
-import { CANNOT_TELL as CANNOT, explain, explainSheet, toSheet, type Explanation, type SearchReport } from "../../engine/reverse/index.ts";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { CANNOT_TELL as CANNOT, explain, explainSheet, explainStream, toSheet, type Explanation, type SearchReport } from "../../engine/reverse/index.ts";
 import { readAsked } from "../../engine/reverse/asked.ts";
 import { readClaim } from "../../engine/reverse/claim.ts";
 import { Ledger } from "../../engine/reverse/ledger.ts";
@@ -19,20 +19,39 @@ interface Joint { id: string; table: string; split: string; cause: string; detai
 const [split, ...flags] = process.argv.slice(2), verbose = flags.includes("-v"), wanted = flags.filter((flag) => !flag.startsWith("-"));
 if (split !== "dev" && split !== "test") throw new Error("Name a split: dev or test.");
 const say = (text: string) => process.stdout.write(`${text}\n`);
-const BUDGET = 5000;
+// No limit: a search cut short by a busy machine would score the machine. The speed section says how long it takes.
+const BUDGET = 3600000;
 const cpu = () => { const { user, system } = process.cpuUsage(); return (user + system) / 1000; };
 const share = (hits: number, n: number) => ({ hits, n, rate: hits / Math.max(n, 1), interval: wilson(hits, n) });
-const out: Record<string, unknown> = {};
-const section = (name: string, run: () => unknown) => { if (!wanted.length || wanted.includes(name)) out[name] = run(); };
+/** Saved as soon as a section is done, so the parts can run as separate short jobs. */
+function section(name: string, run: () => unknown) {
+  if (wanted.length && !wanted.includes(name)) return;
+  const result = run(), file = `${here}results.json`;
+  if (!flags.includes("--write")) return;
+  const known = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) as Record<string, object> : {};
+  known[split] = { ...known[split], [name]: result };
+  writeFileSync(file, `${JSON.stringify(known, (_, value) => (typeof value === "number" && !Number.isInteger(value) ? Number(value.toPrecision(4)) : value), 1)}\n`);
+}
 
 /** The first call compiles the code. Nobody's second question pays for that. */
 for (const item of cases.right.slice(0, 40)) explain({ table: tableOf(item.table), claimed: item.truth, budgetMs: BUDGET });
 
+/** The engines often give the same wrong value to the same question. That is one search. */
+const answered = new Map<string, { report: SearchReport; cpu: number; wall: number }>();
+function search(key: string, request: Parameters<typeof explain>[0]) {
+  let known = answered.get(key);
+  if (!known) {
+    const wall = performance.now(), busy = cpu(), report = explain(request);
+    answered.set(key, (known = { report, cpu: cpu() - busy, wall: performance.now() - wall }));
+  }
+  return known;
+}
+
 interface Tally { n: number; top1: number; top3: number; found: number; said: number; saidRight: number; cpu: number[]; wall: number[]; misses: object[] }
 const tally = (): Tally => ({ n: 0, top1: 0, top3: 0, found: 0, said: 0, saidRight: 0, cpu: [], wall: [], misses: [] });
 function score(into: Tally, id: string, request: Parameters<typeof explain>[0], right: (one: Explanation) => boolean, more: object) {
-  const wall = performance.now(), busy = cpu(), report = explain(request);
-  into.cpu.push(cpu() - busy); into.wall.push(performance.now() - wall);
+  const one = search(`${id}|${request.question ?? ""}|${String(request.claimed)}`, request), { report } = one;
+  into.cpu.push(one.cpu); into.wall.push(one.wall);
   const at = report.explanations.findIndex(right);
   into.n++;
   if (at === 0) into.top1++;
@@ -51,13 +70,12 @@ const showMisses = (t: Tally) => { if (verbose) for (const miss of t.misses) say
 
 const WORDING = { none: () => "", verbatim: (item: Case) => item.question, documented: plainly };
 
-section("recorded", () => Object.fromEntries((["wtq", "numeric", "grouped"] as const).flatMap((set) => {
+for (const set of ["wtq", "numeric", "grouped"] as const) {
   const list = cases.wrong.filter((item) => item.split === split && item.set === set);
-  if (!list.length) return [];
-  return [[set, Object.fromEntries(Object.entries(WORDING).flatMap(([wording, ask]) => {
+  if (list.length) section(set, () => Object.fromEntries(Object.entries(WORDING).flatMap(([wording, ask]) => {
     // The questions for these tables were written in the documented wording to begin with.
     if (set !== "wtq" && wording === "verbatim") return [];
-    const all = tally(), byCause = new Map<string, Tally>();
+    const all = tally(), byCause = new Map<string, Tally>(), apart = new Map<string, boolean>();
     for (const item of list) {
       const cause = item.cause.join("+"), one = byCause.get(cause) ?? tally();
       byCause.set(cause, one);
@@ -66,12 +84,15 @@ section("recorded", () => Object.fromEntries((["wtq", "numeric", "grouped"] as c
       score(all, item.id, request, (explanation) => isCause(item, explanation), { engine: item.engine, op: item.op, truth: item.truth, cause });
       one.n++;
       if (all.misses.length === before) one.top1++;
+      apart.set(`${item.id}|${item.claimed}`, all.misses.length === before);
     }
     line(`${set}, ${wording}`, all);
+    const distinct = share([...apart.values()].filter(Boolean).length, apart.size);
+    say(`    counting each question and wrong value once: ${rate(distinct.hits, distinct.n)}`);
     showMisses(all);
-    return [[wording, { ...summary(all), byCause: Object.fromEntries([...byCause].map(([cause, t]) => [cause, share(t.top1, t.n)])), tables: new Set(list.map((item) => item.table)).size }]];
-  }))]];
-})));
+    return [[wording, { ...summary(all), distinctTop1: distinct, byCause: Object.fromEntries([...byCause].map(([cause, t]) => [cause, share(t.top1, t.n)])), tables: new Set(list.map((item) => item.table)).size }]];
+  })));
+}
 
 /** A right answer as it would be written down: long averages to two places. */
 const figure = ({ truth }: Case) => (/\.\d{4}/.test(truth) ? Number(truth.replace("...", "")).toFixed(2) : truth);
@@ -201,10 +222,59 @@ section("joint", () => {
   return { ...result, decoys: levels };
 });
 
-if (flags.includes("--write")) {
-  const file = `${here}results.json`;
-  let known: Record<string, unknown> = {};
-  try { known = JSON.parse(readFileSync(file, "utf8")); } catch { /* the first run */ }
-  known[split] = { ...(known[split] as object), ...out };
-  writeFileSync(file, `${JSON.stringify(known, (_, value) => (typeof value === "number" && !Number.isInteger(value) ? Number(value.toPrecision(4)) : value), 1)}\n`);
-}
+// Processor time, because this ran on a busy machine. Building the sheet is included.
+section("speed", () => {
+  const timed = (table: { columns: string[]; rows: string[][] }, claimed: string) => {
+    const start = cpu(), steps = explainStream({ sheet: toSheet(table), claimed, budgetMs: 600000 });
+    let step = steps.next();
+    const early = cpu() - start;
+    let found = step.value.explanations.length ? early : NaN;
+    while (!step.done) { step = steps.next(); if (Number.isNaN(found) && step.value.explanations.length) found = cpu() - start; }
+    return { rows: table.rows.length, columns: table.columns.length, searched: step.value.searched, foundMs: found, doneMs: cpu() - start };
+  };
+  const typical: ReturnType<typeof timed>[] = [], large: Record<string, object> = {};
+  // The time hardly depends on the number, so every table of this size can take part, question or not.
+  for (const name of readdirSync(`${here}../inputs/wtq/tables`).sort()) {
+    const table = tableOf(`wtq/tables/${name}`);
+    if (table.rows.length >= 100 && table.rows.length <= 600) typical.push(timed(table, "1234"));
+  }
+  for (const item of cases.wrong) if (item.set !== "wtq" && !large[item.table]) large[item.table] = timed(tableOf(item.table), item.claimed);
+  const rows = Array.from({ length: 100000 }, (_, at) => [`R${at}`, `G${at % 37}`, String((at * 7919) % 10007), ((at * 104729) % 9973 / 100).toFixed(2), String(2000 + (at % 20))]);
+  large["made up, 100,000 rows"] = timed({ columns: ["Id", "Group", "Units", "Cost", "Year"], rows }, String(rows.reduce((sum, row) => sum + Number(row[2]), 0)));
+  const times = typical.map(({ doneMs }) => doneMs);
+  say(`tables of 100 to 600 rows: ${typical.length}, processor time ${quantile(times, 0.5).toFixed(0)} ms median, ${quantile(times, 0.95).toFixed(0)} p95, ${Math.max(...times).toFixed(0)} most`);
+  for (const [name, one] of Object.entries(large)) say(`    ${name} ${JSON.stringify(one)}`);
+  return { tables: typical.length, medianMs: quantile(times, 0.5), p95Ms: quantile(times, 0.95), mostMs: Math.max(...times), large };
+});
+
+// Answers from language models that were wrong, with no cause on record. There is nothing to score but how often the
+// search answers at all, next to how often it answers for a number with nothing behind it.
+const folder = flags.find((flag) => flag.startsWith("--gbdi="))?.slice(7);
+if (folder) section("gbdi", () => {
+  type Answer = { table: string; claimed: string; correct: boolean; runs: number };
+  const answers: Answer[] = JSON.parse(readFileSync(`${folder}/answers.json`, "utf8")), result: Record<string, object> = {};
+  for (const correct of [false, true]) {
+    const list = answers.filter((item) => item.correct === correct), times: number[] = [], named: Record<string, number> = {}, examples: object[] = [];
+    let said = 0, slip = 0, none = 0, tried = 0, lucky = 0;
+    for (const item of list) {
+      const table = JSON.parse(readFileSync(`${folder}/tables/${item.table}`, "utf8")) as { columns: string[]; rows: string[][]; answer: string; question: string };
+      const request = { table: { columns: table.columns, rows: table.rows }, budgetMs: BUDGET }, busy = cpu();
+      const report = explain({ ...request, claimed: item.claimed }), [one] = report.explanations;
+      times.push(cpu() - busy);
+      if (!one) none++;
+      if (!report.reason) {
+        said++;
+        if (one.mistake) slip++;
+        named[one.mistake ?? "no slip"] = (named[one.mistake ?? "no slip"] ?? 0) + 1;
+        if (one.chance < 0.001) examples.push({ table: item.table, truth: table.answer, claimed: item.claimed, best: best(report) });
+      }
+      for (const claimed of decoysOf({ truth: item.claimed } as Case, 1, hash(item.table + item.claimed))) { tried++; if (!explain({ ...request, claimed }).reason) lucky++; }
+    }
+    const name = correct ? "right" : "wrong";
+    say(`language models, ${name}: answered ${rate(said, list.length)}  named a slip ${rate(slip, list.length)}  nothing found ${rate(none, list.length)}  decoys answered ${rate(lucky, tried)}  cpu ${quantile(times, 0.5).toFixed(1)} / ${quantile(times, 0.95).toFixed(1)} ms`);
+    say(`    ${JSON.stringify(named)}`);
+    if (verbose) for (const one of examples) say(`    ${JSON.stringify(one)}`);
+    result[name] = { answered: share(said, list.length), namedSlip: share(slip, list.length), nothingFound: share(none, list.length), decoysAnswered: share(lucky, tried), slips: named, cpuMs: { median: quantile(times, 0.5), p95: quantile(times, 0.95) } };
+  }
+  return result;
+});
