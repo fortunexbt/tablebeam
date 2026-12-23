@@ -67,8 +67,7 @@ export class Beam {
 
   constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
-    // Without a graphics card the shafts would cost seconds a frame. The cells still light up.
-    this.gl = canvas.getContext("webgl2", { failIfMajorPerformanceCaveat: true, alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: "low-power" });
+    this.gl = canvas.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: "low-power" });
     canvas.addEventListener("webglcontextlost", (event) => event.preventDefault());
     canvas.addEventListener("webglcontextrestored", () => { this.setup(); this.draw(); });
     this.setup();

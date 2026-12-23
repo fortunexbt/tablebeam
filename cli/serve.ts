@@ -42,6 +42,7 @@ async function reword(input: string): Promise<string> {
   return choices[0].message.content.trim().split("\n").at(-1)!.replace(/^["']|["']$/g, "").slice(0, 300);
 }
 
+/** Resolves once it is listening. The server then keeps the process alive. */
 export function serve(port: number, host: string): Promise<void> {
   const model = !!process.env.LLM_BASE_URL;
   const server = createServer(async (request, response) => {
@@ -69,7 +70,6 @@ export function serve(port: number, host: string): Promise<void> {
   });
   return new Promise((resolve, reject) => {
     server.on("error", reject);
-    server.on("close", resolve);
-    server.listen(port, host, () => process.stdout.write(`Tablebeam is at http://${host === "0.0.0.0" ? "127.0.0.1" : host}:${port}${model ? ", with questions reworded by a local model" : ""}\n`));
+    server.listen(port, host, () => { process.stdout.write(`Tablebeam is at http://${host === "0.0.0.0" ? "127.0.0.1" : host}:${port}${model ? ", with questions reworded by a local model" : ""}\n`); resolve(); });
   });
 }
