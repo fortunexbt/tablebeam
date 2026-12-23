@@ -79,7 +79,7 @@ Tablebeam takes a table and a number someone was given, and finds the calculatio
 
 ## Working on it
 
-Node 24 runs the TypeScript as it is. `npm ci`, then `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, and `node cli/tablebeam.ts serve` for the page on port 8501. `scripts/build.ts` renders the first screen into the HTML with the same code the worker runs, so rebuild after any engine change.
+Node 24 runs the TypeScript as it is. `npm ci`, then `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, and `node cli/tablebeam.ts serve` for the page on port 8501. `npm run drive` works the built page in Chromium and WebKit and takes screenshots. CI runs all of it. `scripts/build.ts` renders the first screen into the HTML with the same code the worker runs, so rebuild after any engine change.
 
 The page sends nothing anywhere. Keep it that way: no analytics, no remote fonts, no server calls except the optional local model behind `/api/reword`, which exists only when `cli/serve.ts` is given a model address.
 
