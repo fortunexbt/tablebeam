@@ -184,7 +184,7 @@ function findUnlabelled(table: Table, measures: (Column & { numbers: Numbers })[
         const everyOther = covers.length === table.rows - 1 - skips.size, bits = surprise(matched.map((m) => scaled[m][row]));
         // Published tables have slips in them, so a few columns may disagree if the rest are beyond chance.
         const all = matched.length === measures.filter((_, m) => scaled[m][row] !== 0n).length;
-        if (bits >= (all ? (everyOther ? 10 : 24) : 40)) return { covers, matched };
+        if (bits >= (all ? (everyOther ? (unnamed(table, row) ? 5 : 10) : 24) : 40)) return { covers, matched };
       }
       if (!open) return null;
     }
@@ -206,13 +206,17 @@ function findUnlabelled(table: Table, measures: (Column & { numbers: Numbers })[
   }
 }
 
+/** A row whose first cell is empty although the rows around it have a name there. */
+export const unnamed = (table: Table, row: number) =>
+  table.raw(row, 0).trim() === "" && [row - 1, row + 1].some((near) => near >= 0 && near < table.rows && table.raw(near, 0).trim() !== "");
+
 /** An unlabelled row whose figure in this one column equals all the others added up. */
-export function suspect(numbers: Numbers, rows: number[]): number | null {
+export function suspect(table: Table, numbers: Numbers, rows: number[]): number | null {
   const { total } = sum(numbers, rows);
   const nonzero = rows.filter((row) => numbers.states[row] === VALUE && numbers.mantissas[row] != 0);
-  if (nonzero.length < 5 || total.n === 0n) return null;
+  if (nonzero.length < 3 || total.n === 0n) return null;
   return nonzero.find((row) => {
     const own = value(numbers, row);
-    return equal(subtract(total, own), own);
+    return equal(subtract(total, own), own) && (nonzero.length >= 5 || unnamed(table, row));
   }) ?? null;
 }

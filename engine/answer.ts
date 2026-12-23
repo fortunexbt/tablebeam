@@ -99,7 +99,7 @@ function figure(amount: Ratio, unit = "", grouped = true): Figure {
 }
 const words = (text: string): Figure => ({ text, exact: text, complete: true, unit: "", ratio: null });
 
-class Run {
+export class Run {
   readonly sheet: Sheet;
   readonly plan: Plan;
   readonly left: LeftOut[] = [];
@@ -301,7 +301,7 @@ class Run {
     if (this.plan.options.totals === "include" || rows.length !== this.sheet.rows(false).length) return;
     const numbers = this.column(col).numbers!;
     if (numbers.ordinal || this.column(col).year || numbers.mixedUnits) return;
-    const row = suspect(numbers, rows);
+    const row = suspect(this.sheet.table, numbers, rows);
     if (row === null) return;
     const without = subtract(sum(numbers, rows).total, value(numbers, row));
     const label = this.sheet.columns.find((column) => column.type === "text" && this.cell(row, column.index));
@@ -723,7 +723,7 @@ export function ask(sheet: Sheet, question: string): Answer | Refusal {
     const results = parsed.plans.map((plan) => execute(sheet, plan));
     // Two readings that light the same cells and give the same figure aren't a real choice.
     const answers = results.filter((result): result is Answer => result.kind === "answer");
-    const signature = (answer: Answer) => `${answer.name}|${answer.figure.ratio ?? answer.figure.text}|${answer.partCount}|${answer.beam.used}|${answer.beam.rows.length}|${answer.beam.rows[0]}`;
+    const signature = (answer: Answer) => `${answer.name}|${answer.figure.ratio ?? answer.figure.text}|${answer.name === null ? answer.partCount : 0}|${answer.beam.used}|${answer.beam.rows.length}|${answer.beam.rows[0]}`;
     if (answers.length === results.length && new Set(answers.map(signature)).size === 1) return { ...answers[0], question: clean };
     const readings = parsed.plans.map((plan) => describe(sheet, plan));
     return refuse(`That can be read ${parsed.plans.length === 2 ? "two ways" : `${parsed.plans.length} ways`}, and I won't pick one for you.`,
