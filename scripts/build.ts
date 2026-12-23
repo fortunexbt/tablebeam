@@ -48,7 +48,7 @@ const fill: Record<string, string> = {
   question: escape(first.question), who: escape(first.who), claim: first.claimed, finding: escape(story.finding), odds: escape(story.odds),
   other: escape(story.other!.text), "other-label": escape(story.other!.label), "table-name": `${escape(tables[first.table].name)}, ${info.rows} rows. <a href="${tables[first.table].url}">${escape(tables[first.table].credit)}</a>`,
   fold: `Show all ${info.rows} rows`, more: report.explanations.length > 1 ? `${report.explanations.length - 1} other calculations give this` : "What was used and left out",
-  "grid-style": `--tracks:${template};--least:${least}px`, rows: head + rows,
+  "grid-style": `--tracks:${template};--least:${least}px`, rows: `${head}<div class="rows">${rows}</div>`,
   cases: `<p>Wrong numbers on record</p>${cases.map(button).join("")}<p>Tables to ask</p>${samples.map(([id, name]) => `<button type="button" data-table="${id}" aria-pressed="false">${name}</button>`).join("")}`,
   boot: JSON.stringify({ cases, tables, info, answer, report } satisfies Boot).replaceAll("<", "\\u003c"),
 };

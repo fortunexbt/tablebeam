@@ -40,6 +40,7 @@ export class Grid {
   private readonly scroller: HTMLElement;
   private readonly spacer: HTMLElement;
   private readonly plane: HTMLElement;
+  private readonly body: HTMLElement;
   private readonly head: HTMLElement;
   private readonly map: HTMLCanvasElement;
   private pool: { element: HTMLElement; cells: HTMLElement[]; at: number }[] = [];
@@ -56,7 +57,7 @@ export class Grid {
   constructor(root: HTMLElement) {
     this.root = root;
     const find = (name: string) => root.querySelector<HTMLElement>(name)!;
-    [this.scroller, this.spacer, this.plane, this.head] = [".scroller", ".spacer", ".plane", ".head"].map(find);
+    [this.scroller, this.spacer, this.plane, this.body, this.head] = [".scroller", ".spacer", ".plane", ".rows", ".head"].map(find);
     this.map = root.querySelector(".map")!;
     this.scroller.addEventListener("scroll", () => this.render(), { passive: true });
     new ResizeObserver(() => { this.measure(); this.render(); }).observe(this.scroller);
@@ -70,7 +71,7 @@ export class Grid {
     this.table = table; this.info = info; this.marks = null; this.order = null; this.active = null;
     this.summaries = new Set(info.summaries);
     this.pool = [];
-    this.plane.querySelectorAll(".row").forEach((row) => row.remove());
+    this.body.replaceChildren();
     const { template, least } = tracks(info);
     this.root.style.setProperty("--tracks", template);
     this.root.style.setProperty("--least", `${least}px`);
@@ -122,7 +123,7 @@ export class Grid {
         element.append(cell);
         return cell;
       });
-      this.plane.append(element);
+      this.body.append(element);
       this.pool.push({ element, cells, at: -1 });
     }
     this.pool.forEach((row) => { row.at = -1; });
@@ -135,6 +136,7 @@ export class Grid {
     const top = this.scroller.scrollTop, left = this.scroller.scrollLeft, first = Math.floor(top / size.row);
     this.plane.style.transform = `translateX(${-left}px)`;
     this.root.style.setProperty("--slide", `${left}px`);
+    this.root.classList.toggle("slid", left > 0);
     for (let i = 0; i < pool.length; i++) {
       const at = first + i, slot = pool[at % pool.length];
       if (at >= this.rows) { slot.element.style.display = "none"; slot.at = -1; continue; }

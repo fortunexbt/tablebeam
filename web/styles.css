@@ -80,7 +80,7 @@ textarea::placeholder, input::placeholder { color: var(--soft); opacity: 0.8; }
 .offers button { display: flex; gap: 14px; align-items: baseline; padding: 5px 0; width: 100%; }
 .offers strong { font-size: 24px; line-height: 1.1; color: var(--sun); min-width: 4ch; }
 .offers span { text-decoration: underline 1px rgb(223 231 251 / 0.4); text-underline-offset: 0.22em; }
-.waiting .odds::after { content: ""; }
+.waiting .finding, .waiting .odds, .waiting .other, .waiting .offers { opacity: 0.45; transition: opacity 120ms 160ms; }
 
 .sheet { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; }
 .tools { display: flex; align-items: baseline; gap: 26px; padding: 0 var(--side) 8px; color: var(--soft); font-size: 16px; }
@@ -92,18 +92,21 @@ textarea::placeholder, input::placeholder { color: var(--soft); opacity: 0.8; }
 .scroller { position: absolute; inset: 0 14px 0 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: none; }
 .scroller::-webkit-scrollbar { display: none; }
 .spacer { min-height: 100%; }
-.view { position: sticky; top: 0; left: 0; height: 0; width: 0; }
-.plane { position: relative; width: max(var(--least), 100cqw); }
+/* Everything on screen is drawn inside this window, so a hundred thousand rows need only a few dozen elements. */
+.view { position: sticky; top: 0; left: 0; height: 100cqh; width: calc(100cqw - 14px); overflow: clip; }
+.plane { position: relative; height: 100%; width: max(var(--least), 100%); }
+.rows { position: absolute; inset: 0; clip-path: inset(38px 0 0); }
 .grid { container-type: size; }
 .head, .row { display: grid; grid-template-columns: var(--tracks); position: absolute; left: 0; top: 0; width: 100%; }
 .head { z-index: 3; }
-.th { height: 38px; padding: 0 14px; line-height: 38px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--soft); border-bottom: 1px solid rgb(196 212 250 / 0.34); background: var(--shade); }
+.th { height: 38px; padding: 0 14px; line-height: 38px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--soft); border-bottom: 1px solid rgb(196 212 250 / 0.34); }
 button.th:hover { color: var(--sun); }
 .th.number { text-align: right; }
 .row { height: var(--row); will-change: transform; }
 .row > div { padding: 0 14px; line-height: calc(var(--row) - 1px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-bottom: 1px solid var(--rule); cursor: default; user-select: none; }
 .row > .number { text-align: right; padding-right: calc(14px + var(--after, 0) * 1ch); }
-.row > :first-child, .corner { position: relative; z-index: 2; transform: translateX(var(--slide)); color: rgb(169 185 228 / 0.75); text-align: right; background: var(--shade); padding-right: 12px; }
+.row > :first-child, .corner { position: relative; z-index: 2; transform: translateX(var(--slide)); color: rgb(169 185 228 / 0.75); text-align: right; padding-right: 12px; }
+.slid .row > :first-child, .slid .corner { background: var(--shade); }
 .row > .sun, .row > .warm { border-bottom-color: transparent; transition: none; }
 .row > .sun { background: var(--sun); color: var(--sun-ink); font-weight: 560; }
 .row > .warm { background: var(--warm); color: var(--warm-ink); font-weight: 640; }
