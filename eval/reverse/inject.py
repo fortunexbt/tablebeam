@@ -57,7 +57,7 @@ class Sheet:
         with path.open(encoding="utf-8", newline="") as file:
             self.header, *self.rows = list(csv.reader(file))
         self.name = f"wtq/tables/{path.name}"
-        labels = [any(re.match(r"(grand |sub-?)?totals?\b|overall|average|sum\b|combined", cell.strip().lower()) for cell in row) for row in self.rows]
+        labels = [any(re.search(r"\b(sub-?)?totals?\b|\boverall\b|\baverage\b|^sum\b|\bcombined\b", cell.strip().lower()) for cell in row) for row in self.rows]
         self.clean = not any(labels)
         self.closing = labels.count(True) == 1 and labels[-1] and self.rows[-1][0].strip().lower() in ("total", "totals")
         body = self.rows[:-1] if self.closing else self.rows
@@ -101,35 +101,37 @@ def ways(sheet: Sheet, rng: random.Random):
     if limits:
         first = rng.choice(limits)
         yield "first_rows", ask(op), op, col, {"first": first}, reduce(op, present), reduce(op, [value for value in values[:first] if value is not None])
-    row = rng.choice([at for at, value in enumerate(values) if value])
+    # Leaving out the last row is the same calculation as stopping one row early, so it would have two names.
+    row = rng.choice([at for at, value in enumerate(values[:-1]) if value])
     others = [value for at, value in enumerate(values) if value is not None and at != row]
     yield "missed_row", ask(op), op, col, {"without": row}, reduce(op, present), reduce(op, others)
     yield "repeated_row", ask("sum"), "sum", col, {"twice": row}, reduce("sum", present), reduce("sum", present) + values[row]
     yield "dropped_repeats", ask("sum"), "sum", col, {}, reduce("sum", present), sum(set(present), Fraction(0))
     mean = reduce("mean", present)
-    if (cut := Fraction(int(mean * 100), 100)) != Fraction(written(mean)):
-        yield "cut_decimals", ask("mean"), "mean", col, {}, mean, cut
+    # At exactly half, cutting off is also rounding half to even.
+    if mean * 100 - int(mean * 100) > Fraction(1, 2):
+        yield "cut_decimals", ask("mean"), "mean", col, {}, mean, Fraction(int(mean * 100), 100)
     if all(row[col].count(",") == 1 and "." not in row[col] for row in sheet.rows if row[col].strip() not in BLANK):
         yield "separator", ask("sum"), "sum", col, {}, reduce("sum", present), reduce("sum", present) / 1000
     if len(cols) > 1:
         other = rng.choice([c for c in cols if c != col])
         yield "wrong_column", ask(op), op, other, {}, reduce(op, present), reduce(op, [value for value in sheet.numeric[other] if value is not None])
         pairs = [(a, b) for a, b in zip(values, sheet.numeric[other]) if a is not None and b]
-        if len(pairs) == len(values):
+        if len(pairs) == len(values) and sum(b for _, b in pairs):
             yield "average_of_ratios", f"Ratio of column {col + 1} to column {other + 1}", "ratio", col, {"other": other}, reduce("sum", present) / sum(b for _, b in pairs), sum((a / b for a, b in pairs), Fraction(0)) / len(pairs)
     yield "wrong_operation", ask("mean"), "median", col, {}, mean, reduce("median", present)
     bound = rng.choice(present)
     above, atleast = [v for v in present if v > bound], [v for v in present if v >= bound]
-    if above and bound > 0:
+    if above and bound > 0 and len(atleast) < len(present):
         yield "boundary", ask("sum", f" where column {col + 1} is more than {written(bound, 6)}"), "sum", col, {}, reduce("sum", above), reduce("sum", atleast)
     if sheet.groups:
         by = rng.choice(list(sheet.groups))
         keys = sheet.groups[by]
         split = {key: [value for value, own in zip(values, keys) if own == key and value is not None] for key in dict.fromkeys(keys)}
         filled = [key for key in split if len(split[key]) > 1]
-        if len(filled) > 1:
+        if len(filled) > 1 and len(split) > 2:
             here, there = rng.sample(filled, 2)
-            tail = f' where column {by + 1} is "{here}"'
+            tail = f" where column {by + 1} is " + (here if number(here) is not None else f'"{here}"')
             yield "ignored_filter", ask("sum", tail), "sum", col, {}, reduce("sum", split[here]), reduce("sum", present)
             yield "wrong_filter", ask("sum", tail), "sum", col, {"where": there}, reduce("sum", split[here]), reduce("sum", split[there])
         if all(split.values()):
@@ -164,7 +166,7 @@ def together(sheet: Sheet, rng: random.Random):
     if limits:
         first = rng.choice(limits)
         yield "first_rows", {"first": first}, figures(lambda values, col: values[:first])
-    row = rng.randrange(body)
+    row = rng.randrange(body - 1)
     yield "missed_row", {"without": row}, figures(lambda values, col: values[:row] + values[row + 1:])
     yield "", {}, figures(lambda values, col: values)
 
@@ -184,7 +186,7 @@ def main() -> None:
                 continue
             counts[cause, split] = counts.get((cause, split), 0) + 1
             single.append({"id": f"{path.stem} {cause}", "table": sheet.name, "split": split, "question": question, "op": op, "col": col,
-                           "detail": detail, "truth": written(truth), "claimed": written(claimed, 3 if cause == "separator" else 2), "cause": cause})
+                           "detail": detail, "truth": written(truth), "claimed": f"{claimed.numerator * 100 // claimed.denominator / 100:.2f}" if cause == "cut_decimals" else written(claimed, 3 if cause == "separator" else 2), "cause": cause})
         for cause, detail, figures in together(sheet, rng):
             key = (f"joint {cause}", split)
             if not figures or counts.get(key, 0) >= PER_SPLIT[split] or (cause and any(written(a) == written(b) for _, _, a, b in figures)):
