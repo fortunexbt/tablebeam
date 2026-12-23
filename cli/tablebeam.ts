@@ -55,8 +55,8 @@ async function main(): Promise<number> {
     return report.reason ? 2 : 0;
   }
   if (command === "verify" && file && others.length === 1) {
-    const { table } = open(file), sheet = open(file);
-    const verdict = await verify(JSON.parse(readFileSync(others[0], "utf8")) as Receipt, { columns: table.headers, rows: rowsOf(sheet) });
+    const sheet = open(file);
+    const verdict = await verify(JSON.parse(readFileSync(others[0], "utf8")) as Receipt, { columns: sheet.table.headers, rows: rowsOf(sheet) });
     print(verdict.ok ? `Holds. ${verdict.cells.toLocaleString("en-US")} cells read, all ${verdict.rows.toLocaleString("en-US")} rows accounted for.` : "Doesn't hold.");
     for (const line of verdict.failed) print(`- ${line}`);
     for (const line of verdict.trusted) print(`- On trust: ${line}`);

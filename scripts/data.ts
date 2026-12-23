@@ -3,7 +3,7 @@
  *   node scripts/data.ts             download what the repository already pins and check its hashes
  *   node scripts/data.ts --quakes    download the earthquake catalogue again as well
  *
- * Downloads are data and are never run. Sources, licences and hashes go to web/data/SOURCES.json.
+ * Downloads are data and are never run. Sources and licences are in web/data/tables.json and earthquakes.sources.json.
  */
 
 import { createHash } from "node:crypto";
