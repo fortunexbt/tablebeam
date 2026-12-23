@@ -1,0 +1,7 @@
+[
+ { "id": "orders", "table": "orders", "claimed": "57,240", "question": "What is the average sales per order (each row in the data)?", "who": "Four AI models gave this answer" , "note": "Qwen Plus, MiniMax M2.5, GLM 4.5 Air and GPT-5 mini, in results published with GBDI. They answered 57240." },
+ { "id": "speed", "table": "speed-records", "claimed": "541", "question": "What was the highest speed (mph)?", "who": "pandas, SQLite and DuckDB gave this answer", "note": "Recorded by this project's evaluation, question nt-983 of WikiTableQuestions." },
+ { "id": "shooting", "table": "shooting", "claimed": "66", "question": "What is the total number of gold medals awarded?", "who": "pandas, SQLite and DuckDB gave this answer", "note": "Recorded by this project's evaluation, question nt-251 of WikiTableQuestions." },
+ { "id": "eelgrass", "table": "eelgrass", "claimed": "82930", "question": "", "who": "MiniMax M2.5 gave this answer", "note": "It was asked for the total salinity in the USA, in results published with GBDI." },
+ { "id": "kickboxing", "table": "kickboxing", "claimed": "18", "question": "", "who": "pandas, SQLite and DuckDB gave this answer", "note": "They were asked how many gold medals were won. Recorded by this project's evaluation, question nt-3733 of WikiTableQuestions." }
+]

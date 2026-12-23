@@ -1,0 +1,168 @@
+latitude,site_code,unique_plot_id,sal,ocean,N_mean_pcent,gastropod_bmass_per_g,temp_avg,grazer_richness_site,treatment
+59.39,Alaska,AK_51,23983.0,Pacific,2.028,1.0183,10.45,10,D+N-
+59.39,Alaska,AK_52,29.0,Pacific,2.028,0.7104,10.45,10,D+N-
+59.39,Alaska,AK_53,29.0,Pacific,2.028,0.0184,10.45,10,D+N-
+59.39,Alaska,AK_56,29.0,Pacific,2.028,0.3527,10.45,10,D+N-
+59.39,Alaska,AK_58,29.0,Pacific,2.028,0.041,10.45,10,D+N+
+59.39,Alaska,AK_59,29.0,Pacific,2.028,0.0275,10.45,10,D-N+
+59.39,Alaska,AK_60,29.0,Pacific,2.028,0.2333,10.45,10,D+N+
+59.39,Alaska,AK_61,29.0,Pacific,2.028,0.2178,10.45,10,D-N+
+59.39,Alaska,AK_64,29.0,Pacific,2.028,0.0175,10.45,10,D+N+
+59.39,Alaska,AK_65,29.0,Pacific,2.028,0.0381,10.45,10,D-N+
+59.39,Alaska,AK_66,29.0,Pacific,2.028,0.0,10.45,10,D+N+
+59.39,Alaska,AK_68,29.0,Pacific,2.028,0.0206,10.45,10,D-N-
+59.39,Alaska,AK_69,29.0,Pacific,2.028,0.0692,10.45,10,D+N+
+59.39,Alaska,AK_70,29.0,Pacific,2.028,0.0677,10.45,10,D-N+
+59.39,Alaska,AK_73,29.0,Pacific,2.028,0.012,10.45,10,D+N+
+59.39,Alaska,AK_74,29.0,Pacific,2.028,0.0472,10.45,10,D+N-
+59.39,Alaska,AK_75,29.0,Pacific,2.028,0.0161,10.45,10,D-N-
+59.39,Alaska,AK_76,29.0,Pacific,2.028,0.056,10.45,10,D+N-
+59.39,Alaska,AK_77,29.0,Pacific,2.028,0.0,10.45,10,D+N-
+59.39,Alaska,AK_78,29.0,Pacific,2.028,0.3978,10.45,10,D-N-
+59.39,Alaska,AK_79,29.0,Pacific,2.028,0.0,10.45,10,D+N-
+59.39,Alaska,AK_80,29.0,Pacific,2.028,0.4224,10.45,10,D+N-
+59.39,Alaska,AK_81,16153.0,Pacific,2.028,0.0,10.45,10,D-N-
+59.39,Alaska,AK_82,29.0,Pacific,2.028,0.1212,10.45,10,D+N+
+59.39,Alaska,AK_84,29.0,Pacific,2.028,0.0,10.45,10,D-N+
+59.39,Alaska,AK_85,29.0,Pacific,2.028,0.0306,10.45,10,D-N-
+59.39,Alaska,AK_86,29.0,Pacific,2.028,0.0166,10.45,10,D-N-
+59.39,Alaska,AK_87,29.0,Pacific,2.028,0.1317,10.45,10,D+N-
+59.39,Alaska,AK_88,29.0,Pacific,2.028,0.0732,10.45,10,D-N-
+59.39,Alaska,AK_89,29.0,Pacific,2.028,0.2242,10.45,10,D-N-
+59.39,Alaska,AK_90,14848.0,Pacific,2.028,0.0086,10.45,10,D-N-
+59.39,Alaska,AK_91,25491.0,Pacific,2.028,0.2148,10.45,10,D+N+
+59.39,Alaska,AK_92,29.0,Pacific,2.028,0.0346,10.45,10,D-N+
+59.39,Alaska,AK_94,29.0,Pacific,2.028,0.0,10.45,10,D+N+
+59.39,Alaska,AK_95,29.0,Pacific,2.028,0.0,10.45,10,D-N+
+59.39,Alaska,AK_97,29.0,Pacific,2.028,0.0457,10.45,10,D-N+
+59.39,Alaska,AK_98,29.0,Pacific,2.028,0.1444,10.45,10,D-N+
+59.39,Alaska,AK_99,29.0,Pacific,2.028,0.0055,10.45,10,D-N+
+59.39,Alaska,AK_100,29.0,Pacific,2.028,0.0655,10.45,10,D+N+
+38.32,Bodega Bay,BB_1,36.0,Pacific,3.4,0.0,14.94,13,D+N+
+38.32,Bodega Bay,BB_10,36.0,Pacific,3.4,0.0181,14.94,13,D-N-
+38.32,Bodega Bay,BB_11,36.0,Pacific,3.4,0.8782,14.94,13,D+N+
+38.32,Bodega Bay,BB_12,36.0,Pacific,3.4,1.0349,14.94,13,D-N-
+38.32,Bodega Bay,BB_13,36.0,Pacific,3.4,0.5743,14.94,13,D-N+
+38.32,Bodega Bay,BB_14,36.0,Pacific,3.4,3.8681,14.94,13,D+N-
+38.32,Bodega Bay,BB_15,36.0,Pacific,3.4,0.0,14.94,13,D-N-
+38.32,Bodega Bay,BB_16,36.0,Pacific,3.4,0.0042,14.94,13,D+N-
+38.32,Bodega Bay,BB_17,36.0,Pacific,3.4,1.5733,14.94,13,D-N-
+38.32,Bodega Bay,BB_18,36.0,Pacific,3.4,0.3163,14.94,13,D+N-
+38.32,Bodega Bay,BB_19,36.0,Pacific,3.4,9.5506,14.94,13,D-N+
+38.32,Bodega Bay,BB_2,36.0,Pacific,3.4,0.0,14.94,13,D-N+
+38.32,Bodega Bay,BB_20,36.0,Pacific,3.4,11.6332,14.94,13,D+N+
+38.32,Bodega Bay,BB_21,36.0,Pacific,3.4,0.0422,14.94,13,D-N-
+38.32,Bodega Bay,BB_22,36.0,Pacific,3.4,0.0,14.94,13,D-N-
+38.32,Bodega Bay,BB_23,36.0,Pacific,3.4,0.2459,14.94,13,D-N+
+38.32,Bodega Bay,BB_24,36.0,Pacific,3.4,0.1753,14.94,13,D-N+
+38.32,Bodega Bay,BB_25,36.0,Pacific,3.4,0.687,14.94,13,D+N-
+38.32,Bodega Bay,BB_26,36.0,Pacific,3.4,0.0084,14.94,13,D+N+
+38.32,Bodega Bay,BB_27,36.0,Pacific,3.4,6.0093,14.94,13,D-N-
+38.32,Bodega Bay,BB_28,36.0,Pacific,3.4,4.6142,14.94,13,D+N+
+38.32,Bodega Bay,BB_29,36.0,Pacific,3.4,0.6222,14.94,13,D+N+
+38.32,Bodega Bay,BB_3,36.0,Pacific,3.4,0.0,14.94,13,D+N+
+38.32,Bodega Bay,BB_30,36.0,Pacific,3.4,8.7011,14.94,13,D+N-
+38.32,Bodega Bay,BB_31,36.0,Pacific,3.4,0.0,14.94,13,D+N-
+38.32,Bodega Bay,BB_32,36.0,Pacific,3.4,0.0,14.94,13,D+N-
+38.32,Bodega Bay,BB_33,36.0,Pacific,3.4,11.8094,14.94,13,D-N+
+38.32,Bodega Bay,BB_34,36.0,Pacific,3.4,0.1534,14.94,13,D+N-
+38.32,Bodega Bay,BB_35,36.0,Pacific,3.4,0.0,14.94,13,D+N+
+38.32,Bodega Bay,BB_36,36.0,Pacific,3.4,14.0706,14.94,13,D-N+
+38.32,Bodega Bay,BB_37,36.0,Pacific,3.4,0.8378,14.94,13,D-N+
+38.32,Bodega Bay,BB_38,36.0,Pacific,3.4,0.0,14.94,13,D+N+
+38.32,Bodega Bay,BB_39,36.0,Pacific,3.4,0.2703,14.94,13,D-N-
+38.32,Bodega Bay,BB_4,36.0,Pacific,3.4,0.068,14.94,13,D-N+
+38.32,Bodega Bay,BB_40,36.0,Pacific,3.4,2.292,14.94,13,D+N-
+38.32,Bodega Bay,BB_5,36.0,Pacific,3.4,6.3897,14.94,13,D-N+
+38.32,Bodega Bay,BB_6,36.0,Pacific,3.4,4.2732,14.94,13,D-N-
+38.32,Bodega Bay,BB_7,36.0,Pacific,3.4,1.4103,14.94,13,D+N-
+38.32,Bodega Bay,BB_8,36.0,Pacific,3.4,0.0,14.94,13,D+N+
+38.32,Bodega Bay,BB_9,36.0,Pacific,3.4,0.0,14.94,13,D-N-
+49.0,British Columbia,BC_1,25.0,Pacific,2.581111111,10.0067,15.95,13,D+N-
+49.0,British Columbia,BC_10,25.0,Pacific,2.581111111,2.9867,15.95,13,D+N-
+49.0,British Columbia,BC_11,25.0,Pacific,2.581111111,2.6259,15.95,13,D-N-
+49.0,British Columbia,BC_12,25.0,Pacific,2.581111111,4.0389,15.95,13,D+N-
+49.0,British Columbia,BC_13,25.0,Pacific,2.581111111,0.9851,15.95,13,D+N-
+49.0,British Columbia,BC_14,25.0,Pacific,2.581111111,6.4862,15.95,13,D+N+
+49.0,British Columbia,BC_15,25.0,Pacific,2.581111111,2.7701,15.95,13,D-N-
+49.0,British Columbia,BC_16,25.0,Pacific,2.581111111,1.1377,15.95,13,D+N-
+49.0,British Columbia,BC_17,25.0,Pacific,2.581111111,0.9426,15.95,13,D+N+
+49.0,British Columbia,BC_18,25.0,Pacific,2.581111111,3.958,15.95,13,D+N-
+49.0,British Columbia,BC_19,25.0,Pacific,2.581111111,4.1978,15.95,13,D-N-
+49.0,British Columbia,BC_2,25.0,Pacific,2.581111111,5.2682,15.95,13,D-N-
+49.0,British Columbia,BC_20,25.0,Pacific,2.581111111,2.4896,15.95,13,D+N+
+49.0,British Columbia,BC_21,25.0,Pacific,2.581111111,0.1926,15.95,13,D+N-
+49.0,British Columbia,BC_22,25.0,Pacific,2.581111111,0.4078,15.95,13,D-N+
+49.0,British Columbia,BC_23,25.0,Pacific,2.581111111,3.5494,15.95,13,D-N-
+49.0,British Columbia,BC_24,25.0,Pacific,2.581111111,2.0314,15.95,13,D-N-
+49.0,British Columbia,BC_25,25.0,Pacific,2.581111111,0.2536,15.95,13,D-N+
+49.0,British Columbia,BC_26,25.0,Pacific,2.581111111,1.0147,15.95,13,D+N+
+49.0,British Columbia,BC_27,25.0,Pacific,2.581111111,0.229,15.95,13,D-N-
+49.0,British Columbia,BC_28,25.0,Pacific,2.581111111,0.4417,15.95,13,D-N+
+49.0,British Columbia,BC_29,25.0,Pacific,2.581111111,1.0952,15.95,13,D+N-
+49.0,British Columbia,BC_3,25.0,Pacific,2.581111111,6.0873,15.95,13,D-N-
+49.0,British Columbia,BC_31,25.0,Pacific,2.581111111,0.1399,15.95,13,D+N-
+49.0,British Columbia,BC_32,25.0,Pacific,2.581111111,1.7497,15.95,13,D+N+
+49.0,British Columbia,BC_33,25.0,Pacific,2.581111111,0.2766,15.95,13,D+N+
+49.0,British Columbia,BC_34,25.0,Pacific,2.581111111,0.9425,15.95,13,D-N+
+49.0,British Columbia,BC_35,25.0,Pacific,2.581111111,1.3582,15.95,13,D-N+
+49.0,British Columbia,BC_36,25.0,Pacific,2.581111111,1.3482,15.95,13,D-N+
+49.0,British Columbia,BC_37,25.0,Pacific,2.581111111,0.414,15.95,13,D-N+
+49.0,British Columbia,BC_38,25.0,Pacific,2.581111111,1.9246,15.95,13,D+N+
+49.0,British Columbia,BC_39,25.0,Pacific,2.581111111,0.7982,15.95,13,D+N+
+49.0,British Columbia,BC_4,25.0,Pacific,2.581111111,6.0872,15.95,13,D+N+
+49.0,British Columbia,BC_40,25.0,Pacific,2.581111111,0.7909,15.95,13,D+N-
+49.0,British Columbia,BC_5,25.0,Pacific,2.581111111,9.4058,15.95,13,D+N+
+49.0,British Columbia,BC_6,25.0,Pacific,2.581111111,0.2272,15.95,13,D-N-
+49.0,British Columbia,BC_7,25.0,Pacific,2.581111111,0.8216,15.95,13,D-N+
+49.0,British Columbia,BC_8,25.0,Pacific,2.581111111,4.8611,15.95,13,D-N-
+49.0,British Columbia,BC_9,25.0,Pacific,2.581111111,2.4543,15.95,13,D-N+
+60.1,Finland,FI_1,6.38,Atlantic,2.251,11.6881,19.85,6,D-N+
+60.1,Finland,FI_10,6.38,Atlantic,2.251,8.5244,19.85,6,D-N-
+60.1,Finland,FI_11,6.38,Atlantic,2.251,7.9213,19.85,6,D-N-
+60.1,Finland,FI_12,6.38,Atlantic,2.251,12.2427,19.85,6,D-N-
+60.1,Finland,FI_13,6.38,Atlantic,2.251,6.0203,19.85,6,D+N+
+60.1,Finland,FI_14,6.38,Atlantic,2.251,13.8352,19.85,6,D+N+
+60.1,Finland,FI_15,6.38,Atlantic,2.251,7.4365,19.85,6,D+N-
+60.1,Finland,FI_16,6.38,Atlantic,2.251,23.6637,19.85,6,D-N+
+60.1,Finland,FI_17,6.38,Atlantic,2.251,24.5207,19.85,6,D-N+
+60.1,Finland,FI_18,6.38,Atlantic,2.251,26.462,19.85,6,D+N+
+60.1,Finland,FI_19,6.38,Atlantic,2.251,33.4223,19.85,6,D+N-
+60.1,Finland,FI_2,6.38,Atlantic,2.251,34.6873,19.85,6,D-N+
+60.1,Finland,FI_20,6.38,Atlantic,2.251,31.0931,19.85,6,D-N-
+60.1,Finland,FI_21,6.38,Atlantic,2.251,39.0732,19.85,6,D-N+
+60.1,Finland,FI_22,6.38,Atlantic,2.251,20.3348,19.85,6,D-N-
+60.1,Finland,FI_23,6.38,Atlantic,2.251,56.2202,19.85,6,D+N-
+60.1,Finland,FI_24,6.38,Atlantic,2.251,11.6654,19.85,6,D+N-
+60.1,Finland,FI_25,6.38,Atlantic,2.251,25.3059,19.85,6,D+N+
+60.1,Finland,FI_26,6.38,Atlantic,2.251,21.2102,19.85,6,D-N-
+60.1,Finland,FI_27,6.38,Atlantic,2.251,19.7178,19.85,6,D+N+
+60.1,Finland,FI_28,6.38,Atlantic,2.251,16.4259,19.85,6,D+N+
+60.1,Finland,FI_29,6.38,Atlantic,2.251,26.1134,19.85,6,D+N+
+60.1,Finland,FI_3,6.38,Atlantic,2.251,37.056,19.85,6,D-N+
+60.1,Finland,FI_30,6.38,Atlantic,2.251,5.7355,19.85,6,D-N+
+60.1,Finland,FI_31,6.38,Atlantic,2.251,21.0076,19.85,6,D+N-
+60.1,Finland,FI_32,6.38,Atlantic,2.251,22.8038,19.85,6,D+N-
+60.1,Finland,FI_33,6.38,Atlantic,2.251,22.5917,19.85,6,D+N+
+60.1,Finland,FI_34,6.38,Atlantic,2.251,32.7722,19.85,6,D-N+
+60.1,Finland,FI_35,6.38,Atlantic,2.251,22.2836,19.85,6,D-N+
+60.1,Finland,FI_36,6.38,Atlantic,2.251,6.2773,19.85,6,D-N-
+60.1,Finland,FI_37,6.38,Atlantic,2.251,28.7723,19.85,6,D+N-
+60.1,Finland,FI_38,6.38,Atlantic,2.251,29.0102,19.85,6,D+N-
+60.1,Finland,FI_39,6.38,Atlantic,2.251,10.0008,19.85,6,D-N-
+60.1,Finland,FI_4,6.38,Atlantic,2.251,11.3455,19.85,6,D+N-
+60.1,Finland,FI_40,6.38,Atlantic,2.251,20.7542,19.85,6,D-N-
+60.1,Finland,FI_5,6.38,Atlantic,2.251,10.8124,19.85,6,D-N-
+60.1,Finland,FI_6,6.38,Atlantic,2.251,8.3119,19.85,6,D-N+
+60.1,Finland,FI_7,6.38,Atlantic,2.251,9.0963,19.85,6,D+N+
+60.1,Finland,FI_8,6.38,Atlantic,2.251,23.496,19.85,6,D+N-
+60.1,Finland,FI_9,6.38,Atlantic,2.251,15.0837,19.85,6,D+N+
+43.07,Northern Japan,JN_1,30.5,Pacific,1.922,0.0,23.17,11,D+N-
+43.07,Northern Japan,JN_10,30.5,Pacific,1.922,0.205,23.17,11,D+N+
+43.07,Northern Japan,JN_11,30.5,Pacific,1.922,0.0,23.17,11,D-N+
+43.07,Northern Japan,JN_12,30.5,Pacific,1.922,0.7396,23.17,11,D-N-
+43.07,Northern Japan,JN_13,30.5,Pacific,1.922,0.8551,23.17,11,D-N+
+43.07,Northern Japan,JN_14,30.5,Pacific,1.922,0.2873,23.17,11,D+N+
+43.07,Northern Japan,JN_15,30.5,Pacific,1.922,0.1056,23.17,11,D-N-
+43.07,Northern Japan,JN_16,30.5,Pacific,1.922,0.0,23.17,11,D+N+
+43.07,Northern Japan,JN_17,30.5,Pacific,1.922,0.0,23.17,11,D-N+

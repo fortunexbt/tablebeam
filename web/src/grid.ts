@@ -39,7 +39,6 @@ export class Grid {
 
   private readonly scroller: HTMLElement;
   private readonly spacer: HTMLElement;
-  private readonly view: HTMLElement;
   private readonly plane: HTMLElement;
   private readonly head: HTMLElement;
   private readonly map: HTMLCanvasElement;
@@ -57,7 +56,7 @@ export class Grid {
   constructor(root: HTMLElement) {
     this.root = root;
     const find = (name: string) => root.querySelector<HTMLElement>(name)!;
-    [this.scroller, this.spacer, this.view, this.plane, this.head] = [".scroller", ".spacer", ".view", ".plane", ".head"].map(find);
+    [this.scroller, this.spacer, this.plane, this.head] = [".scroller", ".spacer", ".plane", ".head"].map(find);
     this.map = root.querySelector(".map")!;
     this.scroller.addEventListener("scroll", () => this.render(), { passive: true });
     new ResizeObserver(() => { this.measure(); this.render(); }).observe(this.scroller);

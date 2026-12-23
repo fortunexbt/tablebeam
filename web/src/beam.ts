@@ -95,9 +95,9 @@ export class Beam {
     attribute("corner", 2, 0, 0, 0);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, this.data.byteLength, gl.DYNAMIC_DRAW);
-    attribute("from", this.data, 4, FLOATS * 4, 0, 1);
-    attribute("to", this.data, 4, FLOATS * 4, 16, 1);
-    attribute("look", this.data, 4, FLOATS * 4, 32, 1);
+    attribute("from", 4, FLOATS * 4, 0, 1);
+    attribute("to", 4, FLOATS * 4, 16, 1);
+    attribute("look", 4, FLOATS * 4, 32, 1);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.uniform3f(this.at.warm, 1, 0.58, 0.42);

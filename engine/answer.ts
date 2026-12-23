@@ -301,7 +301,7 @@ export class Run {
     if (this.plan.options.totals === "include" || rows.length !== this.sheet.rows(false).length) return;
     const numbers = this.column(col).numbers!;
     if (numbers.ordinal || this.column(col).year || numbers.mixedUnits) return;
-    const row = suspect(numbers, rows, this.sheet.table);
+    const row = suspect(this.sheet.table, numbers, rows);
     if (row === null) return;
     const without = subtract(sum(numbers, rows).total, value(numbers, row));
     const label = this.sheet.columns.find((column) => column.type === "text" && this.cell(row, column.index));

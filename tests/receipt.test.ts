@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { ask, type Sheet } from "../engine/index.ts";
 import { NoReceipt, receipt } from "../engine/receipt.ts";
-import { hashTable, plainNumber, verify, type Receipt } from "../verify/verify.ts";
+import { hashTable, plainNumber, verify, type Receipt, type Rows } from "../verify/verify.ts";
 import { answer, random, sheet } from "./helpers.ts";
 
 const cells = (target: Sheet) => ({
@@ -39,7 +39,7 @@ test("a receipt that was changed fails", async () => {
     change(copy);
     return (await verify(copy, cells(MEDALS))).failed.join(" ");
   };
-  const rows = (copy: Receipt) => (copy.work as Extract<Receipt["work"], { do: "sum" }>).rows;
+  const rows = (copy: Receipt) => (copy.work as { rows: Rows }).rows;
   assert.equal(await tampered(() => {}), "");
   assert.match(await tampered((copy) => { copy.result.value = "1203/1"; }), /The work gives 1202/);
   assert.match(await tampered((copy) => { copy.result.text = "1,302"; }), /isn't how/);
