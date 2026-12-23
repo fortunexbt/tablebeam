@@ -103,12 +103,12 @@ function readNumbers(cells: string[], name: string, commaElsewhere: boolean): Nu
   const evidence = new Map<Evidence, number[]>();
   const units = new Map<string, number[]>();
   const reasons = new Map<number, string>();
-  let good = 0, present = 0, bad = 0, ordinals = 0, footnotes = 0, words = 0;
+  let good = 0, present = 0, bad = 0, ordinals = 0, footnotes = 0;
   for (let row = 0; row < rows; row++) {
     const reading = (readings[row] = readNumber(cells[row]));
     if (reading.kind === "missing") { states[row] = MISSING; continue; }
     present++;
-    if (reading.kind === "words") { states[row] = WORDS; words++; continue; }
+    if (reading.kind === "words") { states[row] = WORDS; continue; }
     if (reading.kind === "unreadable") { states[row] = UNREADABLE; reasons.set(row, reading.why); bad++; continue; }
     good++;
     const { numeral } = reading;

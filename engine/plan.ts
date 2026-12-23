@@ -16,6 +16,8 @@ export type Filter =
   | { kind: "missing"; col: number; not: boolean }
   | { kind: "unit"; col: number; unit: string };
 
+export type Then = "most" | "least" | "sum" | "mean" | "median";
+
 export interface Group { col: number; part: DatePart | null }
 
 export interface Options {
@@ -30,7 +32,7 @@ interface Common { filters: Filter[]; options: Options }
 export type Plan = Common & (
   | { kind: "aggregate"; op: Operation; col: number | null; group: Group | null;
       /** A second step over the groups. "most" and "least" name the group; the rest reduce the groups to one number. */
-      then: "most" | "least" | "sum" | "mean" | "median" | "min" | "max" | null }
+      then: Then | null }
   /** The part of a total (or of a row count) that also meets `part`. */
   | { kind: "share"; col: number | null; part: Filter[]; group: Group | null }
   | { kind: "ratio"; top: number; bottom: number; group: Group | null }

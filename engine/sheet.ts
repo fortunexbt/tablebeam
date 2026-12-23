@@ -29,6 +29,9 @@ export interface ValueRef {
 }
 
 const MAX_INDEXED = 20000;
+/** Title words that would change a question, so a title never excuses them. */
+const NARROWING = new Set(("total average mean median most least highest lowest largest smallest first last latest earliest top best worst not no without "
+  + "except by per each more less fewer than over under above below before after since until between and or").split(" "));
 const outer = (text: string) => text.replace(/\s*[([][^()[\]]*[)\]]\s*/g, " ").trim();
 
 export class Sheet {
@@ -40,9 +43,12 @@ export class Sheet {
   readonly longestAlias: number;
   private values: Map<string, ValueRef[]> | null = null;
   longestValue = 0;
+  /** Words in the table's title describe every row, so a question may repeat them without narrowing anything. */
+  readonly title: Set<string>;
 
-  constructor(table: Table) {
+  constructor(table: Table, title = "") {
     this.table = table;
+    this.title = new Set(words(title).filter((word) => !NARROWING.has(word)).map(stem));
     this.columns = readColumns(table);
     this.summaries = findSummaries(table, this.columns);
     let longest = 0;
@@ -56,6 +62,13 @@ export class Sheet {
         const known = this.aliases.get(key) ?? [];
         if (!known.some((alias) => alias.col === index)) this.aliases.set(key, [...known, { col: index, full: position === 0 }]);
       }
+    }
+    // Medal tables: "gold medals" means the Gold column, and "medals" the Total column.
+    const medal = (name: string) => this.aliases.get(name)?.find((alias) => alias.full);
+    if (medal("gold") && medal("silver") && medal("bronze")) {
+      for (const name of ["gold", "silver", "bronze"]) if (!this.aliases.has(`${name} medal`)) this.aliases.set(`${name} medal`, [medal(name)!]);
+      if (medal("total")) for (const name of ["medal", "total medal"]) if (!this.aliases.has(name)) this.aliases.set(name, [medal("total")!]);
+      longest = Math.max(longest, 2);
     }
     this.longestAlias = longest;
   }

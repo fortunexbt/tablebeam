@@ -47,6 +47,9 @@ const COMPARE: [Comparison, string[][]][] = [
   ["≠", phrase("not equal to|other than|not|!=|≠")],
   ["=", phrase("equal to|equals|exactly|=")],
 ];
+/** Ways of saying "in this table", which narrow nothing. */
+const WHOLE = ["table", "chart", "list", "sheet", "spreadsheet", "data"].flatMap((noun) =>
+  ["in", "on", "from", "of"].flatMap((place) => ["the", "this"].map((article) => [place, article, noun]))).concat(phrase("in total|in all|in the file|total"));
 const PARTS: Record<string, DatePart> = { year: "year", month: "month", quarter: "quarter", decade: "decade" };
 
 /** Words the grammar gives a meaning to, so names containing them get quoted. */
@@ -104,7 +107,7 @@ class Parser {
   private names(i: number) { return this.word(i).length > 2 && this.sheet.aliases.has(stem(this.word(i))); }
 
   skip(i: number, also?: Set<string>): number {
-    while (i < this.tokens.length && (FILLER.has(this.word(i)) || also?.has(this.word(i))) && !this.names(i)) i++;
+    while (i < this.tokens.length && (FILLER.has(this.word(i)) || also?.has(this.word(i)) || this.sheet.title.has(stem(this.word(i)))) && !this.names(i)) i++;
     if (i > this.far) this.far = i;
     return i;
   }
@@ -357,7 +360,8 @@ class Parser {
 
   /** Everything after the measure: groups, conditions and options, to the end of the question. */
   rest(i: number, depth = 0): { group: Group | null; filters: Filter[]; options: Options }[] {
-    const at = this.skip(i);
+    let at = this.skip(i);
+    for (let next = this.eat(at, WHOLE); next > 0; next = this.eat(at, WHOLE)) at = this.skip(next);
     if (at >= this.tokens.length) return [{ group: null, filters: [], options: DEFAULTS }];
     if (depth > 6) return [];
     const option = this.option(at);
@@ -404,9 +408,10 @@ class Parser {
 
   private counts(i: number): Plan[] {
     const plans: Plan[] = [];
-    let at = this.eat(i, phrase("how many|count of|count|total number of|number of|total count of"));
+    let at = this.eat(i, phrase("how many|count how many|count of|count|total number of|number of|total count of"));
     if (at < 0) return plans;
     at = this.skip(at, new Set(["total"]));
+    if (this.word(at) === "row" && this.word(at + 1) === "entries") at++;
     const distinct = this.eat(at, phrase("different|distinct|unique|separate"));
     if (distinct > 0) at = distinct;
     const count = (op: Operation, col: number | null, next: number) => {
@@ -417,7 +422,11 @@ class Parser {
     for (const [col, next] of this.column(at)) {
       const column = this.sheet.columns[col];
       if (distinct > 0) count("distinct", col, next);
-      else if (column.type === "number" && !column.year && !column.code && !column.numbers!.ordinal) count("sum", col, next);
+      else if (column.type === "number" && !column.year && !column.code && !column.numbers!.ordinal) {
+        count("sum", col, next);
+        // "How many goals" adds goals up. "How many face values" may only want them counted.
+        if (column.numbers!.unit || column.numbers!.mixedUnits || column.numbers!.scale) count("count", null, next);
+      }
       else {
         count("count", null, next);
         if (!this.unique(col)) count("distinct", col, next);
@@ -612,7 +621,7 @@ class Parser {
 
   parse(): Plan[] {
     const starts = new Set([0]);
-    const wrapped = this.eat(0, phrase("what is|what s|what was|what are|what were|what|which|show me|show|give me|give|tell me|find|calculate|list|name"));
+    const wrapped = this.eat(0, phrase("in what|in which|what is|what s|what was|what are|what were|what|which|show me|show|give me|give|tell me|find|calculate|list|name"));
     if (wrapped > 0) starts.add(this.skip(wrapped));
     starts.add(this.skip(0));
     const plans: Plan[] = [];
