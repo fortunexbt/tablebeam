@@ -18,11 +18,13 @@ const SIZES = {
   phone: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
 };
 const PASTED = "Region\tUnits\tPrice\nNorth\t1,200\t3.50\nSouth\t800\t2.25\nWest\t950\t4.00\nTotal\t2,950\t9.75";
-const wrong: string[] = [];
+const wrong = { push(line: string) { count++; process.stderr.write(`${line}\n`); } };
+let count = 0;
 
 async function drive(name: string, browser: typeof chromium, size: keyof typeof SIZES, reduced = false) {
   const running = await browser.launch(), context = await running.newContext({ ...SIZES[size], reducedMotion: reduced ? "reduce" : "no-preference" });
   const page: Page = await context.newPage(), said = (id: string) => page.locator(`#${id}`).innerText();
+  page.setDefaultTimeout(10000);
   let step = "opening";
   page.on("pageerror", (error) => wrong.push(`${name}, ${step}: ${error.message}`));
   page.on("console", (message) => { if (message.type() === "error") wrong.push(`${name}, ${step}: ${message.text()}`); });
@@ -31,12 +33,13 @@ async function drive(name: string, browser: typeof chromium, size: keyof typeof 
     step = title;
     try {
       await act();
-      if (expect) await page.waitForFunction(([source, flags]) => new RegExp(source, flags).test(["who", "finding", "odds", "other", "offers"].map((id) => document.getElementById(id)!.innerText).join(" ") + (document.getElementById("claim") as HTMLInputElement).value), [expect.source, expect.flags], { timeout: 20000 });
+      if (expect) await page.waitForFunction(([source, flags]) => new RegExp(source, flags).test(["who", "finding", "odds", "other", "offers"].map((id) => document.getElementById(id)!.innerText).join(" ") + (document.getElementById("claim") as HTMLInputElement).value), [expect.source, expect.flags], { timeout: 15000 });
       await page.waitForTimeout(900);
       const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       if (wide > 0) wrong.push(`${name}, ${title}: ${wide}px of sideways scroll`);
     } catch (error) { wrong.push(`${name}, ${title}: ${(error as Error).message.split("\n")[0]}. The page says: ${await said("finding")}`); }
-    await page.screenshot({ path: `${out}/${name}-${title.replaceAll(" ", "-")}.png` });
+    await page.screenshot({ path: `${out}/${name}-${title.replaceAll(" ", "-")}.png` }).catch((error: Error) => wrong.push(`${name}, ${title}: no screenshot, ${error.message.split("\n")[0]}`));
+    process.stdout.write(`${name}: ${title}\n`);
   };
 
   await check("first", () => page.goto(url), /13 cells.*3,371\.89/s);
@@ -79,6 +82,5 @@ await drive("chromium-desktop", chromium, "desktop");
 await drive("chromium-phone", chromium, "phone");
 await drive("webkit-desktop", webkit, "desktop", true);
 await drive("webkit-phone", webkit, "phone");
-for (const line of wrong) console.error(line);
-process.stdout.write(`${wrong.length ? `${wrong.length} things went wrong` : "Every step worked, with no console errors and no sideways scroll"}\n`);
-process.exit(wrong.length ? 1 : 0);
+process.stdout.write(`${count ? `${count} things went wrong` : "Every step worked, with no console errors and no sideways scroll"}\n`);
+process.exit(count ? 1 : 0);

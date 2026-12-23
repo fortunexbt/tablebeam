@@ -23,6 +23,7 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium webkit
       - run: npm run drive
+        timeout-minutes: 6
       - uses: actions/upload-artifact@v6
         if: always()
         with:
