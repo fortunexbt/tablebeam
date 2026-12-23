@@ -61,7 +61,7 @@ function refusalOffers(answer: PageAnswer): Offer[] {
 export function tellAnswer(answer: PageAnswer): Story {
   if (answer.kind === "refusal") {
     return {
-      finding: answer.reason, details: [], other: null, odds: "", figure: claimed[0], whose: "", offers: refusalOffers(answer), tone: "none", figure: "", whose: "No answer to that",
+      finding: answer.reason, details: [], other: null, odds: "", offers: refusalOffers(answer), tone: "none", figure: "", whose: "No answer to that",
       light: { warm: answer.cells.col === null ? [] : answer.cells.rows.map((row) => [row, answer.cells.col!]), sun: [] },
     };
   }
@@ -86,7 +86,7 @@ export function tellAnswer(answer: PageAnswer): Story {
 }
 
 export function tellClaim(claimed: string[], answer: PageAnswer | null, report: PageReport, pick = 0): Story {
-  const base: Story = { finding: "", details: [], light: NONE, other: null, odds: "", offers: refusalOffers(answer ?? ({ kind: "answer" } as PageAnswer)).filter((offer) => offer.value), tone: "unsure" };
+  const base: Story = { finding: "", details: [], light: NONE, other: null, odds: "", figure: claimed[0], whose: "", offers: refusalOffers(answer ?? ({ kind: "answer" } as PageAnswer)).filter((offer) => offer.value), tone: "unsure" };
   const exact = answer?.kind === "answer" ? answer : null;
   const right: Other | null = exact ? { text: exact.name ?? exact.figure.text, label: "is what the table says", light: answerLight(exact) } : null;
   const chosen: PageExplanation | undefined = report.explanations[pick];

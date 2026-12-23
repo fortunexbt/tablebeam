@@ -42,6 +42,8 @@ const state = {
   table: null as Table | null, info: boot.info, source: null as Source_ | null, name: "", tableId: "", caseId: "",
   question: "", claimed: [] as string[], who: "",
   answer: null as PageAnswer | null, report: null as PageReport | null, pick: 0, part: 0,
+  /** The big number is the table's own answer and not a claim. */
+  ours: false,
   /** Which of the two numbers is shining. */
   second: false, folded: true, asked: 0,
 };
@@ -66,6 +68,9 @@ function fit() {
   if (!CSS.supports("field-sizing", "content")) { question.style.height = "auto"; question.style.height = `${question.scrollHeight}px`; }
 }
 
+/** The big number is somebody's claim again. */
+function unclaim() { state.ours = false; document.body.classList.remove("right"); }
+
 /** Shows a story: its words, its light and the rows worth seeing. */
 function show(next: Story, travel: boolean) {
   story = next;
@@ -85,14 +90,15 @@ function show(next: Story, travel: boolean) {
     label.textContent = offer.label;
     if (offer.value) { const value = document.createElement("strong"); value.textContent = offer.value; button.append(value); }
     button.append(label);
-    button.onclick = () => { question.value = offer.question; fit(); void ask(); };
+    button.onclick = () => { if (!offer.question) { shine(offer.light!, true); return; } question.value = offer.question; fit(); void ask(); };
     if (offer.light) button.onpointerenter = button.onfocus = () => shine(offer.light!, false, true);
     item.append(button);
     return item;
   }));
   if (document.documentElement.dataset.model !== undefined && state.answer?.kind === "refusal" && state.answer.span) offers.append(rewordOffer());
-  document.body.classList.toggle("right", next.tone === "right" && !state.claimed.length);
-  who.textContent = state.claimed.length ? state.who || "The number you were given" : next.tone === "none" ? "No answer" : "The table says";
+  document.body.classList.toggle("right", next.tone === "right");
+  if (!state.claimed.length) { state.ours = true; claim.value = next.figure; }
+  who.textContent = state.claimed.length ? state.who || "The number you were given" : next.whose;
   const count = state.report?.explanations.length ?? 0;
   $("more").textContent = state.claimed.length && count > 1 ? `${count - 1} other ${count === 2 ? "calculation gives" : "calculations give"} this` : "What was used and left out";
   $("more").hidden = !state.answer && !state.report;
@@ -146,7 +152,7 @@ function retell(travel: boolean) {
 async function ask(from: { quietly?: boolean } = {}) {
   const mine = ++state.asked;
   state.question = question.value.trim();
-  if (state.claimed.length < 2) state.claimed = claim.value.trim() && !document.body.classList.contains("right") ? [claim.value.trim()] : [];
+  if (state.claimed.length < 2) state.claimed = claim.value.trim() && !state.ours ? [claim.value.trim()] : [];
   state.pick = 0; state.part = 0; state.second = false;
   if (!from.quietly) { state.answer = null; state.report = null; remember(); }
   drawClaims();
@@ -156,12 +162,7 @@ async function ask(from: { quietly?: boolean } = {}) {
     const answer = state.question ? await engine({ do: "ask", question: state.question }) : null;
     if (mine !== state.asked) return;
     state.answer = answer;
-    if (!state.claimed.length) {
-      if (answer) claim.value = answer.kind === "answer" ? answer.name ?? answer.figure.text : "";
-      document.body.classList.toggle("right", true);
-      retell(!from.quietly);
-      return;
-    }
+    if (!state.claimed.length) { retell(!from.quietly); return; }
     let shown = !!from.quietly;
     const report = await engine({ do: "explain", claimed: state.claimed, question: state.question, budget: 6000 }, (part) => {
       if (mine !== state.asked || from.quietly || part.reason) return;
@@ -176,7 +177,7 @@ async function ask(from: { quietly?: boolean } = {}) {
 }
 
 function blank() {
-  document.body.classList.remove("right");
+  unclaim();
   who.textContent = "A number you were given";
   claim.value = ""; finding.textContent = "Type the number and it is searched for. Or ask the table a question, or click a column.";
   oddsLine.textContent = ""; other.hidden = true; offers.hidden = true; $("more").hidden = true; $("fold").hidden = true;
@@ -232,7 +233,7 @@ async function openTable(id: string, set: { question: string; claimed: string[];
     if (state.tableId !== id && !(await load(await fetchTable(id), boot.tables[id].name, boot.tables[id], id))) return;
     question.value = set.question; state.claimed = set.claimed; state.who = set.who ?? ""; state.folded = true;
     claim.value = set.claimed[0] ?? "";
-    document.body.classList.remove("right");
+    unclaim();
     fit();
     await ask();
   } catch (error) { say((error as Error).message); }
@@ -273,7 +274,7 @@ question.addEventListener("keydown", (event) => { if (event.key === "Enter" && !
 question.addEventListener("input", fit);
 let typing = 0;
 claim.addEventListener("input", () => {
-  document.body.classList.remove("right");
+  unclaim();
   state.claimed = claim.value.trim() ? [claim.value.trim()] : []; state.who = "";
   who.textContent = "The number you were given";
   fit(); clearTimeout(typing);
@@ -318,7 +319,7 @@ function choice(text: string, act: () => void): HTMLElement {
   button.onclick = () => { menu.hidePopover(); act(); };
   return button;
 }
-const put = (text: string) => { question.value = text; state.claimed = []; claim.value = ""; state.who = ""; document.body.classList.remove("right"); fit(); void ask(); };
+const put = (text: string) => { question.value = text; state.claimed = []; claim.value = ""; state.who = ""; unclaim(); fit(); void ask(); };
 const line = (text: string) => { const p = document.createElement("p"); p.textContent = text; return p; };
 
 grid.onHeader = (col, element) => {
@@ -347,7 +348,7 @@ grid.onCell = ({ row, col, element }: Picked) => {
     text.length > 24 ? line(text) : null,
     narrowed ? choice(narrowed, () => put(narrowed)) : null,
     choice(`How many rows where ${test}`, () => put(`How many rows where ${test}`)),
-    column.type === "number" ? choice(`Explain ${text} from the rest of the table`, () => { claim.value = text; state.claimed = [text]; state.who = ""; question.value = ""; document.body.classList.remove("right"); fit(); void ask(); }) : null,
+    column.type === "number" ? choice(`Explain ${text} from the rest of the table`, () => { claim.value = text; state.claimed = [text]; state.who = ""; question.value = ""; unclaim(); fit(); void ask(); }) : null,
   ]);
 };
 let stretching = 0;
@@ -426,7 +427,7 @@ found.addEventListener("change", tally);
 answerBox.querySelector("form")!.addEventListener("submit", (event) => {
   if ((event as SubmitEvent).submitter?.getAttribute("value") !== "use") return;
   state.claimed = ticked(); state.who = ""; claim.value = state.claimed[0];
-  document.body.classList.remove("right");
+  unclaim();
   fit(); void ask();
 });
 
@@ -454,7 +455,7 @@ $("more").addEventListener("click", () => {
       item(`${answer.reading}, from ${answer.beam.rows.length.toLocaleString("en-US")} of ${state.info.rows.toLocaleString("en-US")} rows.`, answer.working ?? ""),
       ...(answer.figure.complete ? [] : [item(`Exactly, ${answer.figure.exact}.`)]), ...answer.left.map((one) => item(`Left out: ${one.text}`)), ...answer.notes.map((one) => item(one.text)), ...(answer.decides ? [item(answer.decides.text)] : []),
     ]);
-    section("Groups", answer.parts.slice(0, 60).map((part) => item(`${part.label}: ${part.figure.text}`)));
+    section("Groups", answer.parts.slice(0, 60).map((part) => item(`${part.label}: ${part.figure.text}`, "", () => shine({ warm: [], sun: part.beam.rows.flatMap((row) => (answer.beam.used.length ? answer.beam.used : answer.beam.chose).map((col): [number, number] => [row, col])) }, true))));
   }
   const note = boot.cases.find((one) => one.id === state.caseId)?.note;
   if (note) parts.push(line(note));
