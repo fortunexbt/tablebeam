@@ -1,0 +1,210 @@
+/** Scores the reverse search. It never sees a label: it gets the table, the claimed number and at most the question.
+ *
+ *     node eval/reverse/measure.ts dev [recorded right decoys injected joint] [-v]
+ *     node eval/reverse/measure.ts test --write
+ */
+
+import { readFileSync, writeFileSync } from "node:fs";
+import { CANNOT_TELL as CANNOT, explain, explainSheet, toSheet, type Explanation, type SearchReport } from "../../engine/reverse/index.ts";
+import { readAsked } from "../../engine/reverse/asked.ts";
+import { readClaim } from "../../engine/reverse/claim.ts";
+import { Ledger } from "../../engine/reverse/ledger.ts";
+import { Search } from "../../engine/reverse/search.ts";
+import { decoysOf, hash, typosOf } from "./decoys.ts";
+import { cases, here, isCause, plainly, quantile, rate, slipsOf, tableOf, wilson, type Case } from "./lib.ts";
+
+interface Injected { id: string; table: string; split: string; question: string; op: string; col: number; detail: Record<string, unknown>; truth: string; claimed: string; cause: string }
+interface Joint { id: string; table: string; split: string; cause: string; detail: Record<string, unknown>; figures: { op: string; col: number; truth: string; claimed: string }[] }
+
+const [split, ...flags] = process.argv.slice(2), verbose = flags.includes("-v"), wanted = flags.filter((flag) => !flag.startsWith("-"));
+if (split !== "dev" && split !== "test") throw new Error("Name a split: dev or test.");
+const say = (text: string) => process.stdout.write(`${text}\n`);
+const BUDGET = 5000;
+const cpu = () => { const { user, system } = process.cpuUsage(); return (user + system) / 1000; };
+const share = (hits: number, n: number) => ({ hits, n, rate: hits / Math.max(n, 1), interval: wilson(hits, n) });
+const out: Record<string, unknown> = {};
+const section = (name: string, run: () => unknown) => { if (!wanted.length || wanted.includes(name)) out[name] = run(); };
+
+/** The first call compiles the code. Nobody's second question pays for that. */
+for (const item of cases.right.slice(0, 40)) explain({ table: tableOf(item.table), claimed: item.truth, budgetMs: BUDGET });
+
+interface Tally { n: number; top1: number; top3: number; found: number; said: number; saidRight: number; cpu: number[]; wall: number[]; misses: object[] }
+const tally = (): Tally => ({ n: 0, top1: 0, top3: 0, found: 0, said: 0, saidRight: 0, cpu: [], wall: [], misses: [] });
+function score(into: Tally, id: string, request: Parameters<typeof explain>[0], right: (one: Explanation) => boolean, more: object) {
+  const wall = performance.now(), busy = cpu(), report = explain(request);
+  into.cpu.push(cpu() - busy); into.wall.push(performance.now() - wall);
+  const at = report.explanations.findIndex(right);
+  into.n++;
+  if (at === 0) into.top1++;
+  if (at >= 0 && at < 3) into.top3++;
+  if (at >= 0) into.found++;
+  if (!report.reason) { into.said++; if (at === 0) into.saidRight++; }
+  if (at !== 0) into.misses.push({ id, ...more, claimed: String(request.claimed).slice(0, 60), rank: at + 1 || null, answered: !report.reason, best: best(report) });
+}
+const best = (report: SearchReport) => { const [one] = report.explanations; return one ? { text: one.text, mistake: one.mistake, chance: Number(one.chance.toPrecision(3)) } : null; };
+const summary = (t: Tally) => ({
+  top1: share(t.top1, t.n), top3: share(t.top3, t.n), found: share(t.found, t.n), answered: share(t.said, t.n), rightWhenAnswered: share(t.saidRight, t.said),
+  cpuMs: { median: quantile(t.cpu, 0.5), p95: quantile(t.cpu, 0.95), max: Math.max(...t.cpu) }, wallMs: { median: quantile(t.wall, 0.5), p95: quantile(t.wall, 0.95), max: Math.max(...t.wall) }, misses: t.misses,
+});
+const line = (name: string, t: Tally) => say(`${name.padEnd(34)} top1 ${rate(t.top1, t.n)}  top3 ${rate(t.top3, t.n)}  answered ${rate(t.said, t.n)}  right when answered ${rate(t.saidRight, t.said)}  cpu ${quantile(t.cpu, 0.5).toFixed(1)} / ${quantile(t.cpu, 0.95).toFixed(1)} ms`);
+const showMisses = (t: Tally) => { if (verbose) for (const miss of t.misses) say(`    ${JSON.stringify(miss)}`); };
+
+const WORDING = { none: () => "", verbatim: (item: Case) => item.question, documented: plainly };
+
+section("recorded", () => Object.fromEntries((["wtq", "numeric", "grouped"] as const).flatMap((set) => {
+  const list = cases.wrong.filter((item) => item.split === split && item.set === set);
+  if (!list.length) return [];
+  return [[set, Object.fromEntries(Object.entries(WORDING).flatMap(([wording, ask]) => {
+    // The questions for these tables were written in the documented wording to begin with.
+    if (set !== "wtq" && wording === "verbatim") return [];
+    const all = tally(), byCause = new Map<string, Tally>();
+    for (const item of list) {
+      const cause = item.cause.join("+"), one = byCause.get(cause) ?? tally();
+      byCause.set(cause, one);
+      const request = { table: tableOf(item.table), claimed: item.claimed, question: ask(item), budgetMs: BUDGET };
+      const before = all.misses.length;
+      score(all, item.id, request, (explanation) => isCause(item, explanation), { engine: item.engine, op: item.op, truth: item.truth, cause });
+      one.n++;
+      if (all.misses.length === before) one.top1++;
+    }
+    line(`${set}, ${wording}`, all);
+    showMisses(all);
+    return [[wording, { ...summary(all), byCause: Object.fromEntries([...byCause].map(([cause, t]) => [cause, share(t.top1, t.n)])), tables: new Set(list.map((item) => item.table)).size }]];
+  }))]];
+})));
+
+/** A right answer as it would be written down: long averages to two places. */
+const figure = ({ truth }: Case) => (/\.\d{4}/.test(truth) ? Number(truth.replace("...", "")).toFixed(2) : truth);
+section("right", () => Object.fromEntries(Object.entries(WORDING).map(([wording, ask]) => {
+  const list = cases.right.filter((item) => item.split === split), accused: object[] = [];
+  let correct = 0, unsure = 0;
+  for (const item of list) {
+    const report = explain({ table: tableOf(item.table), claimed: figure(item), question: ask(item), budgetMs: BUDGET }), [one] = report.explanations;
+    if (one && !one.mistake) correct++;
+    if (report.reason) unsure++;
+    else if (one.mistake) accused.push({ id: item.id, claimed: figure(item), best: best(report) });
+  }
+  say(`right answers, ${wording}: no slip in the best explanation ${rate(correct, list.length)}  can't tell ${rate(unsure, list.length)}  told of a slip ${rate(accused.length, list.length)}`);
+  if (verbose) for (const one of accused) say(`    ${JSON.stringify(one)}`);
+  return [wording, { noSlip: share(correct, list.length), cannotTell: share(unsure, list.length), accused: share(accused.length, list.length), list: accused }];
+})));
+
+const LEVELS = [0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.75];
+const COSTS = Array.from({ length: 41 }, (_, at) => at / 2);
+section("decoys", () => Object.fromEntries((["none", "documented"] as const).map((wording) => {
+  const seen = new Set<string>(), said: Record<string, number[]> = { decoys: [], typos: [] }, bins = Array.from({ length: 10 }, () => ({ n: 0, stated: 0, seen: 0 }));
+  const curve = COSTS.map(() => ({ stated: 0, seen: 0 }));
+  let n = 0, tables = 0, blamed = 0;
+  for (const item of [...cases.right, ...cases.wrong]) {
+    const key = `${item.table}|${item.op}|${item.col}`;
+    if (item.set !== "wtq" || item.split !== split || seen.has(key) || tableOf(item.table).rows.length > 400) continue;
+    seen.add(key);
+    const sheet = toSheet(tableOf(item.table)), question = WORDING[wording](item), asked = readAsked(sheet, question);
+    const numbers = decoysOf(item, 6, hash(item.id));
+    if (numbers.length) tables++;
+    for (const [kind, list] of [["decoys", numbers], ["typos", numbers.length ? typosOf(item, 2, hash(item.id)) : []]] as const) for (const claimed of list) {
+      const report = explainSheet({ sheet, claimed, question, budgetMs: BUDGET }), [one] = report.explanations;
+      said[kind].push(one?.chance ?? 1);
+      if (kind === "typos") continue;
+      if (!report.reason && one.mistake) blamed++;
+      n++;
+      const ledger = new Ledger(readClaim(claimed), false), search = new Search(sheet, [ledger], asked, Infinity);
+      for (const stage of search.stages()) void stage;
+      const least = ledger.hits.reduce((cost, hit) => Math.min(cost, hit.cost), Infinity);
+      COSTS.forEach((cost, at) => {
+        const stated = ledger.chance(cost), matched = least <= cost + 1e-9 ? 1 : 0, bin = bins[Math.min(9, Math.floor(stated * 10))];
+        curve[at].stated += stated; curve[at].seen += matched;
+        bin.n++; bin.stated += stated; bin.seen += matched;
+      });
+    }
+  }
+  const levels = (list: number[]) => LEVELS.map((level) => ({ level, ...share(list.filter((chance) => chance <= level).length, list.length) }));
+  say(`decoys, ${wording}: ${n} numbers for ${tables} calculations`);
+  for (const { level, hits, n: all } of levels(said.decoys)) say(`    stated chance of ${level} or less: ${rate(hits, all)}`);
+  say(`    one digit changed, ${CANNOT} or less: ${rate(said.typos.filter((chance) => chance <= CANNOT).length, said.typos.length)}`);
+  say(`    blamed on a slip: ${rate(blamed, n)}`);
+  say(`    stated against seen: ${bins.filter((bin) => bin.n).map((bin) => `${(bin.stated / bin.n).toFixed(3)}/${(bin.seen / bin.n).toFixed(3)}`).join("  ")}`);
+  return [wording, {
+    numbers: n, calculations: tables, topExplanation: levels(said.decoys), oneDigitChanged: levels(said.typos), blamedOnSlip: share(blamed, n),
+    byCost: COSTS.map((bits, at) => ({ bits, stated: curve[at].stated / n, seen: curve[at].seen / n })), bins: bins.map((bin) => ({ n: bin.n, stated: bin.stated / bin.n, seen: bin.seen / bin.n })),
+  }];
+})));
+
+const injected: { single: Injected[]; joint: Joint[] } = JSON.parse(readFileSync(`${here}injected.json`, "utf8"));
+const NEEDS_QUESTION = new Set(["wrong_column", "wrong_operation", "wrong_filter", "ignored_filter", "boundary"]);
+
+function isInjected(item: Injected, { program: { step }, mistake }: Explanation): boolean {
+  const named = (NEEDS_QUESTION.has(item.cause) ? (mistake ?? "").split("+") : slipsOf(mistake)).sort().join();
+  if (named !== item.cause) return false;
+  if (step.kind === "row_ratios") return item.cause === "average_of_ratios" && step.top === item.col && step.bottom === item.detail.other;
+  if (step.kind === "grouped") return item.cause === "average_of_averages" && step.inner.col === item.col && step.by === item.detail.by;
+  if (step.kind !== "aggregate" || step.op !== item.op || step.col !== item.col) return false;
+  const { first, without, twice, where } = step.rows;
+  if (item.detail.first !== undefined && first !== item.detail.first) return false;
+  if (item.detail.without !== undefined && without?.[0] !== item.detail.without) return false;
+  if (item.detail.twice !== undefined && twice?.[0] !== item.detail.twice) return false;
+  return item.detail.where === undefined || where[0]?.value === item.detail.where;
+}
+
+section("injected", () => {
+  const list = injected.single.filter((item) => item.split === split), result: Record<string, object> = {};
+  for (const wording of ["none", "documented"] as const) {
+    const all = tally();
+    for (const cause of [...new Set(list.map((item) => item.cause))].sort()) {
+      if (wording === "none" && NEEDS_QUESTION.has(cause)) continue;
+      const one = tally();
+      for (const item of list) if (item.cause === cause) score(one, item.id, { table: tableOf(item.table), claimed: item.claimed, question: wording === "none" ? "" : item.question, budgetMs: BUDGET }, (explanation) => isInjected(item, explanation), { truth: item.truth });
+      line(`injected ${cause}, ${wording}`, one);
+      showMisses(one);
+      result[`${cause}, ${wording}`] = summary(one);
+      for (const field of ["n", "top1", "top3", "found", "said", "saidRight"] as const) all[field] += one[field];
+      all.cpu.push(...one.cpu); all.wall.push(...one.wall);
+    }
+    line(`injected, ${wording}`, all);
+    result[`all, ${wording}`] = summary(all);
+  }
+  return result;
+});
+
+section("joint", () => {
+  const list = injected.joint.filter((item) => item.split === split), result: Record<string, object> = {};
+  const fits = (item: Joint, one: Explanation) => {
+    const mistakes = slipsOf(one.mistake);
+    if (mistakes.join() !== item.cause) return false;
+    return (one.parts ?? [one]).every(({ program: { step } }, at) => {
+      const figure = item.figures[at];
+      return step.kind === "aggregate" && step.op === figure.op && step.col === figure.col
+        && (item.detail.first === undefined || step.rows.first === item.detail.first) && (item.detail.without === undefined || step.rows.without?.[0] === item.detail.without);
+    });
+  };
+  for (const count of [1, 2, 4]) {
+    for (const cause of ["total_row", "first_rows", "missed_row", ""]) {
+      const one = tally();
+      for (const item of list) if (item.cause === cause) {
+        const claims = item.figures.slice(0, count).map(({ claimed }) => claimed);
+        score(one, item.id, { table: tableOf(item.table), claimed: count === 1 ? claims[0] : claims, budgetMs: BUDGET }, (explanation) => fits(item, explanation), {});
+      }
+      line(`${count} number${count > 1 ? "s" : ""}, ${cause || "no slip"}`, one);
+      showMisses(one);
+      result[`${count}, ${cause || "none"}`] = summary(one);
+    }
+  }
+  // Decoys again, several at a time, each shaped like one of the true figures.
+  const said: number[] = [];
+  for (const item of list) {
+    const drawn = item.figures.slice(0, 3).map(({ truth }, at) => decoysOf({ truth } as Case, 2, hash(item.id) + at));
+    if (drawn.some((each) => !each.length)) continue;
+    for (const turn of [0, 1]) said.push(explain({ table: tableOf(item.table), claimed: drawn.map((each) => each[turn]), budgetMs: BUDGET }).explanations[0]?.chance ?? 1);
+  }
+  const levels = LEVELS.map((level) => ({ level, ...share(said.filter((chance) => chance <= level).length, said.length) }));
+  for (const { level, hits, n } of levels) say(`    three decoys, stated chance of ${level} or less: ${rate(hits, n)}`);
+  return { ...result, decoys: levels };
+});
+
+if (flags.includes("--write")) {
+  const file = `${here}results.json`;
+  let known: Record<string, unknown> = {};
+  try { known = JSON.parse(readFileSync(file, "utf8")); } catch { /* the first run */ }
+  known[split] = { ...(known[split] as object), ...out };
+  writeFileSync(file, `${JSON.stringify(known, (_, value) => (typeof value === "number" && !Number.isInteger(value) ? Number(value.toPrecision(4)) : value), 1)}\n`);
+}

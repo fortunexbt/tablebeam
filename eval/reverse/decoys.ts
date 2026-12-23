@@ -21,3 +21,15 @@ export function decoysOf(item: Case, count: number, seed: number): string[] {
 }
 
 export const hash = (text: string) => [...text].reduce((sum, char) => (Math.imul(sum, 31) + char.charCodeAt(0)) | 0, 7);
+
+/** The truth with one digit changed, the slip of a typing finger. No calculation is behind it either. */
+export function typosOf(item: Case, count: number, seed: number): string[] {
+  const next = random(seed + 1), text = item.truth.replace("...", ""), places = /\.(\d+)/.exec(text)?.[1].length ?? 0;
+  const base = places > 2 ? Number(text).toFixed(2) : text, at = [...base.matchAll(/\d/g)].map(({ index }) => index);
+  return Array.from({ length: count }, () => {
+    const spot = at[Math.floor(next() * at.length)], old = Number(base[spot]), lowest = spot === at[0] && at.length > 1 ? 1 : 0;
+    let digit = old;
+    while (digit === old) digit = lowest + Math.floor(next() * (10 - lowest));
+    return base.slice(0, spot) + digit + base.slice(spot + 1);
+  });
+}
