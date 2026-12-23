@@ -4,7 +4,7 @@ import { MISSING, UNREADABLE, VALUE, WORDS, canGroupByPart, sum, value, type Col
 import { MONTH_NAMES, partKey, partLabel, showDate } from "./dates.ts";
 import { compare, divide, equal, multiply, ratio, show, subtract, toFixed, type Ratio, type Shown } from "./exact.ts";
 import { isCurrency, isMissing } from "./number.ts";
-import { DEFAULTS, type Comparison, type Filter, type Group, type Plan } from "./plan.ts";
+import { DEFAULTS, type Comparison, type Filter, type Group, type Plan, type Then } from "./plan.ts";
 import { columnName, describe, quote } from "./describe.ts";
 import { parse } from "./parse.ts";
 import { keyOf, type Sheet } from "./sheet.ts";
@@ -47,10 +47,17 @@ export interface Answer {
   working: string | null;
   /** What the figure would be with the summary rows left in, when there are any. */
   naive: string | null;
+  /** The fewest rows that decide the answer, and what happens without them. */
+  decides: { rows: number[]; text: string; /** The figure with those rows gone, when they stand far apart from the rest. */ without?: string } | null;
   plan: Plan;
 }
 
-export interface Choice { label: string; question: string }
+export interface Choice {
+  label: string;
+  question: string;
+  /** Filled in when the choice is one reading of an ambiguous question. */
+  answer?: { text: string; name: string | null; beam: Beam };
+}
 
 export interface Refusal {
   kind: "refusal";
@@ -92,7 +99,7 @@ function figure(amount: Ratio, unit = "", grouped = true): Figure {
 }
 const words = (text: string): Figure => ({ text, exact: text, complete: true, unit: "", ratio: null });
 
-class Run {
+export class Run {
   readonly sheet: Sheet;
   readonly plan: Plan;
   readonly left: LeftOut[] = [];
@@ -174,7 +181,7 @@ class Run {
     const column = this.column(filter.col), { table } = this.sheet;
     if (filter.kind === "is") {
       const keys = new Set(filter.values.map(keyOf));
-      return (row) => { const text = table.raw(row, filter.col); return text.trim() !== "" && keys.has(keyOf(text)) !== filter.not; };
+      return (row) => { const text = table.raw(row, filter.col); return text.trim() === "" ? filter.not : keys.has(keyOf(text)) !== filter.not; };
     }
     if (filter.kind === "contains") {
       const part = filter.text.toLowerCase();
@@ -221,6 +228,10 @@ class Run {
         const states = column.numbers?.states ?? column.dates!.states;
         const unsure = (from ?? this.sheet.rows(false)).filter((row) => states[row] === UNREADABLE);
         if (unsure.length) this.note(`${plural(unsure.length, "row")} couldn't be tested against the condition on ${column.name}, for example ${quote(this.cell(unsure[0], filter.col))}, and didn't count as a match.`, "caution", unsure, filter.col);
+      }
+      if (filter.kind === "is" && filter.not) {
+        const blank = (from ?? this.sheet.rows(false)).filter((row) => this.cell(row, filter.col) === "");
+        if (blank.length) this.note(`${plural(blank.length, "row")} with no ${column.name} ${blank.length === 1 ? "counts" : "count"} as not ${filter.values.map(quote).join(" or ")}.`, "caution", blank, filter.col);
       }
       if (filter.kind === "is" && !filter.not) {
         const spelled = new Set<string>(), keys = new Set(filter.values.map(keyOf));
@@ -290,7 +301,7 @@ class Run {
     if (this.plan.options.totals === "include" || rows.length !== this.sheet.rows(false).length) return;
     const numbers = this.column(col).numbers!;
     if (numbers.ordinal || this.column(col).year || numbers.mixedUnits) return;
-    const row = suspect(numbers, rows);
+    const row = suspect(this.sheet.table, numbers, rows);
     if (row === null) return;
     const without = subtract(sum(numbers, rows).total, value(numbers, row));
     const label = this.sheet.columns.find((column) => column.type === "text" && this.cell(row, column.index));
@@ -532,7 +543,7 @@ function solve(run: Run): Pick<Answer, "figure" | "name" | "parts" | "partCount"
 
 function finishGroups(
   run: Run, all: { label: string; amount: Ratio | null; rows: number[]; order?: number }[], group: Group,
-  then: "most" | "least" | "sum" | "mean" | "median" | "min" | "max" | null, unit: string, used: number[], chose: number[], readable = true,
+  then: Then | null, unit: string, used: number[], chose: number[], readable = true,
 ): ReturnType<typeof solve> {
   const live = all.filter((item): item is typeof item & { amount: Ratio } => item.amount !== null);
   const empty = all.filter((item) => item.amount === null);
@@ -569,6 +580,87 @@ function working(run: Run, op: "sum" | "mean" | "median" | "min" | "max", col: n
   return op === "sum" ? terms.join(" + ") : `(${terms.join(" + ")}) ÷ ${rows.length}`;
 }
 
+const removed = (rows: number[]) => (rows.length === 1 ? `row ${rows[0] + 1}` : `${rows.length.toLocaleString("en-US")} rows`);
+
+/** How many of the largest values stand clear of the rest: at most one in eight, with a tenfold gap below them. */
+function farApart({ mantissas }: Numbers, order: number[]): number {
+  let widest = 10, count = 0;
+  for (let i = 1; i <= order.length / 8; i++) {
+    const [above, below] = [Number(mantissas[order[i - 1]]), Number(mantissas[order[i]])];
+    if (below <= 0) break;
+    if (above / below >= widest) { widest = above / below; count = i; }
+  }
+  return count;
+}
+
+/** What would change the answer: the runner-up, the cell at the edge, or the few rows that carry the total. */
+export function decides(sheet: Sheet, plan: Plan, answer: Pick<Answer, "beam" | "parts" | "name" | "figure">): Answer["decides"] {
+  if (plan.kind !== "aggregate" && plan.kind !== "pick") return null;
+  const col = plan.col, numbers = col === null ? null : sheet.columns[col].numbers;
+  const unit = numbers?.unit ?? "", readable = col === null || (!sheet.columns[col].year && !sheet.columns[col].code);
+  const exact = (part: { figure: Figure }) => { const [n, d] = part.figure.ratio!.split("/"); return ratio(BigInt(n), BigInt(d)); };
+
+  if (plan.kind === "aggregate" && (plan.then === "most" || plan.then === "least")) {
+    const [first, second] = answer.parts.map((part) => ({ part, amount: exact(part) }))
+      .sort((a, b) => (plan.then === "most" ? compare(b.amount, a.amount) : compare(a.amount, b.amount)));
+    if (!second || equal(first.amount, second.amount)) return null;
+    const lead = plan.then === "most" ? subtract(first.amount, second.amount) : subtract(second.amount, first.amount);
+    const text = `${second.part.label} is next with ${second.part.figure.text}, ${withUnit(show(lead, readable).text, unit)} ${plan.then === "most" ? "behind" : "more"}.`;
+    if (plan.then === "least" || (plan.op !== "sum" && plan.op !== "count")) return { rows: first.part.beam.rows, text };
+    // Taking the largest rows first is the fewest that can close a gap made of sums.
+    const rows = first.part.beam.rows.map((row) => ({ row, amount: numbers ? value(numbers, row) : ratio(1n) })).sort((a, b) => compare(b.amount, a.amount));
+    let rest = first.amount;
+    const taken: number[] = [];
+    for (const { row, amount } of rows) {
+      if (compare(rest, second.amount) <= 0 || amount.n <= 0n) break;
+      rest = subtract(rest, amount);
+      taken.push(row);
+    }
+    return { rows: taken, text: `${text} Without ${removed(taken)}, ${first.part.label} would no longer lead.` };
+  }
+  if (!numbers || col === null) return null;
+  const rows = plan.kind === "pick" || plan.op === "min" || plan.op === "max"
+    ? execute(sheet, { kind: "aggregate", op: "sum", col, group: null, then: null, filters: plan.filters, options: { ...plan.options, unreadable: "leave out" } }, "", false) : null;
+  if (plan.kind === "pick" || plan.op === "min" || plan.op === "max") {
+    if (plan.kind === "aggregate" && plan.group) return null;
+    if (rows?.kind !== "answer" || answer.beam.rows.length > 1) return null;
+    const [own] = answer.beam.rows, high = plan.kind === "pick" ? plan.most : plan.op === "max";
+    const others = rows.beam.rows.filter((row) => row !== own);
+    if (!others.length) return null;
+    const next = others.reduce((a, b) => ((high ? compare(value(numbers, b), value(numbers, a)) > 0 : compare(value(numbers, b), value(numbers, a)) < 0) ? b : a));
+    const shown = figure(value(numbers, next), unit, readable).text;
+    return { rows: [own], text: `One cell decides this. Without row ${own + 1} the answer would be ${shown}, from row ${next + 1}.` };
+  }
+  if (plan.kind !== "aggregate" || plan.group || (plan.op !== "sum" && plan.op !== "mean")) return null;
+  const used = answer.beam.rows;
+  if (used.length < 4 || used.some((row) => numbers.mantissas[row] < 0)) return null;
+  const whole = sum(numbers, used).total;
+  if (whole.n === 0n) return null;
+  const { mantissas } = numbers;
+  const order = [...used].sort((a, b) => (mantissas[a] > mantissas[b] ? -1 : mantissas[a] < mantissas[b] ? 1 : a - b));
+  const total = used.reduce((all, row) => all + BigInt(mantissas[row]), 0n), taken: number[] = [];
+  const far = farApart(numbers, order);
+  if (far) {
+    const top = order.slice(0, far), rest = order.slice(far), next = figure(value(numbers, rest[0]), unit, readable).text;
+    const times = Math.floor(Number(BigInt(mantissas[top.at(-1)!]) / BigInt(mantissas[rest[0]])));
+    const { total: left, count } = sum(numbers, rest);
+    const part = toFixed(multiply(divide(sum(numbers, top).total, whole), ratio(100n)), 0);
+    const without = figure(plan.op === "sum" ? left : divide(left, ratio(BigInt(count))), unit, readable).text;
+    return {
+      rows: top.sort((a, b) => a - b), without,
+      text: `${plural(far, "cell")} ${far === 1 ? "is" : "are"} at least ${times.toLocaleString("en-US")} times the next largest, ${next}, and ${far === 1 ? "holds" : "hold"} ${part}% of the total. `
+        + `Without ${far === 1 ? "it" : "them"} the ${plan.op === "sum" ? "total" : "average"} is ${without}.`,
+    };
+  }
+  for (let part = 0n; part * 2n <= total; ) {
+    const row = order[taken.length];
+    part += BigInt(mantissas[row]);
+    taken.push(row);
+  }
+  if (taken.length * 2 >= used.length) return null;
+  return { rows: taken, text: `${plural(taken.length, "row")} of ${used.length.toLocaleString("en-US")} ${taken.length === 1 ? "makes" : "make"} up more than half the total.` };
+}
+
 /** The unfiltered figure with every row in it, which is what a plain column sum reports. */
 function naive(sheet: Sheet, plan: Plan, answer: Figure): string | null {
   if (plan.kind !== "aggregate" || plan.group || plan.options.totals === "include") return null;
@@ -579,11 +671,11 @@ function naive(sheet: Sheet, plan: Plan, answer: Figure): string | null {
   } catch { return null; }
 }
 
-export function execute(sheet: Sheet, plan: Plan, question = describe(sheet, plan)): Answer | Refusal {
+export function execute(sheet: Sheet, plan: Plan, question = describe(sheet, plan), deciding = true): Answer | Refusal {
   const run = new Run(sheet, plan);
   try {
     const result = solve(run);
-    return { kind: "answer", question, reading: describe(sheet, plan), plan, left: run.left, notes: run.notes, naive: naive(sheet, plan, result.figure), ...result };
+    return { kind: "answer", question, reading: describe(sheet, plan), plan, left: run.left, notes: run.notes, naive: naive(sheet, plan, result.figure), decides: deciding ? decides(sheet, plan, result) : null, ...result };
   } catch (error) {
     if (!(error instanceof Refused)) throw error;
     return { kind: "refusal", question, reason: error.message, cells: error.cells, choices: error.choices, span: null };
@@ -631,11 +723,14 @@ export function ask(sheet: Sheet, question: string): Answer | Refusal {
     const results = parsed.plans.map((plan) => execute(sheet, plan));
     // Two readings that light the same cells and give the same figure aren't a real choice.
     const answers = results.filter((result): result is Answer => result.kind === "answer");
-    const signature = (answer: Answer) => `${answer.name}|${answer.figure.ratio ?? answer.figure.text}|${answer.partCount}|${answer.beam.used}|${answer.beam.rows.length}|${answer.beam.rows[0]}`;
+    const signature = (answer: Answer) => `${answer.name}|${answer.figure.ratio ?? answer.figure.text}|${answer.name === null ? answer.partCount : 0}|${answer.beam.used}|${answer.beam.rows.length}|${answer.beam.rows[0]}`;
     if (answers.length === results.length && new Set(answers.map(signature)).size === 1) return { ...answers[0], question: clean };
     const readings = parsed.plans.map((plan) => describe(sheet, plan));
     return refuse(`That can be read ${parsed.plans.length === 2 ? "two ways" : `${parsed.plans.length} ways`}, and I won't pick one for you.`,
-      readings.slice(0, 5).map((reading) => ({ label: reading, question: reading })));
+      readings.slice(0, 5).map((reading, i) => {
+        const result = results[i];
+        return { label: reading, question: reading, ...(result.kind === "answer" ? { answer: { text: result.figure.text, name: result.name, beam: result.beam } } : {}) };
+      }));
   }
   const measures = sheet.columns.filter((column) => column.type === "number" && !column.year && !column.code && !column.numbers!.ordinal);
   const offers: Choice[] = [];

@@ -47,6 +47,9 @@ const COMPARE: [Comparison, string[][]][] = [
   ["≠", phrase("not equal to|other than|not|!=|≠")],
   ["=", phrase("equal to|equals|exactly|=")],
 ];
+/** Ways of saying "in this table", which narrow nothing. */
+const WHOLE = ["table", "chart", "list", "sheet", "spreadsheet", "data"].flatMap((noun) =>
+  ["in", "on", "from", "of"].flatMap((place) => ["the", "this"].map((article) => [place, article, noun]))).concat(phrase("in total|in all|in the file|total|per row|for each row|across all rows|over all rows"));
 const PARTS: Record<string, DatePart> = { year: "year", month: "month", quarter: "quarter", decade: "decade" };
 
 /** Words the grammar gives a meaning to, so names containing them get quoted. */
@@ -104,7 +107,7 @@ class Parser {
   private names(i: number) { return this.word(i).length > 2 && this.sheet.aliases.has(stem(this.word(i))); }
 
   skip(i: number, also?: Set<string>): number {
-    while (i < this.tokens.length && (FILLER.has(this.word(i)) || also?.has(this.word(i))) && !this.names(i)) i++;
+    while (i < this.tokens.length && (FILLER.has(this.word(i)) || also?.has(this.word(i)) || this.sheet.title.has(stem(this.word(i)))) && !this.names(i)) i++;
     if (i > this.far) this.far = i;
     return i;
   }
@@ -127,10 +130,14 @@ class Parser {
     else {
       // Headers such as Cruise (km/h) and €0.01 lose their symbols, so the question's are stepped over too.
       const key: string[] = [];
+      let letters = "";
       for (let next = i; key.length < this.sheet.longestAlias && this.tokens[next] && this.tokens[next].kind !== "quote"; next++) {
         if (this.tokens[next].kind === "symbol") { if (/[<>=≥≤≠]/.test(this.word(next))) break; continue; }
         key.push(stem(this.word(next)));
         add(key.join(" "), next + 1);
+        letters += this.word(next).toLowerCase();
+        const joined = key.length > 1 ? this.sheet.joined.get(letters) : undefined;
+        if (joined !== undefined && !found.some((step) => step[1] === next + 1)) found.push([joined, next + 1]);
       }
     }
     for (const [, next] of found) if (next > this.far) this.far = next;
@@ -328,10 +335,10 @@ class Parser {
     return found;
   }
 
-  private grouping(start: number): Step<Group>[] {
+  private grouping(start: number): Step<Group | null>[] {
     const i = this.eat(start, phrase("by|per|for each|for every|in each|each|grouped by|broken down by|across"));
     if (i < 0) return [];
-    const found: Step<Group>[] = [];
+    const found: Step<Group | null>[] = [];
     const at = this.skip(i, new Set(["different"]));
     const part = PARTS[this.word(at)];
     if (part) {
@@ -344,7 +351,12 @@ class Parser {
       }
       if (at + 1 > this.far) this.far = at + 1;
     }
-    for (const [col, next] of this.column(at)) if (!(part && next === at + 1 && this.sheet.columns[col].type === "date")) found.push([{ col, part: null }, next]);
+    for (const [col, next] of this.column(at)) {
+      if (part && next === at + 1 && this.sheet.columns[col].type === "date") continue;
+      // "per order (each row in the data)" says what one row is, and splits nothing up.
+      const row = this.eat(next, phrase("each row|one row|one per row|each row is one"));
+      found.push(row > 0 ? [null, row] : [{ col, part: null }, next]);
+    }
     return found;
   }
 
@@ -357,7 +369,8 @@ class Parser {
 
   /** Everything after the measure: groups, conditions and options, to the end of the question. */
   rest(i: number, depth = 0): { group: Group | null; filters: Filter[]; options: Options }[] {
-    const at = this.skip(i);
+    let at = this.skip(i);
+    for (let next = this.eat(at, WHOLE); next > 0; next = this.eat(at, WHOLE)) at = this.skip(next);
     if (at >= this.tokens.length) return [{ group: null, filters: [], options: DEFAULTS }];
     if (depth > 6) return [];
     const option = this.option(at);
@@ -404,9 +417,10 @@ class Parser {
 
   private counts(i: number): Plan[] {
     const plans: Plan[] = [];
-    let at = this.eat(i, phrase("how many|count of|count|total number of|number of|total count of"));
+    let at = this.eat(i, phrase("how many|count how many|count of|count|total number of|number of|total count of"));
     if (at < 0) return plans;
     at = this.skip(at, new Set(["total"]));
+    if (this.word(at) === "row" && this.word(at + 1) === "entries") at++;
     const distinct = this.eat(at, phrase("different|distinct|unique|separate"));
     if (distinct > 0) at = distinct;
     const count = (op: Operation, col: number | null, next: number) => {
@@ -417,7 +431,11 @@ class Parser {
     for (const [col, next] of this.column(at)) {
       const column = this.sheet.columns[col];
       if (distinct > 0) count("distinct", col, next);
-      else if (column.type === "number" && !column.year && !column.code && !column.numbers!.ordinal) count("sum", col, next);
+      else if (column.type === "number" && !column.year && !column.code && !column.numbers!.ordinal) {
+        count("sum", col, next);
+        // "How many goals" adds goals up. "How many face values" may only want them counted.
+        if (column.numbers!.unit || column.numbers!.mixedUnits || column.numbers!.scale) count("count", null, next);
+      }
       else {
         count("count", null, next);
         if (!this.unique(col)) count("distinct", col, next);
@@ -432,7 +450,9 @@ class Parser {
       for (const [col, after] of this.measure(next)) {
         const swapped = this.swaps(i, op === "max" || op === "min", col);
         for (const tail of this.rest(after)) {
-          plans.push({ kind: "aggregate", op, col, then: null, ...tail });
+          // "Average sale per order", where every row is its own order, asks for one average.
+          const each = op === "mean" && tail.group && !tail.group.part && this.eat(this.skip(after), phrase("per|for each|for every")) > 0 && this.unique(tail.group.col);
+          plans.push({ kind: "aggregate", op, col, then: null, ...tail, ...(each ? { group: null } : {}) });
           if (swapped) plans.push({ kind: "aggregate", op: op === "max" ? "min" : "max", col, then: null, ...tail });
         }
       }
@@ -612,7 +632,7 @@ class Parser {
 
   parse(): Plan[] {
     const starts = new Set([0]);
-    const wrapped = this.eat(0, phrase("what is|what s|what was|what are|what were|what|which|show me|show|give me|give|tell me|find|calculate|list|name"));
+    const wrapped = this.eat(0, phrase("in what|in which|what is|what s|what was|what are|what were|what|which|show me|show|give me|give|tell me|find|calculate|list|name"));
     if (wrapped > 0) starts.add(this.skip(wrapped));
     starts.add(this.skip(0));
     const plans: Plan[] = [];

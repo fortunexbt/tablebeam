@@ -5,7 +5,7 @@ import { planKey } from "./plan.ts";
 import { parse, RESERVED } from "./parse.ts";
 import { keyOf, stem, words, type Sheet } from "./sheet.ts";
 
-const OPERATIONS = { sum: "Total", mean: "Average", median: "Median" } as const;
+const OPERATIONS = { sum: "Total", mean: "Average", median: "Median" } as const satisfies Record<string, string>;
 const OUTER = { sum: "Total", mean: "Average", median: "Median" } as const;
 const COMPARISONS = { "=": "is", "≠": "is not", ">": "is more than", "≥": "is at least", "<": "is less than", "≤": "is at most" } as const;
 const DATES = { "=": "is in", "≠": "is not", ">": "is after", "≥": "is since", "<": "is before", "≤": "is until" } as const;
@@ -64,7 +64,8 @@ function write(sheet: Sheet, plan: Plan, quoted: boolean): string {
       const plain = () => {
         if (op === "count") return then ? "number of rows" : "How many rows";
         if (op === "distinct") return `How many different ${name(col!)}`;
-        const word = op === "min" || op === "max" ? capital(extreme(sheet, col!, op === "max")) : OPERATIONS[op];
+        if (op === "min" || op === "max") return capital(extreme(sheet, col!, op === "max")) + ` ${name(col!)}`;
+        const word = OPERATIONS[op];
         return `${then ? word.toLowerCase() : word} ${name(col!)}`;
       };
       const inner = plain();
