@@ -29,7 +29,7 @@ const TABLE = {
 };
 const QUESTION = { type: "string", description: "One question in plain words that names columns, for example: total sales by region where year is 2024" };
 const CLAIMED = {
-  description: "The number to explain, as it was written. Give every number from the same answer as a list: together they identify a calculation far better than one.",
+  description: "The number to explain, as it was written. Give every number from the same answer as a list to have them explained together.",
   anyOf: [{ type: "string" }, { type: "array", items: { type: "string" }, maxItems: 24 }],
 };
 

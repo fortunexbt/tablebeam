@@ -10,7 +10,7 @@ Try it at [tablebeam-eight.vercel.app](https://tablebeam-eight.vercel.app). Ever
 
 ## What it does
 
-**Works backwards from a number.** It runs thousands of small calculations over the table and keeps the ones that round to the number you gave. They include mistakes: a total row added in, numbers sorted as text, a row counted twice, only the first rows read, a cell skipped because of its commas. Paste a whole answer and its numbers are explained together, which says far more than one number can.
+**Works backwards from a number.** It runs thousands of small calculations over the table and keeps the ones that round to the number you gave. They include mistakes: a total row added in, numbers sorted as text, a row counted twice, only the first rows read, a cell skipped because of its commas. Paste a whole answer and its numbers are explained together, under one mistake.
 
 **Says when it can't tell.** Small round numbers match many things. Each match comes with the chance that a number of that size would match something as simple by luck. When that is above 1 in 10, it says so and gives the matches as possibilities.
 
@@ -48,21 +48,18 @@ To let a local model put your question into the table's words, set `LLM_BASE_URL
 
 ## How far to trust it
 
-pandas, SQLite and DuckDB gave wrong answers to real [WikiTableQuestions](https://github.com/ppasupat/WikiTableQuestions) questions, and each wrong value was traced to what the program does with the file. [`eval/reverse/`](eval/reverse/) gives the search the table, the wrong number and the question, and hides the cause. On 45 tables held out while it was built:
+pandas, SQLite and DuckDB gave wrong answers to real [WikiTableQuestions](https://github.com/ppasupat/WikiTableQuestions) questions, and each wrong value was traced to what the program does with the file. [`eval/reverse/`](eval/reverse/) gives the search the table and the wrong number and hides the cause.
 
-| 133 recorded wrong values | First explanation is the true cause | In the first three |
-|---|---|---|
-| with the question | 80.5% (107) | 88.7% (118) |
-| with only the table and the number | 77.4% (103) | 85.7% (114) |
+On tables held out while it was built, the true cause ranked first for 77.4% of the errors: 103 of 133 recorded values, or 46 of the 61 distinct ones, since the three programs often agree. It was in the first three for 114 of 133. The search was sure enough to answer 80 times and right in 73 of those. Given the question in its original words, the cause ranked first for 107 of 133, or 48 of 61 distinct.
 
-With the question, it was sure enough to answer 87 times and right in 80 of those. The three programs often give the same wrong value. Counting each once, the first explanation is right for 48 of 61.
+AI models are a harder case. On 1,097 wrong numbers from language models, published by GBDI with no cause on record, it answered for 15.2%, against 6.1% for made-up numbers of the same shape. Whether those explanations are the true ones is unknown. That run isn't in `results.json`; the [evaluation notes](eval/reverse/README.md) say how to repeat it.
 
-Not measured: how often it explains a number that means nothing, how it does on mistakes made by AI models, and how the exact answers do on questions in people's own words. `eval/results.md` is from the previous Python engine and is kept for the wrong values it records.
+There is no held-out score for several numbers at once, correct answers, grouped values or the stated chances, and none for the exact answers on questions in people's own words. `eval/results.md` is from the previous Python engine and is kept for the wrong values it records.
 
 The main limits:
 
 - It only finds calculations it knows: one or two steps over one table. It can't see a join, a formula across several tables, or a wrong cell in your data unless that cell stands far apart.
-- Two mistakes that give the same number look the same. You get both.
+- Two mistakes that give the same number look the same, and small counts are often ambiguous.
 - Questions have to name the table's columns. Most questions in people's own words are refused.
 - A receipt shows that the arithmetic holds for this table. It isn't signed.
 

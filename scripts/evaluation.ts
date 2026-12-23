@@ -31,17 +31,18 @@ const strip = (share: Share, what: string) => `<div class="strip">${cells([{ kin
 /** Every figure here is from the half of the tables the search was not tuned on. */
 function backwards(): string {
   const { wtq } = (read("eval/reverse/results.json") as { test: Backwards }).test, asked = wtq.verbatim, alone = wtq.none;
-  const misses = asked.misses.filter((miss) => miss.answered);
+  const misses = alone.misses.filter((miss) => miss.answered);
   return `<section><h1>How often does it name the right mistake?</h1>
-  <p>pandas, SQLite and DuckDB gave wrong answers to real questions about Wikipedia tables, and each wrong value could be traced to what the program does with the file. The search got the table, the wrong number and the question, and never the cause. These ${whole(asked.tables)} tables were held out while it was built.</p>
-  <div class="strips">${strip(asked.top1, "Its first explanation is the true cause")}${strip(asked.top3, "The true cause is in its first three")}</div>
-  <p>It was sure enough to answer for ${of(asked.answered)}, and right in ${of(asked.rightWhenAnswered)} of those. For the others it said it can’t tell and listed what it had found.</p>
-  <p>With only the table and the number, and no question, the first explanation is right for ${of(alone.top1)}.</p>
-  <p>The three programs often give the same wrong value to the same question. Counting each of those once, the first explanation is right for ${of(asked.distinctTop1)}.</p>
+  <p>pandas, SQLite and DuckDB gave wrong answers to real questions about Wikipedia tables, and each wrong value could be traced to what the program does with the file. The search got the table and the wrong number, and never the cause. These ${whole(alone.tables)} tables were held out while it was built.</p>
+  <div class="strips">${strip(alone.top1, "Its first explanation is the true cause")}${strip(alone.top3, "The true cause is in its first three")}</div>
+  <p>The three programs often give the same wrong value, so these ${whole(alone.top1.n)} values hold ${whole(alone.distinctTop1.n)} different cases. Counting each once, the first explanation is right for ${of(alone.distinctTop1)}.</p>
+  <p>It was sure enough to answer for ${of(alone.answered)}, and right in ${of(alone.rightWhenAnswered)} of those. For the others it said it can’t tell and listed what it had found. Small counts are often ambiguous, because many calculations give 10.</p>
+  <p>Given the question in its original words as well, the first explanation is right for ${of(asked.top1)}, or ${of(asked.distinctTop1)} counting each case once.</p>
   ${misses.length ? `<details><summary>All ${whole(misses.length)} times it was sure and wrong</summary><div class="wide"><table class="wordy"><thead><tr><th scope="col">Number</th><th scope="col">It said</th><th scope="col">Recorded cause</th></tr></thead><tbody>${misses.map((miss) => `<tr><td>${escape(miss.claimed)}</td><td>${escape(miss.best?.text ?? "")}</td><td>${escape((miss.cause || "other").replaceAll("_", " ").replaceAll("+", " and "))}<small>${escape(PROGRAMS[miss.engine ?? ""] ?? miss.engine ?? "")}</small></td></tr>`).join("")}</tbody></table></div></details>` : ""}</section>
-  <section><h2>What I haven’t measured</h2>
-  <p>These are mistakes made by programs, not by AI models. Nobody has published how a model reached its wrong numbers, so there is no score for that.</p>
-  <p>I also have no held-out figure for how often it explains a number that means nothing, or for how well the exact answers do on questions in people’s own words. The chance beside each match is worked out from the table and hasn’t been checked against made-up numbers here.</p>
+  <section><h2>On numbers AI models got wrong</h2>
+  <p>The GBDI benchmark published 1,097 different wrong numbers from language models. Nobody recorded how the models reached them, so I can’t say how often an explanation is the true one. The search answered for 15.2% of them. It also answered for 6.1% of made-up numbers of the same shape. Most of those questions need several steps, which it doesn’t cover.</p></section>
+  <section><h2>What isn’t measured</h2>
+  <p>I have no held-out score for several numbers at once, for correct answers, for values split into groups, or for the chance shown beside each match. The exact answers haven’t been scored on questions in people’s own words.</p>
   <p>The held-out tables aren’t fully blind. The kinds of error in them were known when the list of mistakes was chosen.</p></section>`;
 }
 
