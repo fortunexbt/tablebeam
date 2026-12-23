@@ -4,8 +4,8 @@
  *     node eval/reverse/measure.ts test --write
  */
 
-import { readFileSync, writeFileSync } from "node:fs";
-import { CANNOT_TELL as CANNOT, explain, explainSheet, toSheet, type Explanation, type SearchReport } from "../../engine/reverse/index.ts";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { CANNOT_TELL as CANNOT, explain, explainSheet, explainStream, toSheet, type Explanation, type SearchReport } from "../../engine/reverse/index.ts";
 import { readAsked } from "../../engine/reverse/asked.ts";
 import { readClaim } from "../../engine/reverse/claim.ts";
 import { Ledger } from "../../engine/reverse/ledger.ts";
@@ -28,11 +28,22 @@ const section = (name: string, run: () => unknown) => { if (!wanted.length || wa
 /** The first call compiles the code. Nobody's second question pays for that. */
 for (const item of cases.right.slice(0, 40)) explain({ table: tableOf(item.table), claimed: item.truth, budgetMs: BUDGET });
 
+/** The engines often give the same wrong value to the same question. That is one search. */
+const answered = new Map<string, { report: SearchReport; cpu: number; wall: number }>();
+function search(key: string, request: Parameters<typeof explain>[0]) {
+  let known = answered.get(key);
+  if (!known) {
+    const wall = performance.now(), busy = cpu(), report = explain(request);
+    answered.set(key, (known = { report, cpu: cpu() - busy, wall: performance.now() - wall }));
+  }
+  return known;
+}
+
 interface Tally { n: number; top1: number; top3: number; found: number; said: number; saidRight: number; cpu: number[]; wall: number[]; misses: object[] }
 const tally = (): Tally => ({ n: 0, top1: 0, top3: 0, found: 0, said: 0, saidRight: 0, cpu: [], wall: [], misses: [] });
 function score(into: Tally, id: string, request: Parameters<typeof explain>[0], right: (one: Explanation) => boolean, more: object) {
-  const wall = performance.now(), busy = cpu(), report = explain(request);
-  into.cpu.push(cpu() - busy); into.wall.push(performance.now() - wall);
+  const one = search(`${id}|${request.question ?? ""}|${String(request.claimed)}`, request), { report } = one;
+  into.cpu.push(one.cpu); into.wall.push(one.wall);
   const at = report.explanations.findIndex(right);
   into.n++;
   if (at === 0) into.top1++;
@@ -57,7 +68,7 @@ section("recorded", () => Object.fromEntries((["wtq", "numeric", "grouped"] as c
   return [[set, Object.fromEntries(Object.entries(WORDING).flatMap(([wording, ask]) => {
     // The questions for these tables were written in the documented wording to begin with.
     if (set !== "wtq" && wording === "verbatim") return [];
-    const all = tally(), byCause = new Map<string, Tally>();
+    const all = tally(), byCause = new Map<string, Tally>(), apart = new Map<string, boolean>();
     for (const item of list) {
       const cause = item.cause.join("+"), one = byCause.get(cause) ?? tally();
       byCause.set(cause, one);
@@ -66,10 +77,13 @@ section("recorded", () => Object.fromEntries((["wtq", "numeric", "grouped"] as c
       score(all, item.id, request, (explanation) => isCause(item, explanation), { engine: item.engine, op: item.op, truth: item.truth, cause });
       one.n++;
       if (all.misses.length === before) one.top1++;
+      apart.set(`${item.id}|${item.claimed}`, all.misses.length === before);
     }
     line(`${set}, ${wording}`, all);
+    const distinct = share([...apart.values()].filter(Boolean).length, apart.size);
+    say(`    counting each question and wrong value once: ${rate(distinct.hits, distinct.n)}`);
     showMisses(all);
-    return [[wording, { ...summary(all), byCause: Object.fromEntries([...byCause].map(([cause, t]) => [cause, share(t.top1, t.n)])), tables: new Set(list.map((item) => item.table)).size }]];
+    return [[wording, { ...summary(all), distinctTop1: distinct, byCause: Object.fromEntries([...byCause].map(([cause, t]) => [cause, share(t.top1, t.n)])), tables: new Set(list.map((item) => item.table)).size }]];
   }))]];
 })));
 
@@ -199,6 +213,31 @@ section("joint", () => {
   const levels = LEVELS.map((level) => ({ level, ...share(said.filter((chance) => chance <= level).length, said.length) }));
   for (const { level, hits, n } of levels) say(`    three decoys, stated chance of ${level} or less: ${rate(hits, n)}`);
   return { ...result, decoys: levels };
+});
+
+// Processor time, because this ran on a busy machine. Building the sheet is included.
+section("speed", () => {
+  const timed = (table: { columns: string[]; rows: string[][] }, claimed: string) => {
+    const start = cpu(), steps = explainStream({ sheet: toSheet(table), claimed, budgetMs: 600000 });
+    let step = steps.next();
+    const early = cpu() - start;
+    let found = step.value.explanations.length ? early : NaN;
+    while (!step.done) { step = steps.next(); if (Number.isNaN(found) && step.value.explanations.length) found = cpu() - start; }
+    return { rows: table.rows.length, columns: table.columns.length, searched: step.value.searched, foundMs: found, doneMs: cpu() - start };
+  };
+  const typical: ReturnType<typeof timed>[] = [], large: Record<string, object> = {};
+  // The time hardly depends on the number, so every table of this size can take part, question or not.
+  for (const name of readdirSync(`${here}../inputs/wtq/tables`).sort()) {
+    const table = tableOf(`wtq/tables/${name}`);
+    if (table.rows.length >= 100 && table.rows.length <= 600) typical.push(timed(table, "1234"));
+  }
+  for (const item of cases.wrong) if (item.set !== "wtq" && !large[item.table]) large[item.table] = timed(tableOf(item.table), item.claimed);
+  const rows = Array.from({ length: 100000 }, (_, at) => [`R${at}`, `G${at % 37}`, String((at * 7919) % 10007), ((at * 104729) % 9973 / 100).toFixed(2), String(2000 + (at % 20))]);
+  large["made up, 100,000 rows"] = timed({ columns: ["Id", "Group", "Units", "Cost", "Year"], rows }, String(rows.reduce((sum, row) => sum + Number(row[2]), 0)));
+  const times = typical.map(({ doneMs }) => doneMs);
+  say(`tables of 100 to 600 rows: ${typical.length}, processor time ${quantile(times, 0.5).toFixed(0)} ms median, ${quantile(times, 0.95).toFixed(0)} p95, ${Math.max(...times).toFixed(0)} most`);
+  for (const [name, one] of Object.entries(large)) say(`    ${name} ${JSON.stringify(one)}`);
+  return { tables: typical.length, medianMs: quantile(times, 0.5), p95Ms: quantile(times, 0.95), mostMs: Math.max(...times), large };
 });
 
 // Answers from language models that were wrong, with no cause on record. There is nothing to score but how often the
