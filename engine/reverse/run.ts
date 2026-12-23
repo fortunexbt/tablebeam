@@ -75,6 +75,8 @@ function reduce(op: "mean" | "max" | "min" | "median", values: Ratio[]): Ratio |
   return op === "min" ? sorted[0] : sorted.at(-1)!;
 }
 
+/** Adding hundreds of unlike fractions makes numbers of a hundred thousand digits. Sixty decimals settle any claim. */
+const settle = ({ n, d }: Ratio) => decimal((n * 10n ** 60n) / d, 60);
 const where = (rows: number[], col: number): CellAt[] => rows.map((row) => [row, col]);
 const nothing: Result = { value: null, text: null, cells: [], excluded: [] };
 
@@ -155,7 +157,9 @@ function runStep(sheet: Sheet, step: Step): Result {
       const groups = new Map<string, number[]>();
       for (const row of selectRows(sheet, step.inner.rows, step.inner.col)) {
         const key = keyOf(sheet.table.raw(row, step.by));
-        if (key) groups.set(key, [...(groups.get(key) ?? []), row]);
+        if (!key) continue;
+        const known = groups.get(key);
+        if (known) known.push(row); else groups.set(key, [row]);
       }
       const parts = [...groups.values()].map((rows) => aggregate(sheet, step.inner, rows)).filter((part) => part.value);
       const value = reduce(step.outer, parts.map((part) => part.value!));
@@ -175,7 +179,7 @@ function runStep(sheet: Sheet, step: Step): Result {
         parts.push(divide(top, bottom));
         cells.push(...here);
       }
-      const value = reduce("mean", parts);
+      const value = reduce("mean", parts.length > 200 ? parts.map(settle) : parts);
       return value ? { value: step.percent ? multiply(value, ratio(100n)) : value, text: null, cells, excluded } : nothing;
     }
   }
