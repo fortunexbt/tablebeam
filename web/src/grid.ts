@@ -16,7 +16,7 @@ export interface Run { left: number; top: number; width: number; height: number;
 
 /** Column widths as CSS grid tracks. Pure, so the build can lay out the first screen the same way. */
 export function tracks(info: TableInfo): { template: string; least: number } {
-  const sizes = info.columns.map((column) => Math.round(Math.min(Math.max(column.width * 8.6, column.name.length * 8.2 + 6, 44), 250) + 30));
+  const sizes = info.columns.map((column) => Math.round(Math.min(Math.max(column.width * (column.type === "number" ? 10.4 : 8.6), Math.min(column.name.length, 22) * 9.4 + 6, 44), 250) + 30));
   const first = Math.max(String(info.rows).length * 9 + 26, 48);
   return { template: `${first}px ${sizes.map((size, i) => `minmax(${size}px, ${info.columns[i].type === "number" ? size : Math.round(size * 1.5)}fr)`).join(" ")}`, least: first + sizes.reduce((a, b) => a + b, 0) };
 }
@@ -198,7 +198,8 @@ export class Grid {
     if (!info || !height) return;
     map.width = width * ratio; map.height = height * ratio;
     const pen = map.getContext("2d")!, cols = info.columns.length, count = this.rows;
-    if (!marks) return;
+    // Nothing to find when every row is already in view.
+    if (!marks || count * this.size.row + this.size.head <= this.size.height) return;
     const found = new Uint8Array(map.height);
     for (let at = 0; at < count; at++) {
       const row = this.order ? this.order[at] : at;

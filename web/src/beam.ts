@@ -41,7 +41,7 @@ void main() {
     float left = mix(source.x, cell.x, v), right = mix(source.y, cell.x + cell.z, v);
     float soft = mix(1.5, 13.0, v * (1.0 - v) * 2.0 + v * 0.35);
     strength = smoothstep(-soft, soft, at.x - left) * smoothstep(-soft, soft, right - at.x);
-    strength *= style.y * mix(1.25, 0.72, v) * (1.0 - smoothstep(front - 0.16, front, v * 0.92));
+    strength *= style.y * mix(1.0, 0.72, v) * (1.0 - smoothstep(front - 0.16, front, v * 0.92));
   } else {
     vec2 near = max(max(cell.xy - at, at - cell.xy - cell.zw), 0.0);
     float away = length(near) / ${REACH}.0;
@@ -136,11 +136,13 @@ export class Beam {
     const { sources, targets, clip } = scene;
     let count = 0;
     const put = (...values: number[]) => { if (count < MOST) data.set(values, count++ * FLOATS); };
+    const most = width < 761 ? 0.34 : 0.54;
     const each = sources.map((source) => targets.filter((target) => target.light === source.light).length);
     for (const target of targets) {
       sources.forEach((source, i) => {
         if (source.light !== target.light || target.top <= source.y) return;
-        const share = Math.min(0.34, 0.92 / Math.sqrt(each[i] + 1.5)) * (source.light === 2 ? 1 : 0.8);
+        // Overlapping shafts add up, so each gets the part that keeps text readable through all of them.
+        const share = Math.min(0.36, 1 - (1 - most) ** (1 / Math.max(each[i], 1))) * (source.light === 2 ? 1 : 0.85);
         put(source.left, source.right, source.y, 0, target.left, target.top, target.width, target.height, target.light, share, 0, 0);
       });
     }
