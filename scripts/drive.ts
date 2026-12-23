@@ -67,7 +67,7 @@ async function drive(name: string, browser: typeof chromium, size: keyof typeof 
     spent.sort((a, b) => a - b);
     return { median: spent[60], p95: spent[114] };
   });
-  console.log(`${name}: main thread while scrolling, ${pace.median.toFixed(1)} ms a frame at the median and ${pace.p95.toFixed(1)} ms at the 95th percentile`);
+  process.stdout.write(`${name}: main thread while scrolling, ${pace.median.toFixed(1)} ms a frame at the median and ${pace.p95.toFixed(1)} ms at the 95th percentile\n`);
   for (const path of ["evaluation", "nowhere"]) {
     if (path === "nowhere") { page.removeAllListeners("console"); }
     await check(path, () => page.goto(url + path), null);
@@ -80,5 +80,5 @@ await drive("chromium-phone", chromium, "phone");
 await drive("webkit-desktop", webkit, "desktop", true);
 await drive("webkit-phone", webkit, "phone");
 for (const line of wrong) console.error(line);
-console.log(wrong.length ? `${wrong.length} things went wrong` : "Every step worked, with no console errors and no sideways scroll");
+process.stdout.write(`${wrong.length ? `${wrong.length} things went wrong` : "Every step worked, with no console errors and no sideways scroll"}\n`);
 process.exit(wrong.length ? 1 : 0);
