@@ -481,7 +481,8 @@ export class Search {
   /** Two columns against each other: in total, row by row, and averaged over rows. */
   private pairs(mask: Mask): boolean {
     if (mask.slip !== NONE) return true;
-    const list = this.measures.filter((col) => { const column = this.sheet.columns[col]; return column.numbers && !column.year && !column.code && !column.numbers.ordinal; }).slice(0, 24);
+    // A ratio of ranks or codes is only worth trying if the question names them. Asked columns come first in measures.
+    const list = this.measures.filter((col) => { const column = this.sheet.columns[col]; return column.numbers && (this.asked.some((one) => one.cols.includes(col)) || !column.year && !column.code && !column.numbers.ordinal); }).slice(0, 24);
     const pick = Math.log2(Math.max(list.length, 1)), asksPair = this.asked.some((one) => one.cols.length > 1);
     const rowsOf = (col: number) => { const rows = this.scopes(col, false)[0].rows; return mask.test ? rows.filter(mask.test) : rows; };
     const sums = new Map(list.map((col) => { const [{ values, has }] = this.readings(col); return [col, rowsOf(col).reduce((acc, row) => acc + (has[row] ? values[row] : 0), 0)]; }));

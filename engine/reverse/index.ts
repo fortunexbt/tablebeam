@@ -104,7 +104,7 @@ function departures({ step, mistakes }: Program, asked: Asked[]): Mistake[] {
     const found: Mistake[] = [];
     const undone = mistakes.includes("joined_text") ? "sum" : mistakes.includes("kept_repeats") ? "distinct" : shape;
     if (one.shape !== undone && !(one.shape === "cell" && ["sum", "max", "min", "mean"].includes(undone))) found.push("wrong_operation");
-    if (one.cols.length && one.cols.join() !== cols.join()) found.push("wrong_column");
+    if (one.cols.length && cols.length && one.cols.join() !== cols.join()) found.push("wrong_column");
     if (rows && !mistakes.includes("ignored_filter") && !mistakes.includes("boundary")) {
       const key = (where: Rows["where"]) => where.filter(({ col }) => col !== one.by).map((each) => JSON.stringify(each)).sort().join();
       if (key(rows.where) !== key(one.where) || (by !== null && by !== one.by && !mistakes.includes("average_of_averages"))) found.push("wrong_filter");
