@@ -57,8 +57,10 @@ export function readDate(cell: string): DateReading | null {
     return month ? wrap(moment(+m[2], month, 1, "month")) : null;
   }
   if ((m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(text))) return wrap(moment(+m[3], +m[2], +m[1]));
-  if ((m = /^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/.exec(text))) {
-    const [dayFirst, monthFirst] = [moment(+m[3], +m[2], +m[1]), moment(+m[3], +m[1], +m[2])];
+  if ((m = /^(\d{1,2})[/-](\d{1,2})[/-](\d{4})(?:,? (\d{1,2}):(\d{2})(?::(\d{2}))?(?: ?([AP])M)?)?$/i.exec(text))) {
+    const hour = m[7] ? (+m[4] % 12) + (/p/i.test(m[7]) ? 12 : 0) : +(m[4] ?? 0);
+    const read = (month: number, day: number) => moment(+m![3], month, day, m![4] ? "time" : "day", hour, +(m![5] ?? 0), +(m![6] ?? 0));
+    const [dayFirst, monthFirst] = [read(+m[2], +m[1]), read(+m[1], +m[2])];
     return dayFirst || monthFirst ? { kind: "slashed", dayFirst, monthFirst } : null;
   }
   if (/^(1[5-9]|20)\d{2}$/.test(text)) return wrap(moment(+text, 1, 1, "year"));

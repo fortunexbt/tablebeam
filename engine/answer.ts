@@ -48,7 +48,7 @@ export interface Answer {
   /** What the figure would be with the summary rows left in, when there are any. */
   naive: string | null;
   /** The fewest rows that decide the answer, and what happens without them. */
-  decides: { rows: number[]; text: string } | null;
+  decides: { rows: number[]; text: string; /** The figure with those rows gone, when they stand far apart from the rest. */ without?: string } | null;
   plan: Plan;
 }
 
@@ -582,6 +582,17 @@ function working(run: Run, op: "sum" | "mean" | "median" | "min" | "max", col: n
 
 const removed = (rows: number[]) => (rows.length === 1 ? `row ${rows[0] + 1}` : `${rows.length.toLocaleString("en-US")} rows`);
 
+/** How many of the largest values stand clear of the rest: at most one in eight, with a tenfold gap below them. */
+function farApart({ mantissas }: Numbers, order: number[]): number {
+  let widest = 10, count = 0;
+  for (let i = 1; i <= order.length / 8; i++) {
+    const [above, below] = [Number(mantissas[order[i - 1]]), Number(mantissas[order[i]])];
+    if (below <= 0) break;
+    if (above / below >= widest) { widest = above / below; count = i; }
+  }
+  return count;
+}
+
 /** What would change the answer: the runner-up, the cell at the edge, or the few rows that carry the total. */
 export function decides(sheet: Sheet, plan: Plan, answer: Pick<Answer, "beam" | "parts" | "name" | "figure">): Answer["decides"] {
   if (plan.kind !== "aggregate" && plan.kind !== "pick") return null;
@@ -628,6 +639,19 @@ export function decides(sheet: Sheet, plan: Plan, answer: Pick<Answer, "beam" | 
   const { mantissas } = numbers;
   const order = [...used].sort((a, b) => (mantissas[a] > mantissas[b] ? -1 : mantissas[a] < mantissas[b] ? 1 : a - b));
   const total = used.reduce((all, row) => all + BigInt(mantissas[row]), 0n), taken: number[] = [];
+  const far = farApart(numbers, order);
+  if (far) {
+    const top = order.slice(0, far), rest = order.slice(far), next = figure(value(numbers, rest[0]), unit, readable).text;
+    const times = Math.floor(Number(BigInt(mantissas[top.at(-1)!]) / BigInt(mantissas[rest[0]])));
+    const { total: left, count } = sum(numbers, rest);
+    const part = toFixed(multiply(divide(sum(numbers, top).total, whole), ratio(100n)), 0);
+    const without = figure(plan.op === "sum" ? left : divide(left, ratio(BigInt(count))), unit, readable).text;
+    return {
+      rows: top.sort((a, b) => a - b), without,
+      text: `${plural(far, "cell")} ${far === 1 ? "is" : "are"} at least ${times.toLocaleString("en-US")} times the next largest, ${next}, and ${far === 1 ? "holds" : "hold"} ${part}% of the total. `
+        + `Without ${far === 1 ? "it" : "them"} the ${plan.op === "sum" ? "total" : "average"} is ${without}.`,
+    };
+  }
   for (let part = 0n; part * 2n <= total; ) {
     const row = order[taken.length];
     part += BigInt(mantissas[row]);

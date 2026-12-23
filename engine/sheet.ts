@@ -40,6 +40,8 @@ export class Sheet {
   readonly summaries: Summaries;
   /** Stemmed header words to the columns they can mean. */
   readonly aliases = new Map<string, Alias[]>();
+  /** Headers written as one word, such as QUANTITYORDERED, by their letters. */
+  readonly joined = new Map<string, number>();
   readonly longestAlias: number;
   private values: Map<string, ValueRef[]> | null = null;
   longestValue = 0;
@@ -53,8 +55,12 @@ export class Sheet {
     this.summaries = findSummaries(table, this.columns);
     let longest = 0;
     for (const { index, name } of this.columns) {
+      if (/^[\p{L}\p{N}]{7,}$/u.test(name.trim())) {
+        this.joined.set(name.trim().toLowerCase(), index);
+        longest = Math.max(longest, 4);
+      }
       const full = words(name).map(stem);
-      const short = [outer(name), name.replace(/^\W*(?:number|no\.?|amount|total number|#)\s+of\s+/i, ""), name.replace(/\s(?:US\$|USD|EUR|GBP|km\/h|mph)$/, "")];
+      const short = [outer(name), name.replace(/^\W*(?:number|no\.?|amount|total number|#)\s+of\s+/i, ""), name.replace(/(?<=.{3})\s?(?:number|id|code)$/i, ""), name.replace(/\s(?:US\$|USD|EUR|GBP|km\/h|mph)$/, "")];
       for (const [position, form] of [full, ...short.map((text) => words(text).map(stem))].entries()) {
         const key = form.join(" ");
         if (!key) continue;
