@@ -1,6 +1,6 @@
 /** Builds web/dist: bundles the page, renders the first screen into the HTML and writes the evaluation page. */
 
-import { build } from "esbuild";
+import { build, transform } from "esbuild";
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { readTable, Sheet } from "../engine/index.ts";
 import { explainStream } from "../engine/reverse/index.ts";
@@ -25,7 +25,7 @@ await build({
 const cases = JSON.parse(read("web/data/cases.json")) as Boot["cases"], tables = JSON.parse(read("web/data/tables.json")) as Boot["tables"];
 for (const { file } of Object.values(tables)) cpSync(at(`web/data/${file}`), at(`web/dist/data/${file}`));
 cpSync(at("web/static/"), at("web/dist/"), { recursive: true });
-writeFileSync(at("web/dist/styles.css"), (await build({ entryPoints: [at("web/styles.css").pathname], minify: true, write: false, loader: { ".woff2": "file" }, external: ["*.woff2"] })).outputFiles[0].text);
+writeFileSync(at("web/dist/styles.css"), (await transform(read("web/styles.css"), { loader: "css", minify: true })).code);
 
 // The first screen's words, rows and light, made by the same code the worker runs.
 const [first] = cases, sheet = new Sheet(readTable(readFileSync(at(`web/data/${tables[first.table].file}`))));

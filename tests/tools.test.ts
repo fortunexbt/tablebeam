@@ -38,13 +38,13 @@ test("an agent can list the tools and check a claim over stdio", async () => {
 });
 
 test("an ambiguous question comes back with every reading and no pick", async () => {
-  const said = await call("answer", { table: { columns: ["Team", "Home points", "Away points"], rows: [["A", 10, 1], ["B", 5, 20]] }, question: "team with the most points" }) as { status: string; readings: { answer: string }[] };
+  const said = await call("answer", { table: { columns: ["Team", "Rank", "Points"], rows: [["Reds", 1, 90], ["Blues", 2, 80], ["Greens", 3, 70]] }, question: "highest rank" }) as { status: string; readings: { answer: string }[] };
   assert.equal(said.status, "ambiguous");
-  assert.deepEqual(said.readings.map((reading) => reading.answer).sort(), ["A", "B"]);
+  assert.deepEqual(said.readings.map((reading) => reading.answer).sort(), ["1", "3"]);
 });
 
 test("several numbers from one answer are explained together", async () => {
-  const said = await call("explain_number", { table: { path: medals }, claimed: ["66", "60"] }) as { explanations: { mistake: string }[] };
+  const said = await call("explain_number", { table: { path: medals }, claimed: ["66", "64"] }) as { explanations: { mistake: string }[] };
   assert.equal(said.explanations[0].mistake, "total_row");
 });
 
@@ -64,6 +64,6 @@ test("the command line explains a number and says when it can't", () => {
   const found = run("explain", medals, "66", "--question", "total number of gold medals");
   assert.equal(found.status, 0);
   assert.match(found.stdout, /consistent with/i);
-  assert.equal(run("explain", medals, "123456789").status, 2);
+  assert.equal(run("explain", medals, "987.65432").status, 2);
   assert.match(run().stdout, /tablebeam ask/);
 });
