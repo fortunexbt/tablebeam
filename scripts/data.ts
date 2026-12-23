@@ -1,4 +1,4 @@
-/** Rebuilds the tables in web/data and the model answers in eval/inputs/gbdi from their publishers.
+/** Rebuilds the tables in web/data from their publishers.
  *
  *   node scripts/data.ts             download what the repository already pins and check its hashes
  *   node scripts/data.ts --quakes    download the earthquake catalogue again as well
@@ -17,7 +17,6 @@ const sha = (data: string | Uint8Array) => createHash("sha256").update(data).dig
 const field = (text: string) => (/[",\r\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text);
 const csv = (rows: string[][]) => rows.map((row) => row.map(field).join(",")).join("\n") + "\n";
 mkdirSync(at("web/data/"), { recursive: true });
-mkdirSync(at("eval/inputs/gbdi/"), { recursive: true });
 
 async function get(url: string): Promise<Uint8Array> {
   const response = await fetch(url);
@@ -27,13 +26,11 @@ async function get(url: string): Promise<Uint8Array> {
 
 const GBDI = "https://raw.githubusercontent.com/645-t/GBDI-ICLR-2027/df153c464e82d0c63229d0b5399c883d6eb3d505/";
 const PINNED: Record<string, string> = {
-  "results/qa.json.gz": "380af4fc3398699aff29da14233f5b2a167165babfdd7484b2f3edb2853deeaf",
   "data/radar_t.json.gz": "af7d3a3c0ae47305a9f043012c68492a383621d5221bbe7e61c6809240efd168",
 };
 interface View { example_id: string; task_id: string; artifact_type: string; question: string; answer: unknown; headers: string[]; rows: string[][] }
-interface Run { recipe: string; example_id: string; answer: string; valid_submission: boolean; correct: boolean }
 
-async function models() {
+async function faulty() {
   const files = new Map<string, Uint8Array>();
   for (const [path, hash] of Object.entries(PINNED)) {
     const data = await get(GBDI + path);
@@ -42,23 +39,10 @@ async function models() {
   }
   const parse = <T>(path: string) => JSON.parse(gunzipSync(files.get(path)!).toString()) as T;
   const views = new Map(parse<View[]>("data/radar_t.json.gz").map((view) => [view.example_id, view]));
-  const wrong = new Map<string, { view: string; claimed: string; runs: string[] }>();
-  for (const { recipe, example_id, answer, valid_submission, correct } of parse<Run[]>("results/qa.json.gz")) {
-    const claimed = String(answer ?? "").trim();
-    if (correct || !valid_submission || !recipe.startsWith("baseline-") || !views.has(example_id) || !/^-?\d+(\.\d+)?$/.test(claimed)) continue;
-    const key = `${example_id}|${Number(claimed)}`, known = wrong.get(key) ?? { view: example_id, claimed, runs: [] };
-    known.runs.push(recipe.replace("baseline-", ""));
-    wrong.set(key, known);
-  }
-  const used = new Set([...wrong.values()].map((item) => item.view));
-  const tables = [...views.values()].filter((view) => used.has(view.example_id));
-  const packed = gzipSync(JSON.stringify({ answers: [...wrong.values()], views: tables }), { level: 9 });
-  writeFileSync(at("eval/inputs/gbdi/wrong-answers.json.gz"), packed);
   const view = (task: string, kind: string) => [...views.values()].find((item) => item.task_id === task && item.artifact_type === kind)!;
   const orders = view("sales", "outliers"), eelgrass = view("northern-hemisphere-eelgrass-habitats", "outliers");
   writeFileSync(at("web/data/orders.csv"), csv([orders.headers, ...orders.rows]));
   writeFileSync(at("web/data/eelgrass.csv"), csv([eelgrass.headers, ...eelgrass.rows]));
-  process.stdout.write(`${wrong.size} different wrong numbers over ${tables.length} tables\n`);
 }
 
 /** Tables the evaluation already pins, copied so the page can load them. */
@@ -89,6 +73,6 @@ async function quakes() {
   process.stdout.write(`${rows.length - 1} earthquakes\n`);
 }
 
-await models();
+await faulty();
 wikipedia();
 if (process.argv.includes("--quakes") || !existsSync(at("web/data/earthquakes.csv.gz"))) await quakes();
