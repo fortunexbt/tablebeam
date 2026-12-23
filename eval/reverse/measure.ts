@@ -201,6 +201,38 @@ section("joint", () => {
   return { ...result, decoys: levels };
 });
 
+// Answers from language models that were wrong, with no cause on record. There is nothing to score but how often the
+// search answers at all, next to how often it answers for a number with nothing behind it.
+const folder = flags.find((flag) => flag.startsWith("--gbdi="))?.slice(7);
+if (folder) section("gbdi", () => {
+  type Answer = { table: string; claimed: string; correct: boolean; runs: number };
+  const answers: Answer[] = JSON.parse(readFileSync(`${folder}/answers.json`, "utf8")), result: Record<string, object> = {};
+  for (const correct of [false, true]) {
+    const list = answers.filter((item) => item.correct === correct), times: number[] = [], named: Record<string, number> = {}, examples: object[] = [];
+    let said = 0, slip = 0, none = 0, tried = 0, lucky = 0;
+    for (const item of list) {
+      const table = JSON.parse(readFileSync(`${folder}/tables/${item.table}`, "utf8")) as { columns: string[]; rows: string[][]; answer: string; question: string };
+      const request = { table: { columns: table.columns, rows: table.rows }, budgetMs: BUDGET }, busy = cpu();
+      const report = explain({ ...request, claimed: item.claimed }), [one] = report.explanations;
+      times.push(cpu() - busy);
+      if (!one) none++;
+      if (!report.reason) {
+        said++;
+        if (one.mistake) slip++;
+        named[one.mistake ?? "no slip"] = (named[one.mistake ?? "no slip"] ?? 0) + 1;
+        if (one.chance < 0.001) examples.push({ table: item.table, truth: table.answer, claimed: item.claimed, best: best(report) });
+      }
+      for (const claimed of decoysOf({ truth: item.claimed } as Case, 1, hash(item.table + item.claimed))) { tried++; if (!explain({ ...request, claimed }).reason) lucky++; }
+    }
+    const name = correct ? "right" : "wrong";
+    say(`language models, ${name}: answered ${rate(said, list.length)}  named a slip ${rate(slip, list.length)}  nothing found ${rate(none, list.length)}  decoys answered ${rate(lucky, tried)}  cpu ${quantile(times, 0.5).toFixed(1)} / ${quantile(times, 0.95).toFixed(1)} ms`);
+    say(`    ${JSON.stringify(named)}`);
+    if (verbose) for (const one of examples) say(`    ${JSON.stringify(one)}`);
+    result[name] = { answered: share(said, list.length), namedSlip: share(slip, list.length), nothingFound: share(none, list.length), decoysAnswered: share(lucky, tried), slips: named, cpuMs: { median: quantile(times, 0.5), p95: quantile(times, 0.95) } };
+  }
+  return result;
+});
+
 if (flags.includes("--write")) {
   const file = `${here}results.json`;
   let known: Record<string, unknown> = {};
