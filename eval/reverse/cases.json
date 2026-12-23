@@ -957,40 +957,6 @@
    ]
   },
   {
-   "id": "nt-2361",
-   "set": "wtq",
-   "table": "wtq/tables/204_294.csv",
-   "split": "dev",
-   "question": "what was the nebraska cornhuskers highest rank of 2007",
-   "op": "min",
-   "col": 3,
-   "group": null,
-   "truth": "14",
-   "engine": "duckdb",
-   "claimed": "#14",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "nt-2361",
-   "set": "wtq",
-   "table": "wtq/tables/204_294.csv",
-   "split": "dev",
-   "question": "what was the nebraska cornhuskers highest rank of 2007",
-   "op": "min",
-   "col": 3,
-   "group": null,
-   "truth": "14",
-   "engine": "pandas",
-   "claimed": "#14",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
    "id": "nt-2410",
    "set": "wtq",
    "table": "wtq/tables/204_297.csv",
@@ -1485,57 +1451,6 @@
    ]
   },
   {
-   "id": "nt-5101",
-   "set": "wtq",
-   "table": "wtq/tables/203_183.csv",
-   "split": "test",
-   "question": "what is the highest ranking the team has ever received?",
-   "op": "min",
-   "col": 3,
-   "group": null,
-   "truth": "2",
-   "engine": "duckdb",
-   "claimed": "2nd",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "nt-5101",
-   "set": "wtq",
-   "table": "wtq/tables/203_183.csv",
-   "split": "test",
-   "question": "what is the highest ranking the team has ever received?",
-   "op": "min",
-   "col": 3,
-   "group": null,
-   "truth": "2",
-   "engine": "pandas",
-   "claimed": "2nd",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "nt-5101",
-   "set": "wtq",
-   "table": "wtq/tables/203_183.csv",
-   "split": "test",
-   "question": "what is the highest ranking the team has ever received?",
-   "op": "min",
-   "col": 3,
-   "group": null,
-   "truth": "2",
-   "engine": "sqlite",
-   "claimed": "2nd",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
    "id": "nt-5386",
    "set": "wtq",
    "table": "wtq/tables/203_339.csv",
@@ -1584,57 +1499,6 @@
    "text": false,
    "cause": [
     "total_row"
-   ]
-  },
-  {
-   "id": "nt-5470",
-   "set": "wtq",
-   "table": "wtq/tables/204_686.csv",
-   "split": "test",
-   "question": "what was the most amount of disclosed money payed for a transfer during this season?",
-   "op": "max",
-   "col": 4,
-   "group": null,
-   "truth": "6000000",
-   "engine": "duckdb",
-   "claimed": "£6,000,000",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "nt-5470",
-   "set": "wtq",
-   "table": "wtq/tables/204_686.csv",
-   "split": "test",
-   "question": "what was the most amount of disclosed money payed for a transfer during this season?",
-   "op": "max",
-   "col": 4,
-   "group": null,
-   "truth": "6000000",
-   "engine": "pandas",
-   "claimed": "£6,000,000",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "nt-5470",
-   "set": "wtq",
-   "table": "wtq/tables/204_686.csv",
-   "split": "test",
-   "question": "what was the most amount of disclosed money payed for a transfer during this season?",
-   "op": "max",
-   "col": 4,
-   "group": null,
-   "truth": "6000000",
-   "engine": "sqlite",
-   "claimed": "£6,000,000",
-   "text": true,
-   "cause": [
-    "text_order"
    ]
   },
   {
@@ -3218,57 +3082,6 @@
    "text": false,
    "cause": [
     "total_row"
-   ]
-  },
-  {
-   "id": "nt-11094",
-   "set": "wtq",
-   "table": "wtq/tables/204_686.csv",
-   "split": "test",
-   "question": "what is the larges fee listed?",
-   "op": "max",
-   "col": 4,
-   "group": null,
-   "truth": "6000000",
-   "engine": "duckdb",
-   "claimed": "£6,000,000",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "nt-11094",
-   "set": "wtq",
-   "table": "wtq/tables/204_686.csv",
-   "split": "test",
-   "question": "what is the larges fee listed?",
-   "op": "max",
-   "col": 4,
-   "group": null,
-   "truth": "6000000",
-   "engine": "pandas",
-   "claimed": "£6,000,000",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "nt-11094",
-   "set": "wtq",
-   "table": "wtq/tables/204_686.csv",
-   "split": "test",
-   "question": "what is the larges fee listed?",
-   "op": "max",
-   "col": 4,
-   "group": null,
-   "truth": "6000000",
-   "engine": "sqlite",
-   "claimed": "£6,000,000",
-   "text": true,
-   "cause": [
-    "text_order"
    ]
   },
   {
@@ -8296,57 +8109,6 @@
    ]
   },
   {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max)",
-   "set": "numeric",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max?",
-   "op": "min",
-   "col": 4,
-   "group": null,
-   "truth": "11.4",
-   "engine": "duckdb",
-   "claimed": "11,4",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max)",
-   "set": "numeric",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max?",
-   "op": "min",
-   "col": 4,
-   "group": null,
-   "truth": "11.4",
-   "engine": "pandas",
-   "claimed": "11,4",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max)",
-   "set": "numeric",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max?",
-   "op": "min",
-   "col": 4,
-   "group": null,
-   "truth": "11.4",
-   "engine": "sqlite",
-   "claimed": "11,4",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
    "id": "numeric/montpellier_rent_control_2023.csv mean(prix_min)",
    "set": "numeric",
    "table": "numeric/montpellier_rent_control_2023.csv",
@@ -8683,46 +8445,6 @@
    ]
   },
   {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by zone = 1",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_med where zone is 1?",
-   "op": "min",
-   "col": 3,
-   "group": [
-    0,
-    "1"
-   ],
-   "truth": "10.5",
-   "engine": "duckdb",
-   "claimed": "10,5",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by zone = 2",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_med where zone is 2?",
-   "op": "min",
-   "col": 3,
-   "group": [
-    0,
-    "2"
-   ],
-   "truth": "10.3",
-   "engine": "duckdb",
-   "claimed": "10,3",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
    "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by zone = 3",
    "set": "grouped",
    "table": "numeric/montpellier_rent_control_2023.csv",
@@ -8777,46 +8499,6 @@
    "truth": "9.5",
    "engine": "duckdb",
    "claimed": "10,1",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by zone = 1",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_med where zone is 1?",
-   "op": "min",
-   "col": 3,
-   "group": [
-    0,
-    "1"
-   ],
-   "truth": "10.5",
-   "engine": "pandas",
-   "claimed": "10,5",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by zone = 2",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_med where zone is 2?",
-   "op": "min",
-   "col": 3,
-   "group": [
-    0,
-    "2"
-   ],
-   "truth": "10.3",
-   "engine": "pandas",
-   "claimed": "10,3",
    "text": true,
    "cause": [
     "text_order"
@@ -8883,46 +8565,6 @@
    ]
   },
   {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by zone = 1",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_med where zone is 1?",
-   "op": "min",
-   "col": 3,
-   "group": [
-    0,
-    "1"
-   ],
-   "truth": "10.5",
-   "engine": "sqlite",
-   "claimed": "10,5",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by zone = 2",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_med where zone is 2?",
-   "op": "min",
-   "col": 3,
-   "group": [
-    0,
-    "2"
-   ],
-   "truth": "10.3",
-   "engine": "sqlite",
-   "claimed": "10,3",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
    "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by zone = 3",
    "set": "grouped",
    "table": "numeric/montpellier_rent_control_2023.csv",
@@ -8977,26 +8619,6 @@
    "truth": "9.5",
    "engine": "sqlite",
    "claimed": "10,1",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_med) by zone = 1",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_med where zone is 1?",
-   "op": "max",
-   "col": 3,
-   "group": [
-    0,
-    "1"
-   ],
-   "truth": "19.1",
-   "engine": "duckdb",
-   "claimed": "19,1",
    "text": true,
    "cause": [
     "text_order"
@@ -9063,26 +8685,6 @@
    ]
   },
   {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_med) by zone = 1",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_med where zone is 1?",
-   "op": "max",
-   "col": 3,
-   "group": [
-    0,
-    "1"
-   ],
-   "truth": "19.1",
-   "engine": "pandas",
-   "claimed": "19,1",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
    "id": "numeric/montpellier_rent_control_2023.csv max(prix_med) by zone = 3",
    "set": "grouped",
    "table": "numeric/montpellier_rent_control_2023.csv",
@@ -9137,26 +8739,6 @@
    "truth": "17.8",
    "engine": "pandas",
    "claimed": "9,7",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_med) by zone = 1",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_med where zone is 1?",
-   "op": "max",
-   "col": 3,
-   "group": [
-    0,
-    "1"
-   ],
-   "truth": "19.1",
-   "engine": "sqlite",
-   "claimed": "19,1",
    "text": true,
    "cause": [
     "text_order"
@@ -9417,546 +8999,6 @@
    "truth": "14.6",
    "engine": "duckdb",
    "claimed": "14,4",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by zone = 1",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where zone is 1?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    0,
-    "1"
-   ],
-   "truth": "12.6",
-   "engine": "duckdb",
-   "claimed": "12,6",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by zone = 2",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where zone is 2?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    0,
-    "2"
-   ],
-   "truth": "12.4",
-   "engine": "duckdb",
-   "claimed": "12,4",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by zone = 3",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where zone is 3?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    0,
-    "3"
-   ],
-   "truth": "11.8",
-   "engine": "duckdb",
-   "claimed": "11,8",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by zone = 4",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where zone is 4?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    0,
-    "4"
-   ],
-   "truth": "11.6",
-   "engine": "duckdb",
-   "claimed": "11,6",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by zone = 5",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where zone is 5?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    0,
-    "5"
-   ],
-   "truth": "11.4",
-   "engine": "duckdb",
-   "claimed": "11,4",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by zone = 1",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where zone is 1?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    0,
-    "1"
-   ],
-   "truth": "12.6",
-   "engine": "pandas",
-   "claimed": "12,6",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by zone = 2",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where zone is 2?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    0,
-    "2"
-   ],
-   "truth": "12.4",
-   "engine": "pandas",
-   "claimed": "12,4",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by zone = 3",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where zone is 3?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    0,
-    "3"
-   ],
-   "truth": "11.8",
-   "engine": "pandas",
-   "claimed": "11,8",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by zone = 4",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where zone is 4?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    0,
-    "4"
-   ],
-   "truth": "11.6",
-   "engine": "pandas",
-   "claimed": "11,6",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by zone = 5",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where zone is 5?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    0,
-    "5"
-   ],
-   "truth": "11.4",
-   "engine": "pandas",
-   "claimed": "11,4",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by zone = 1",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where zone is 1?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    0,
-    "1"
-   ],
-   "truth": "12.6",
-   "engine": "sqlite",
-   "claimed": "12,6",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by zone = 2",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where zone is 2?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    0,
-    "2"
-   ],
-   "truth": "12.4",
-   "engine": "sqlite",
-   "claimed": "12,4",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by zone = 3",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where zone is 3?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    0,
-    "3"
-   ],
-   "truth": "11.8",
-   "engine": "sqlite",
-   "claimed": "11,8",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by zone = 4",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where zone is 4?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    0,
-    "4"
-   ],
-   "truth": "11.6",
-   "engine": "sqlite",
-   "claimed": "11,6",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by zone = 5",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where zone is 5?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    0,
-    "5"
-   ],
-   "truth": "11.4",
-   "engine": "sqlite",
-   "claimed": "11,4",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by zone = 1",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where zone is 1?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    0,
-    "1"
-   ],
-   "truth": "22.9",
-   "engine": "duckdb",
-   "claimed": "22,9",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by zone = 3",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where zone is 3?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    0,
-    "3"
-   ],
-   "truth": "22.3",
-   "engine": "duckdb",
-   "claimed": "22,3",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by zone = 4",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where zone is 4?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    0,
-    "4"
-   ],
-   "truth": "22.4",
-   "engine": "duckdb",
-   "claimed": "22,4",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by zone = 5",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where zone is 5?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    0,
-    "5"
-   ],
-   "truth": "21.4",
-   "engine": "duckdb",
-   "claimed": "21,4",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by zone = 1",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where zone is 1?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    0,
-    "1"
-   ],
-   "truth": "22.9",
-   "engine": "pandas",
-   "claimed": "22,9",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by zone = 3",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where zone is 3?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    0,
-    "3"
-   ],
-   "truth": "22.3",
-   "engine": "pandas",
-   "claimed": "22,3",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by zone = 4",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where zone is 4?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    0,
-    "4"
-   ],
-   "truth": "22.4",
-   "engine": "pandas",
-   "claimed": "22,4",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by zone = 5",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where zone is 5?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    0,
-    "5"
-   ],
-   "truth": "21.4",
-   "engine": "pandas",
-   "claimed": "21,4",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by zone = 1",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where zone is 1?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    0,
-    "1"
-   ],
-   "truth": "22.9",
-   "engine": "sqlite",
-   "claimed": "22,9",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by zone = 3",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where zone is 3?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    0,
-    "3"
-   ],
-   "truth": "22.3",
-   "engine": "sqlite",
-   "claimed": "22,3",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by zone = 4",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where zone is 4?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    0,
-    "4"
-   ],
-   "truth": "22.4",
-   "engine": "sqlite",
-   "claimed": "22,4",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by zone = 5",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where zone is 5?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    0,
-    "5"
-   ],
-   "truth": "21.4",
-   "engine": "sqlite",
-   "claimed": "21,4",
    "text": true,
    "cause": [
     "text_order"
@@ -10843,66 +9885,6 @@
    ]
   },
   {
-   "id": "numeric/montpellier_rent_control_2023.csv median(prix_med) by nombre_de_piece = 1",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the median prix_med where nombre_de_piece is 1?",
-   "op": "median",
-   "col": 3,
-   "group": [
-    1,
-    "1"
-   ],
-   "truth": "17.7",
-   "engine": "duckdb",
-   "claimed": "17,7",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv median(prix_med) by nombre_de_piece = 2",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the median prix_med where nombre_de_piece is 2?",
-   "op": "median",
-   "col": 3,
-   "group": [
-    1,
-    "2"
-   ],
-   "truth": "13.8",
-   "engine": "duckdb",
-   "claimed": "13,8",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv median(prix_med) by nombre_de_piece = 3",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the median prix_med where nombre_de_piece is 3?",
-   "op": "median",
-   "col": 3,
-   "group": [
-    1,
-    "3"
-   ],
-   "truth": "11.8",
-   "engine": "duckdb",
-   "claimed": "11,8",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
    "id": "numeric/montpellier_rent_control_2023.csv median(prix_med) by nombre_de_piece = 4 et plus",
    "set": "grouped",
    "table": "numeric/montpellier_rent_control_2023.csv",
@@ -10923,46 +9905,6 @@
    ]
   },
   {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by nombre_de_piece = 2",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_med where nombre_de_piece is 2?",
-   "op": "min",
-   "col": 3,
-   "group": [
-    1,
-    "2"
-   ],
-   "truth": "12.3",
-   "engine": "duckdb",
-   "claimed": "12,3",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by nombre_de_piece = 3",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_med where nombre_de_piece is 3?",
-   "op": "min",
-   "col": 3,
-   "group": [
-    1,
-    "3"
-   ],
-   "truth": "10.2",
-   "engine": "duckdb",
-   "claimed": "10,2",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
    "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by nombre_de_piece = 4 et plus",
    "set": "grouped",
    "table": "numeric/montpellier_rent_control_2023.csv",
@@ -10977,46 +9919,6 @@
    "truth": "9.5",
    "engine": "duckdb",
    "claimed": "10,1",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by nombre_de_piece = 2",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_med where nombre_de_piece is 2?",
-   "op": "min",
-   "col": 3,
-   "group": [
-    1,
-    "2"
-   ],
-   "truth": "12.3",
-   "engine": "pandas",
-   "claimed": "12,3",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by nombre_de_piece = 3",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_med where nombre_de_piece is 3?",
-   "op": "min",
-   "col": 3,
-   "group": [
-    1,
-    "3"
-   ],
-   "truth": "10.2",
-   "engine": "pandas",
-   "claimed": "10,2",
    "text": true,
    "cause": [
     "text_order"
@@ -11043,46 +9945,6 @@
    ]
   },
   {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by nombre_de_piece = 2",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_med where nombre_de_piece is 2?",
-   "op": "min",
-   "col": 3,
-   "group": [
-    1,
-    "2"
-   ],
-   "truth": "12.3",
-   "engine": "sqlite",
-   "claimed": "12,3",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by nombre_de_piece = 3",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_med where nombre_de_piece is 3?",
-   "op": "min",
-   "col": 3,
-   "group": [
-    1,
-    "3"
-   ],
-   "truth": "10.2",
-   "engine": "sqlite",
-   "claimed": "10,2",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
    "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by nombre_de_piece = 4 et plus",
    "set": "grouped",
    "table": "numeric/montpellier_rent_control_2023.csv",
@@ -11097,46 +9959,6 @@
    "truth": "9.5",
    "engine": "sqlite",
    "claimed": "10,1",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_med) by nombre_de_piece = 2",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_med where nombre_de_piece is 2?",
-   "op": "max",
-   "col": 3,
-   "group": [
-    1,
-    "2"
-   ],
-   "truth": "15.1",
-   "engine": "duckdb",
-   "claimed": "15,1",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_med) by nombre_de_piece = 3",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_med where nombre_de_piece is 3?",
-   "op": "max",
-   "col": 3,
-   "group": [
-    1,
-    "3"
-   ],
-   "truth": "12.9",
-   "engine": "duckdb",
-   "claimed": "12,9",
    "text": true,
    "cause": [
     "text_order"
@@ -11163,46 +9985,6 @@
    ]
   },
   {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_med) by nombre_de_piece = 2",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_med where nombre_de_piece is 2?",
-   "op": "max",
-   "col": 3,
-   "group": [
-    1,
-    "2"
-   ],
-   "truth": "15.1",
-   "engine": "pandas",
-   "claimed": "15,1",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_med) by nombre_de_piece = 3",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_med where nombre_de_piece is 3?",
-   "op": "max",
-   "col": 3,
-   "group": [
-    1,
-    "3"
-   ],
-   "truth": "12.9",
-   "engine": "pandas",
-   "claimed": "12,9",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
    "id": "numeric/montpellier_rent_control_2023.csv max(prix_med) by nombre_de_piece = 4 et plus",
    "set": "grouped",
    "table": "numeric/montpellier_rent_control_2023.csv",
@@ -11217,46 +9999,6 @@
    "truth": "11.6",
    "engine": "pandas",
    "claimed": "9,8",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_med) by nombre_de_piece = 2",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_med where nombre_de_piece is 2?",
-   "op": "max",
-   "col": 3,
-   "group": [
-    1,
-    "2"
-   ],
-   "truth": "15.1",
-   "engine": "sqlite",
-   "claimed": "15,1",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_med) by nombre_de_piece = 3",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_med where nombre_de_piece is 3?",
-   "op": "max",
-   "col": 3,
-   "group": [
-    1,
-    "3"
-   ],
-   "truth": "12.9",
-   "engine": "sqlite",
-   "claimed": "12,9",
    "text": true,
    "cause": [
     "text_order"
@@ -11363,426 +10105,6 @@
    ]
   },
   {
-   "id": "numeric/montpellier_rent_control_2023.csv median(prix_max) by nombre_de_piece = 1",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the median prix_max where nombre_de_piece is 1?",
-   "op": "median",
-   "col": 4,
-   "group": [
-    1,
-    "1"
-   ],
-   "truth": "21.2",
-   "engine": "duckdb",
-   "claimed": "21,2",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv median(prix_max) by nombre_de_piece = 2",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the median prix_max where nombre_de_piece is 2?",
-   "op": "median",
-   "col": 4,
-   "group": [
-    1,
-    "2"
-   ],
-   "truth": "16.6",
-   "engine": "duckdb",
-   "claimed": "16,6",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv median(prix_max) by nombre_de_piece = 3",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the median prix_max where nombre_de_piece is 3?",
-   "op": "median",
-   "col": 4,
-   "group": [
-    1,
-    "3"
-   ],
-   "truth": "14.2",
-   "engine": "duckdb",
-   "claimed": "14,2",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by nombre_de_piece = 2",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where nombre_de_piece is 2?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    1,
-    "2"
-   ],
-   "truth": "14.8",
-   "engine": "duckdb",
-   "claimed": "14,8",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by nombre_de_piece = 3",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where nombre_de_piece is 3?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    1,
-    "3"
-   ],
-   "truth": "12.2",
-   "engine": "duckdb",
-   "claimed": "12,2",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by nombre_de_piece = 4 et plus",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where nombre_de_piece is 4 et plus?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    1,
-    "4 et plus"
-   ],
-   "truth": "11.4",
-   "engine": "duckdb",
-   "claimed": "11,4",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by nombre_de_piece = 2",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where nombre_de_piece is 2?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    1,
-    "2"
-   ],
-   "truth": "14.8",
-   "engine": "pandas",
-   "claimed": "14,8",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by nombre_de_piece = 3",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where nombre_de_piece is 3?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    1,
-    "3"
-   ],
-   "truth": "12.2",
-   "engine": "pandas",
-   "claimed": "12,2",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by nombre_de_piece = 4 et plus",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where nombre_de_piece is 4 et plus?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    1,
-    "4 et plus"
-   ],
-   "truth": "11.4",
-   "engine": "pandas",
-   "claimed": "11,4",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by nombre_de_piece = 2",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where nombre_de_piece is 2?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    1,
-    "2"
-   ],
-   "truth": "14.8",
-   "engine": "sqlite",
-   "claimed": "14,8",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by nombre_de_piece = 3",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where nombre_de_piece is 3?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    1,
-    "3"
-   ],
-   "truth": "12.2",
-   "engine": "sqlite",
-   "claimed": "12,2",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by nombre_de_piece = 4 et plus",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where nombre_de_piece is 4 et plus?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    1,
-    "4 et plus"
-   ],
-   "truth": "11.4",
-   "engine": "sqlite",
-   "claimed": "11,4",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by nombre_de_piece = 2",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where nombre_de_piece is 2?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    1,
-    "2"
-   ],
-   "truth": "18.1",
-   "engine": "duckdb",
-   "claimed": "18,1",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by nombre_de_piece = 3",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where nombre_de_piece is 3?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    1,
-    "3"
-   ],
-   "truth": "15.5",
-   "engine": "duckdb",
-   "claimed": "15,5",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by nombre_de_piece = 4 et plus",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where nombre_de_piece is 4 et plus?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    1,
-    "4 et plus"
-   ],
-   "truth": "13.9",
-   "engine": "duckdb",
-   "claimed": "13,9",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by nombre_de_piece = 2",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where nombre_de_piece is 2?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    1,
-    "2"
-   ],
-   "truth": "18.1",
-   "engine": "pandas",
-   "claimed": "18,1",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by nombre_de_piece = 3",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where nombre_de_piece is 3?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    1,
-    "3"
-   ],
-   "truth": "15.5",
-   "engine": "pandas",
-   "claimed": "15,5",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by nombre_de_piece = 4 et plus",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where nombre_de_piece is 4 et plus?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    1,
-    "4 et plus"
-   ],
-   "truth": "13.9",
-   "engine": "pandas",
-   "claimed": "13,9",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by nombre_de_piece = 2",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where nombre_de_piece is 2?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    1,
-    "2"
-   ],
-   "truth": "18.1",
-   "engine": "sqlite",
-   "claimed": "18,1",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by nombre_de_piece = 3",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where nombre_de_piece is 3?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    1,
-    "3"
-   ],
-   "truth": "15.5",
-   "engine": "sqlite",
-   "claimed": "15,5",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by nombre_de_piece = 4 et plus",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where nombre_de_piece is 4 et plus?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    1,
-    "4 et plus"
-   ],
-   "truth": "13.9",
-   "engine": "sqlite",
-   "claimed": "13,9",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
    "id": "numeric/montpellier_rent_control_2023.csv mean(prix_min) by nombre_de_piece = 1",
    "set": "grouped",
    "table": "numeric/montpellier_rent_control_2023.csv",
@@ -11863,26 +10185,6 @@
    ]
   },
   {
-   "id": "numeric/montpellier_rent_control_2023.csv median(prix_min) by nombre_de_piece = 1",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the median prix_min where nombre_de_piece is 1?",
-   "op": "median",
-   "col": 5,
-   "group": [
-    1,
-    "1"
-   ],
-   "truth": "12.4",
-   "engine": "duckdb",
-   "claimed": "12,4",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
    "id": "numeric/montpellier_rent_control_2023.csv median(prix_min) by nombre_de_piece = 2",
    "set": "grouped",
    "table": "numeric/montpellier_rent_control_2023.csv",
@@ -11903,66 +10205,6 @@
    ]
   },
   {
-   "id": "numeric/montpellier_rent_control_2023.csv median(prix_min) by nombre_de_piece = 3",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the median prix_min where nombre_de_piece is 3?",
-   "op": "median",
-   "col": 5,
-   "group": [
-    1,
-    "3"
-   ],
-   "truth": "8.3",
-   "engine": "duckdb",
-   "claimed": "8,3",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv median(prix_min) by nombre_de_piece = 4 et plus",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the median prix_min where nombre_de_piece is 4 et plus?",
-   "op": "median",
-   "col": 5,
-   "group": [
-    1,
-    "4 et plus"
-   ],
-   "truth": "7.6",
-   "engine": "duckdb",
-   "claimed": "7,6",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_min) by nombre_de_piece = 1",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_min where nombre_de_piece is 1?",
-   "op": "min",
-   "col": 5,
-   "group": [
-    1,
-    "1"
-   ],
-   "truth": "10.5",
-   "engine": "duckdb",
-   "claimed": "10,5",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
    "id": "numeric/montpellier_rent_control_2023.csv min(prix_min) by nombre_de_piece = 2",
    "set": "grouped",
    "table": "numeric/montpellier_rent_control_2023.csv",
@@ -11977,66 +10219,6 @@
    "truth": "8.6",
    "engine": "duckdb",
    "claimed": "10,1",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_min) by nombre_de_piece = 3",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_min where nombre_de_piece is 3?",
-   "op": "min",
-   "col": 5,
-   "group": [
-    1,
-    "3"
-   ],
-   "truth": "7.1",
-   "engine": "duckdb",
-   "claimed": "7,1",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_min) by nombre_de_piece = 4 et plus",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_min where nombre_de_piece is 4 et plus?",
-   "op": "min",
-   "col": 5,
-   "group": [
-    1,
-    "4 et plus"
-   ],
-   "truth": "6.7",
-   "engine": "duckdb",
-   "claimed": "6,7",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_min) by nombre_de_piece = 1",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_min where nombre_de_piece is 1?",
-   "op": "min",
-   "col": 5,
-   "group": [
-    1,
-    "1"
-   ],
-   "truth": "10.5",
-   "engine": "pandas",
-   "claimed": "10,5",
    "text": true,
    "cause": [
     "text_order"
@@ -12063,66 +10245,6 @@
    ]
   },
   {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_min) by nombre_de_piece = 3",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_min where nombre_de_piece is 3?",
-   "op": "min",
-   "col": 5,
-   "group": [
-    1,
-    "3"
-   ],
-   "truth": "7.1",
-   "engine": "pandas",
-   "claimed": "7,1",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_min) by nombre_de_piece = 4 et plus",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_min where nombre_de_piece is 4 et plus?",
-   "op": "min",
-   "col": 5,
-   "group": [
-    1,
-    "4 et plus"
-   ],
-   "truth": "6.7",
-   "engine": "pandas",
-   "claimed": "6,7",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_min) by nombre_de_piece = 1",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_min where nombre_de_piece is 1?",
-   "op": "min",
-   "col": 5,
-   "group": [
-    1,
-    "1"
-   ],
-   "truth": "10.5",
-   "engine": "sqlite",
-   "claimed": "10,5",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
    "id": "numeric/montpellier_rent_control_2023.csv min(prix_min) by nombre_de_piece = 2",
    "set": "grouped",
    "table": "numeric/montpellier_rent_control_2023.csv",
@@ -12143,46 +10265,6 @@
    ]
   },
   {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_min) by nombre_de_piece = 3",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_min where nombre_de_piece is 3?",
-   "op": "min",
-   "col": 5,
-   "group": [
-    1,
-    "3"
-   ],
-   "truth": "7.1",
-   "engine": "sqlite",
-   "claimed": "7,1",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_min) by nombre_de_piece = 4 et plus",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_min where nombre_de_piece is 4 et plus?",
-   "op": "min",
-   "col": 5,
-   "group": [
-    1,
-    "4 et plus"
-   ],
-   "truth": "6.7",
-   "engine": "sqlite",
-   "claimed": "6,7",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
    "id": "numeric/montpellier_rent_control_2023.csv max(prix_min) by nombre_de_piece = 2",
    "set": "grouped",
    "table": "numeric/montpellier_rent_control_2023.csv",
@@ -12197,26 +10279,6 @@
    "truth": "10.6",
    "engine": "duckdb",
    "claimed": "9,9",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_min) by nombre_de_piece = 4 et plus",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_min where nombre_de_piece is 4 et plus?",
-   "op": "max",
-   "col": 5,
-   "group": [
-    1,
-    "4 et plus"
-   ],
-   "truth": "8.1",
-   "engine": "duckdb",
-   "claimed": "8,1",
    "text": true,
    "cause": [
     "text_order"
@@ -12243,26 +10305,6 @@
    ]
   },
   {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_min) by nombre_de_piece = 4 et plus",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_min where nombre_de_piece is 4 et plus?",
-   "op": "max",
-   "col": 5,
-   "group": [
-    1,
-    "4 et plus"
-   ],
-   "truth": "8.1",
-   "engine": "pandas",
-   "claimed": "8,1",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
    "id": "numeric/montpellier_rent_control_2023.csv max(prix_min) by nombre_de_piece = 2",
    "set": "grouped",
    "table": "numeric/montpellier_rent_control_2023.csv",
@@ -12277,26 +10319,6 @@
    "truth": "10.6",
    "engine": "sqlite",
    "claimed": "9,9",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_min) by nombre_de_piece = 4 et plus",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_min where nombre_de_piece is 4 et plus?",
-   "op": "max",
-   "col": 5,
-   "group": [
-    1,
-    "4 et plus"
-   ],
-   "truth": "8.1",
-   "engine": "sqlite",
-   "claimed": "8,1",
    "text": true,
    "cause": [
     "text_order"
@@ -12403,46 +10425,6 @@
    ]
   },
   {
-   "id": "numeric/montpellier_rent_control_2023.csv median(prix_med) by annee_de_construction = 1946-1970",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the median prix_med where annee_de_construction is 1946-1970?",
-   "op": "median",
-   "col": 3,
-   "group": [
-    2,
-    "1946-1970"
-   ],
-   "truth": "12.5",
-   "engine": "duckdb",
-   "claimed": "12,5",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv median(prix_med) by annee_de_construction = 1971-1990",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the median prix_med where annee_de_construction is 1971-1990?",
-   "op": "median",
-   "col": 3,
-   "group": [
-    2,
-    "1971-1990"
-   ],
-   "truth": "12.3",
-   "engine": "duckdb",
-   "claimed": "12,3",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
    "id": "numeric/montpellier_rent_control_2023.csv median(prix_med) by annee_de_construction = 1991-2005",
    "set": "grouped",
    "table": "numeric/montpellier_rent_control_2023.csv",
@@ -12543,46 +10525,6 @@
    ]
   },
   {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by annee_de_construction = 1991-2005",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_med where annee_de_construction is 1991-2005?",
-   "op": "min",
-   "col": 3,
-   "group": [
-    2,
-    "1991-2005"
-   ],
-   "truth": "10.1",
-   "engine": "duckdb",
-   "claimed": "10,1",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by annee_de_construction = apres 2005",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_med where annee_de_construction is apres 2005?",
-   "op": "min",
-   "col": 3,
-   "group": [
-    2,
-    "apres 2005"
-   ],
-   "truth": "10.3",
-   "engine": "duckdb",
-   "claimed": "10,3",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
    "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by annee_de_construction = avant 1946",
    "set": "grouped",
    "table": "numeric/montpellier_rent_control_2023.csv",
@@ -12637,46 +10579,6 @@
    "truth": "9.7",
    "engine": "pandas",
    "claimed": "10,1",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by annee_de_construction = 1991-2005",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_med where annee_de_construction is 1991-2005?",
-   "op": "min",
-   "col": 3,
-   "group": [
-    2,
-    "1991-2005"
-   ],
-   "truth": "10.1",
-   "engine": "pandas",
-   "claimed": "10,1",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by annee_de_construction = apres 2005",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_med where annee_de_construction is apres 2005?",
-   "op": "min",
-   "col": 3,
-   "group": [
-    2,
-    "apres 2005"
-   ],
-   "truth": "10.3",
-   "engine": "pandas",
-   "claimed": "10,3",
    "text": true,
    "cause": [
     "text_order"
@@ -12743,46 +10645,6 @@
    ]
   },
   {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by annee_de_construction = 1991-2005",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_med where annee_de_construction is 1991-2005?",
-   "op": "min",
-   "col": 3,
-   "group": [
-    2,
-    "1991-2005"
-   ],
-   "truth": "10.1",
-   "engine": "sqlite",
-   "claimed": "10,1",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by annee_de_construction = apres 2005",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_med where annee_de_construction is apres 2005?",
-   "op": "min",
-   "col": 3,
-   "group": [
-    2,
-    "apres 2005"
-   ],
-   "truth": "10.3",
-   "engine": "sqlite",
-   "claimed": "10,3",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
    "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by annee_de_construction = avant 1946",
    "set": "grouped",
    "table": "numeric/montpellier_rent_control_2023.csv",
@@ -12843,26 +10705,6 @@
    ]
   },
   {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_med) by annee_de_construction = apres 2005",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_med where annee_de_construction is apres 2005?",
-   "op": "max",
-   "col": 3,
-   "group": [
-    2,
-    "apres 2005"
-   ],
-   "truth": "18.8",
-   "engine": "duckdb",
-   "claimed": "18,8",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
    "id": "numeric/montpellier_rent_control_2023.csv max(prix_med) by annee_de_construction = avant 1946",
    "set": "grouped",
    "table": "numeric/montpellier_rent_control_2023.csv",
@@ -12923,26 +10765,6 @@
    ]
   },
   {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_med) by annee_de_construction = apres 2005",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_med where annee_de_construction is apres 2005?",
-   "op": "max",
-   "col": 3,
-   "group": [
-    2,
-    "apres 2005"
-   ],
-   "truth": "18.8",
-   "engine": "pandas",
-   "claimed": "18,8",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
    "id": "numeric/montpellier_rent_control_2023.csv max(prix_med) by annee_de_construction = avant 1946",
    "set": "grouped",
    "table": "numeric/montpellier_rent_control_2023.csv",
@@ -12997,26 +10819,6 @@
    "truth": "18.9",
    "engine": "sqlite",
    "claimed": "9,7",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_med) by annee_de_construction = apres 2005",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_med where annee_de_construction is apres 2005?",
-   "op": "max",
-   "col": 3,
-   "group": [
-    2,
-    "apres 2005"
-   ],
-   "truth": "18.8",
-   "engine": "sqlite",
-   "claimed": "18,8",
    "text": true,
    "cause": [
     "text_order"
@@ -13143,26 +10945,6 @@
    ]
   },
   {
-   "id": "numeric/montpellier_rent_control_2023.csv median(prix_max) by annee_de_construction = 1971-1990",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the median prix_max where annee_de_construction is 1971-1990?",
-   "op": "median",
-   "col": 4,
-   "group": [
-    2,
-    "1971-1990"
-   ],
-   "truth": "14.8",
-   "engine": "duckdb",
-   "claimed": "14,8",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
    "id": "numeric/montpellier_rent_control_2023.csv median(prix_max) by annee_de_construction = 1991-2005",
    "set": "grouped",
    "table": "numeric/montpellier_rent_control_2023.csv",
@@ -13217,546 +10999,6 @@
    "truth": "14.9",
    "engine": "duckdb",
    "claimed": "14,8",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by annee_de_construction = 1946-1970",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where annee_de_construction is 1946-1970?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    2,
-    "1946-1970"
-   ],
-   "truth": "11.4",
-   "engine": "duckdb",
-   "claimed": "11,4",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by annee_de_construction = 1971-1990",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where annee_de_construction is 1971-1990?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    2,
-    "1971-1990"
-   ],
-   "truth": "11.6",
-   "engine": "duckdb",
-   "claimed": "11,6",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by annee_de_construction = 1991-2005",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where annee_de_construction is 1991-2005?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    2,
-    "1991-2005"
-   ],
-   "truth": "12.1",
-   "engine": "duckdb",
-   "claimed": "12,1",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by annee_de_construction = apres 2005",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where annee_de_construction is apres 2005?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    2,
-    "apres 2005"
-   ],
-   "truth": "12.4",
-   "engine": "duckdb",
-   "claimed": "12,4",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by annee_de_construction = avant 1946",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where annee_de_construction is avant 1946?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    2,
-    "avant 1946"
-   ],
-   "truth": "11.6",
-   "engine": "duckdb",
-   "claimed": "11,6",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by annee_de_construction = 1946-1970",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where annee_de_construction is 1946-1970?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    2,
-    "1946-1970"
-   ],
-   "truth": "11.4",
-   "engine": "pandas",
-   "claimed": "11,4",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by annee_de_construction = 1971-1990",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where annee_de_construction is 1971-1990?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    2,
-    "1971-1990"
-   ],
-   "truth": "11.6",
-   "engine": "pandas",
-   "claimed": "11,6",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by annee_de_construction = 1991-2005",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where annee_de_construction is 1991-2005?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    2,
-    "1991-2005"
-   ],
-   "truth": "12.1",
-   "engine": "pandas",
-   "claimed": "12,1",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by annee_de_construction = apres 2005",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where annee_de_construction is apres 2005?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    2,
-    "apres 2005"
-   ],
-   "truth": "12.4",
-   "engine": "pandas",
-   "claimed": "12,4",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by annee_de_construction = avant 1946",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where annee_de_construction is avant 1946?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    2,
-    "avant 1946"
-   ],
-   "truth": "11.6",
-   "engine": "pandas",
-   "claimed": "11,6",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by annee_de_construction = 1946-1970",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where annee_de_construction is 1946-1970?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    2,
-    "1946-1970"
-   ],
-   "truth": "11.4",
-   "engine": "sqlite",
-   "claimed": "11,4",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by annee_de_construction = 1971-1990",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where annee_de_construction is 1971-1990?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    2,
-    "1971-1990"
-   ],
-   "truth": "11.6",
-   "engine": "sqlite",
-   "claimed": "11,6",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by annee_de_construction = 1991-2005",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where annee_de_construction is 1991-2005?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    2,
-    "1991-2005"
-   ],
-   "truth": "12.1",
-   "engine": "sqlite",
-   "claimed": "12,1",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by annee_de_construction = apres 2005",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where annee_de_construction is apres 2005?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    2,
-    "apres 2005"
-   ],
-   "truth": "12.4",
-   "engine": "sqlite",
-   "claimed": "12,4",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by annee_de_construction = avant 1946",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where annee_de_construction is avant 1946?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    2,
-    "avant 1946"
-   ],
-   "truth": "11.6",
-   "engine": "sqlite",
-   "claimed": "11,6",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by annee_de_construction = 1946-1970",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where annee_de_construction is 1946-1970?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    2,
-    "1946-1970"
-   ],
-   "truth": "22.6",
-   "engine": "duckdb",
-   "claimed": "22,6",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by annee_de_construction = 1971-1990",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where annee_de_construction is 1971-1990?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    2,
-    "1971-1990"
-   ],
-   "truth": "22.7",
-   "engine": "duckdb",
-   "claimed": "22,7",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by annee_de_construction = apres 2005",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where annee_de_construction is apres 2005?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    2,
-    "apres 2005"
-   ],
-   "truth": "22.6",
-   "engine": "duckdb",
-   "claimed": "22,6",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by annee_de_construction = avant 1946",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where annee_de_construction is avant 1946?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    2,
-    "avant 1946"
-   ],
-   "truth": "22.8",
-   "engine": "duckdb",
-   "claimed": "22,8",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by annee_de_construction = 1946-1970",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where annee_de_construction is 1946-1970?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    2,
-    "1946-1970"
-   ],
-   "truth": "22.6",
-   "engine": "pandas",
-   "claimed": "22,6",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by annee_de_construction = 1971-1990",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where annee_de_construction is 1971-1990?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    2,
-    "1971-1990"
-   ],
-   "truth": "22.7",
-   "engine": "pandas",
-   "claimed": "22,7",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by annee_de_construction = apres 2005",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where annee_de_construction is apres 2005?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    2,
-    "apres 2005"
-   ],
-   "truth": "22.6",
-   "engine": "pandas",
-   "claimed": "22,6",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by annee_de_construction = avant 1946",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where annee_de_construction is avant 1946?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    2,
-    "avant 1946"
-   ],
-   "truth": "22.8",
-   "engine": "pandas",
-   "claimed": "22,8",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by annee_de_construction = 1946-1970",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where annee_de_construction is 1946-1970?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    2,
-    "1946-1970"
-   ],
-   "truth": "22.6",
-   "engine": "sqlite",
-   "claimed": "22,6",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by annee_de_construction = 1971-1990",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where annee_de_construction is 1971-1990?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    2,
-    "1971-1990"
-   ],
-   "truth": "22.7",
-   "engine": "sqlite",
-   "claimed": "22,7",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by annee_de_construction = apres 2005",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where annee_de_construction is apres 2005?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    2,
-    "apres 2005"
-   ],
-   "truth": "22.6",
-   "engine": "sqlite",
-   "claimed": "22,6",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by annee_de_construction = avant 1946",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where annee_de_construction is avant 1946?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    2,
-    "avant 1946"
-   ],
-   "truth": "22.8",
-   "engine": "sqlite",
-   "claimed": "22,8",
    "text": true,
    "cause": [
     "text_order"
@@ -14663,26 +11905,6 @@
    ]
   },
   {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by meuble = true",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_med where meuble is TRUE?",
-   "op": "min",
-   "col": 3,
-   "group": [
-    6,
-    "TRUE"
-   ],
-   "truth": "10.3",
-   "engine": "duckdb",
-   "claimed": "10,3",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
    "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by meuble = false",
    "set": "grouped",
    "table": "numeric/montpellier_rent_control_2023.csv",
@@ -14703,26 +11925,6 @@
    ]
   },
   {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by meuble = true",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_med where meuble is TRUE?",
-   "op": "min",
-   "col": 3,
-   "group": [
-    6,
-    "TRUE"
-   ],
-   "truth": "10.3",
-   "engine": "pandas",
-   "claimed": "10,3",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
    "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by meuble = false",
    "set": "grouped",
    "table": "numeric/montpellier_rent_control_2023.csv",
@@ -14737,26 +11939,6 @@
    "truth": "9.5",
    "engine": "sqlite",
    "claimed": "10,1",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by meuble = true",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_med where meuble is TRUE?",
-   "op": "min",
-   "col": 3,
-   "group": [
-    6,
-    "TRUE"
-   ],
-   "truth": "10.3",
-   "engine": "sqlite",
-   "claimed": "10,3",
    "text": true,
    "cause": [
     "text_order"
@@ -14863,26 +12045,6 @@
    ]
   },
   {
-   "id": "numeric/montpellier_rent_control_2023.csv median(prix_max) by meuble = false",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the median prix_max where meuble is FALSE?",
-   "op": "median",
-   "col": 4,
-   "group": [
-    6,
-    "FALSE"
-   ],
-   "truth": "14.8",
-   "engine": "duckdb",
-   "claimed": "14,8",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
    "id": "numeric/montpellier_rent_control_2023.csv median(prix_max) by meuble = true",
    "set": "grouped",
    "table": "numeric/montpellier_rent_control_2023.csv",
@@ -14897,186 +12059,6 @@
    "truth": "15.75",
    "engine": "duckdb",
    "claimed": "15,5",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by meuble = false",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where meuble is FALSE?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    6,
-    "FALSE"
-   ],
-   "truth": "11.4",
-   "engine": "duckdb",
-   "claimed": "11,4",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by meuble = true",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where meuble is TRUE?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    6,
-    "TRUE"
-   ],
-   "truth": "12.4",
-   "engine": "duckdb",
-   "claimed": "12,4",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by meuble = false",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where meuble is FALSE?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    6,
-    "FALSE"
-   ],
-   "truth": "11.4",
-   "engine": "pandas",
-   "claimed": "11,4",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by meuble = true",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where meuble is TRUE?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    6,
-    "TRUE"
-   ],
-   "truth": "12.4",
-   "engine": "pandas",
-   "claimed": "12,4",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by meuble = false",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where meuble is FALSE?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    6,
-    "FALSE"
-   ],
-   "truth": "11.4",
-   "engine": "sqlite",
-   "claimed": "11,4",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by meuble = true",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the lowest prix_max where meuble is TRUE?",
-   "op": "min",
-   "col": 4,
-   "group": [
-    6,
-    "TRUE"
-   ],
-   "truth": "12.4",
-   "engine": "sqlite",
-   "claimed": "12,4",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by meuble = false",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where meuble is FALSE?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    6,
-    "FALSE"
-   ],
-   "truth": "22.8",
-   "engine": "duckdb",
-   "claimed": "22,8",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by meuble = false",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where meuble is FALSE?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    6,
-    "FALSE"
-   ],
-   "truth": "22.8",
-   "engine": "pandas",
-   "claimed": "22,8",
-   "text": true,
-   "cause": [
-    "text_order"
-   ]
-  },
-  {
-   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by meuble = false",
-   "set": "grouped",
-   "table": "numeric/montpellier_rent_control_2023.csv",
-   "split": "test",
-   "question": "What is the highest prix_max where meuble is FALSE?",
-   "op": "max",
-   "col": 4,
-   "group": [
-    6,
-    "FALSE"
-   ],
-   "truth": "22.8",
-   "engine": "sqlite",
-   "claimed": "22,8",
    "text": true,
    "cause": [
     "text_order"
@@ -21511,10 +18493,175 @@
    "col": 3,
    "group": null,
    "truth": "14",
+   "engine": "duckdb",
+   "claimed": "#14",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "nt-2361",
+   "set": "wtq",
+   "table": "wtq/tables/204_294.csv",
+   "split": "dev",
+   "question": "what was the nebraska cornhuskers highest rank of 2007",
+   "op": "min",
+   "col": 3,
+   "group": null,
+   "truth": "14",
+   "engine": "pandas",
+   "claimed": "#14",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "nt-2361",
+   "set": "wtq",
+   "table": "wtq/tables/204_294.csv",
+   "split": "dev",
+   "question": "what was the nebraska cornhuskers highest rank of 2007",
+   "op": "min",
+   "col": 3,
+   "group": null,
+   "truth": "14",
    "engine": "sqlite",
    "claimed": "",
    "text": true,
    "why": "the recorded value is an empty string, so there is no number to explain"
+  },
+  {
+   "id": "nt-5101",
+   "set": "wtq",
+   "table": "wtq/tables/203_183.csv",
+   "split": "test",
+   "question": "what is the highest ranking the team has ever received?",
+   "op": "min",
+   "col": 3,
+   "group": null,
+   "truth": "2",
+   "engine": "duckdb",
+   "claimed": "2nd",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "nt-5101",
+   "set": "wtq",
+   "table": "wtq/tables/203_183.csv",
+   "split": "test",
+   "question": "what is the highest ranking the team has ever received?",
+   "op": "min",
+   "col": 3,
+   "group": null,
+   "truth": "2",
+   "engine": "pandas",
+   "claimed": "2nd",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "nt-5101",
+   "set": "wtq",
+   "table": "wtq/tables/203_183.csv",
+   "split": "test",
+   "question": "what is the highest ranking the team has ever received?",
+   "op": "min",
+   "col": 3,
+   "group": null,
+   "truth": "2",
+   "engine": "sqlite",
+   "claimed": "2nd",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "nt-5470",
+   "set": "wtq",
+   "table": "wtq/tables/204_686.csv",
+   "split": "test",
+   "question": "what was the most amount of disclosed money payed for a transfer during this season?",
+   "op": "max",
+   "col": 4,
+   "group": null,
+   "truth": "6000000",
+   "engine": "duckdb",
+   "claimed": "£6,000,000",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "nt-5470",
+   "set": "wtq",
+   "table": "wtq/tables/204_686.csv",
+   "split": "test",
+   "question": "what was the most amount of disclosed money payed for a transfer during this season?",
+   "op": "max",
+   "col": 4,
+   "group": null,
+   "truth": "6000000",
+   "engine": "pandas",
+   "claimed": "£6,000,000",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "nt-5470",
+   "set": "wtq",
+   "table": "wtq/tables/204_686.csv",
+   "split": "test",
+   "question": "what was the most amount of disclosed money payed for a transfer during this season?",
+   "op": "max",
+   "col": 4,
+   "group": null,
+   "truth": "6000000",
+   "engine": "sqlite",
+   "claimed": "£6,000,000",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "nt-11094",
+   "set": "wtq",
+   "table": "wtq/tables/204_686.csv",
+   "split": "test",
+   "question": "what is the larges fee listed?",
+   "op": "max",
+   "col": 4,
+   "group": null,
+   "truth": "6000000",
+   "engine": "duckdb",
+   "claimed": "£6,000,000",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "nt-11094",
+   "set": "wtq",
+   "table": "wtq/tables/204_686.csv",
+   "split": "test",
+   "question": "what is the larges fee listed?",
+   "op": "max",
+   "col": 4,
+   "group": null,
+   "truth": "6000000",
+   "engine": "pandas",
+   "claimed": "£6,000,000",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "nt-11094",
+   "set": "wtq",
+   "table": "wtq/tables/204_686.csv",
+   "split": "test",
+   "question": "what is the larges fee listed?",
+   "op": "max",
+   "col": 4,
+   "group": null,
+   "truth": "6000000",
+   "engine": "sqlite",
+   "claimed": "£6,000,000",
+   "text": true,
+   "why": "the right number, returned as text"
   },
   {
    "id": "nt-11204",
@@ -22121,6 +19268,2553 @@
    "claimed": "",
    "text": true,
    "why": "the recorded value is an empty string, so there is no number to explain"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max)",
+   "set": "numeric",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max?",
+   "op": "min",
+   "col": 4,
+   "group": null,
+   "truth": "11.4",
+   "engine": "duckdb",
+   "claimed": "11,4",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max)",
+   "set": "numeric",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max?",
+   "op": "min",
+   "col": 4,
+   "group": null,
+   "truth": "11.4",
+   "engine": "pandas",
+   "claimed": "11,4",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max)",
+   "set": "numeric",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max?",
+   "op": "min",
+   "col": 4,
+   "group": null,
+   "truth": "11.4",
+   "engine": "sqlite",
+   "claimed": "11,4",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by zone = 1",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_med where zone is 1?",
+   "op": "min",
+   "col": 3,
+   "group": [
+    0,
+    "1"
+   ],
+   "truth": "10.5",
+   "engine": "duckdb",
+   "claimed": "10,5",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by zone = 2",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_med where zone is 2?",
+   "op": "min",
+   "col": 3,
+   "group": [
+    0,
+    "2"
+   ],
+   "truth": "10.3",
+   "engine": "duckdb",
+   "claimed": "10,3",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by zone = 1",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_med where zone is 1?",
+   "op": "min",
+   "col": 3,
+   "group": [
+    0,
+    "1"
+   ],
+   "truth": "10.5",
+   "engine": "pandas",
+   "claimed": "10,5",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by zone = 2",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_med where zone is 2?",
+   "op": "min",
+   "col": 3,
+   "group": [
+    0,
+    "2"
+   ],
+   "truth": "10.3",
+   "engine": "pandas",
+   "claimed": "10,3",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by zone = 1",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_med where zone is 1?",
+   "op": "min",
+   "col": 3,
+   "group": [
+    0,
+    "1"
+   ],
+   "truth": "10.5",
+   "engine": "sqlite",
+   "claimed": "10,5",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by zone = 2",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_med where zone is 2?",
+   "op": "min",
+   "col": 3,
+   "group": [
+    0,
+    "2"
+   ],
+   "truth": "10.3",
+   "engine": "sqlite",
+   "claimed": "10,3",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_med) by zone = 1",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_med where zone is 1?",
+   "op": "max",
+   "col": 3,
+   "group": [
+    0,
+    "1"
+   ],
+   "truth": "19.1",
+   "engine": "duckdb",
+   "claimed": "19,1",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_med) by zone = 1",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_med where zone is 1?",
+   "op": "max",
+   "col": 3,
+   "group": [
+    0,
+    "1"
+   ],
+   "truth": "19.1",
+   "engine": "pandas",
+   "claimed": "19,1",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_med) by zone = 1",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_med where zone is 1?",
+   "op": "max",
+   "col": 3,
+   "group": [
+    0,
+    "1"
+   ],
+   "truth": "19.1",
+   "engine": "sqlite",
+   "claimed": "19,1",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by zone = 1",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where zone is 1?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    0,
+    "1"
+   ],
+   "truth": "12.6",
+   "engine": "duckdb",
+   "claimed": "12,6",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by zone = 2",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where zone is 2?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    0,
+    "2"
+   ],
+   "truth": "12.4",
+   "engine": "duckdb",
+   "claimed": "12,4",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by zone = 3",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where zone is 3?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    0,
+    "3"
+   ],
+   "truth": "11.8",
+   "engine": "duckdb",
+   "claimed": "11,8",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by zone = 4",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where zone is 4?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    0,
+    "4"
+   ],
+   "truth": "11.6",
+   "engine": "duckdb",
+   "claimed": "11,6",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by zone = 5",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where zone is 5?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    0,
+    "5"
+   ],
+   "truth": "11.4",
+   "engine": "duckdb",
+   "claimed": "11,4",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by zone = 1",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where zone is 1?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    0,
+    "1"
+   ],
+   "truth": "12.6",
+   "engine": "pandas",
+   "claimed": "12,6",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by zone = 2",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where zone is 2?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    0,
+    "2"
+   ],
+   "truth": "12.4",
+   "engine": "pandas",
+   "claimed": "12,4",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by zone = 3",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where zone is 3?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    0,
+    "3"
+   ],
+   "truth": "11.8",
+   "engine": "pandas",
+   "claimed": "11,8",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by zone = 4",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where zone is 4?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    0,
+    "4"
+   ],
+   "truth": "11.6",
+   "engine": "pandas",
+   "claimed": "11,6",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by zone = 5",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where zone is 5?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    0,
+    "5"
+   ],
+   "truth": "11.4",
+   "engine": "pandas",
+   "claimed": "11,4",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by zone = 1",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where zone is 1?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    0,
+    "1"
+   ],
+   "truth": "12.6",
+   "engine": "sqlite",
+   "claimed": "12,6",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by zone = 2",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where zone is 2?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    0,
+    "2"
+   ],
+   "truth": "12.4",
+   "engine": "sqlite",
+   "claimed": "12,4",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by zone = 3",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where zone is 3?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    0,
+    "3"
+   ],
+   "truth": "11.8",
+   "engine": "sqlite",
+   "claimed": "11,8",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by zone = 4",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where zone is 4?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    0,
+    "4"
+   ],
+   "truth": "11.6",
+   "engine": "sqlite",
+   "claimed": "11,6",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by zone = 5",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where zone is 5?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    0,
+    "5"
+   ],
+   "truth": "11.4",
+   "engine": "sqlite",
+   "claimed": "11,4",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by zone = 1",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where zone is 1?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    0,
+    "1"
+   ],
+   "truth": "22.9",
+   "engine": "duckdb",
+   "claimed": "22,9",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by zone = 3",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where zone is 3?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    0,
+    "3"
+   ],
+   "truth": "22.3",
+   "engine": "duckdb",
+   "claimed": "22,3",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by zone = 4",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where zone is 4?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    0,
+    "4"
+   ],
+   "truth": "22.4",
+   "engine": "duckdb",
+   "claimed": "22,4",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by zone = 5",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where zone is 5?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    0,
+    "5"
+   ],
+   "truth": "21.4",
+   "engine": "duckdb",
+   "claimed": "21,4",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by zone = 1",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where zone is 1?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    0,
+    "1"
+   ],
+   "truth": "22.9",
+   "engine": "pandas",
+   "claimed": "22,9",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by zone = 3",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where zone is 3?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    0,
+    "3"
+   ],
+   "truth": "22.3",
+   "engine": "pandas",
+   "claimed": "22,3",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by zone = 4",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where zone is 4?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    0,
+    "4"
+   ],
+   "truth": "22.4",
+   "engine": "pandas",
+   "claimed": "22,4",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by zone = 5",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where zone is 5?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    0,
+    "5"
+   ],
+   "truth": "21.4",
+   "engine": "pandas",
+   "claimed": "21,4",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by zone = 1",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where zone is 1?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    0,
+    "1"
+   ],
+   "truth": "22.9",
+   "engine": "sqlite",
+   "claimed": "22,9",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by zone = 3",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where zone is 3?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    0,
+    "3"
+   ],
+   "truth": "22.3",
+   "engine": "sqlite",
+   "claimed": "22,3",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by zone = 4",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where zone is 4?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    0,
+    "4"
+   ],
+   "truth": "22.4",
+   "engine": "sqlite",
+   "claimed": "22,4",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by zone = 5",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where zone is 5?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    0,
+    "5"
+   ],
+   "truth": "21.4",
+   "engine": "sqlite",
+   "claimed": "21,4",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv median(prix_med) by nombre_de_piece = 1",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the median prix_med where nombre_de_piece is 1?",
+   "op": "median",
+   "col": 3,
+   "group": [
+    1,
+    "1"
+   ],
+   "truth": "17.7",
+   "engine": "duckdb",
+   "claimed": "17,7",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv median(prix_med) by nombre_de_piece = 2",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the median prix_med where nombre_de_piece is 2?",
+   "op": "median",
+   "col": 3,
+   "group": [
+    1,
+    "2"
+   ],
+   "truth": "13.8",
+   "engine": "duckdb",
+   "claimed": "13,8",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv median(prix_med) by nombre_de_piece = 3",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the median prix_med where nombre_de_piece is 3?",
+   "op": "median",
+   "col": 3,
+   "group": [
+    1,
+    "3"
+   ],
+   "truth": "11.8",
+   "engine": "duckdb",
+   "claimed": "11,8",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by nombre_de_piece = 2",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_med where nombre_de_piece is 2?",
+   "op": "min",
+   "col": 3,
+   "group": [
+    1,
+    "2"
+   ],
+   "truth": "12.3",
+   "engine": "duckdb",
+   "claimed": "12,3",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by nombre_de_piece = 3",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_med where nombre_de_piece is 3?",
+   "op": "min",
+   "col": 3,
+   "group": [
+    1,
+    "3"
+   ],
+   "truth": "10.2",
+   "engine": "duckdb",
+   "claimed": "10,2",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by nombre_de_piece = 2",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_med where nombre_de_piece is 2?",
+   "op": "min",
+   "col": 3,
+   "group": [
+    1,
+    "2"
+   ],
+   "truth": "12.3",
+   "engine": "pandas",
+   "claimed": "12,3",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by nombre_de_piece = 3",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_med where nombre_de_piece is 3?",
+   "op": "min",
+   "col": 3,
+   "group": [
+    1,
+    "3"
+   ],
+   "truth": "10.2",
+   "engine": "pandas",
+   "claimed": "10,2",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by nombre_de_piece = 2",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_med where nombre_de_piece is 2?",
+   "op": "min",
+   "col": 3,
+   "group": [
+    1,
+    "2"
+   ],
+   "truth": "12.3",
+   "engine": "sqlite",
+   "claimed": "12,3",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by nombre_de_piece = 3",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_med where nombre_de_piece is 3?",
+   "op": "min",
+   "col": 3,
+   "group": [
+    1,
+    "3"
+   ],
+   "truth": "10.2",
+   "engine": "sqlite",
+   "claimed": "10,2",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_med) by nombre_de_piece = 2",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_med where nombre_de_piece is 2?",
+   "op": "max",
+   "col": 3,
+   "group": [
+    1,
+    "2"
+   ],
+   "truth": "15.1",
+   "engine": "duckdb",
+   "claimed": "15,1",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_med) by nombre_de_piece = 3",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_med where nombre_de_piece is 3?",
+   "op": "max",
+   "col": 3,
+   "group": [
+    1,
+    "3"
+   ],
+   "truth": "12.9",
+   "engine": "duckdb",
+   "claimed": "12,9",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_med) by nombre_de_piece = 2",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_med where nombre_de_piece is 2?",
+   "op": "max",
+   "col": 3,
+   "group": [
+    1,
+    "2"
+   ],
+   "truth": "15.1",
+   "engine": "pandas",
+   "claimed": "15,1",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_med) by nombre_de_piece = 3",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_med where nombre_de_piece is 3?",
+   "op": "max",
+   "col": 3,
+   "group": [
+    1,
+    "3"
+   ],
+   "truth": "12.9",
+   "engine": "pandas",
+   "claimed": "12,9",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_med) by nombre_de_piece = 2",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_med where nombre_de_piece is 2?",
+   "op": "max",
+   "col": 3,
+   "group": [
+    1,
+    "2"
+   ],
+   "truth": "15.1",
+   "engine": "sqlite",
+   "claimed": "15,1",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_med) by nombre_de_piece = 3",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_med where nombre_de_piece is 3?",
+   "op": "max",
+   "col": 3,
+   "group": [
+    1,
+    "3"
+   ],
+   "truth": "12.9",
+   "engine": "sqlite",
+   "claimed": "12,9",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv median(prix_max) by nombre_de_piece = 1",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the median prix_max where nombre_de_piece is 1?",
+   "op": "median",
+   "col": 4,
+   "group": [
+    1,
+    "1"
+   ],
+   "truth": "21.2",
+   "engine": "duckdb",
+   "claimed": "21,2",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv median(prix_max) by nombre_de_piece = 2",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the median prix_max where nombre_de_piece is 2?",
+   "op": "median",
+   "col": 4,
+   "group": [
+    1,
+    "2"
+   ],
+   "truth": "16.6",
+   "engine": "duckdb",
+   "claimed": "16,6",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv median(prix_max) by nombre_de_piece = 3",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the median prix_max where nombre_de_piece is 3?",
+   "op": "median",
+   "col": 4,
+   "group": [
+    1,
+    "3"
+   ],
+   "truth": "14.2",
+   "engine": "duckdb",
+   "claimed": "14,2",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by nombre_de_piece = 2",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where nombre_de_piece is 2?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    1,
+    "2"
+   ],
+   "truth": "14.8",
+   "engine": "duckdb",
+   "claimed": "14,8",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by nombre_de_piece = 3",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where nombre_de_piece is 3?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    1,
+    "3"
+   ],
+   "truth": "12.2",
+   "engine": "duckdb",
+   "claimed": "12,2",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by nombre_de_piece = 4 et plus",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where nombre_de_piece is 4 et plus?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    1,
+    "4 et plus"
+   ],
+   "truth": "11.4",
+   "engine": "duckdb",
+   "claimed": "11,4",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by nombre_de_piece = 2",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where nombre_de_piece is 2?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    1,
+    "2"
+   ],
+   "truth": "14.8",
+   "engine": "pandas",
+   "claimed": "14,8",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by nombre_de_piece = 3",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where nombre_de_piece is 3?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    1,
+    "3"
+   ],
+   "truth": "12.2",
+   "engine": "pandas",
+   "claimed": "12,2",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by nombre_de_piece = 4 et plus",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where nombre_de_piece is 4 et plus?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    1,
+    "4 et plus"
+   ],
+   "truth": "11.4",
+   "engine": "pandas",
+   "claimed": "11,4",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by nombre_de_piece = 2",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where nombre_de_piece is 2?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    1,
+    "2"
+   ],
+   "truth": "14.8",
+   "engine": "sqlite",
+   "claimed": "14,8",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by nombre_de_piece = 3",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where nombre_de_piece is 3?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    1,
+    "3"
+   ],
+   "truth": "12.2",
+   "engine": "sqlite",
+   "claimed": "12,2",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by nombre_de_piece = 4 et plus",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where nombre_de_piece is 4 et plus?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    1,
+    "4 et plus"
+   ],
+   "truth": "11.4",
+   "engine": "sqlite",
+   "claimed": "11,4",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by nombre_de_piece = 2",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where nombre_de_piece is 2?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    1,
+    "2"
+   ],
+   "truth": "18.1",
+   "engine": "duckdb",
+   "claimed": "18,1",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by nombre_de_piece = 3",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where nombre_de_piece is 3?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    1,
+    "3"
+   ],
+   "truth": "15.5",
+   "engine": "duckdb",
+   "claimed": "15,5",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by nombre_de_piece = 4 et plus",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where nombre_de_piece is 4 et plus?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    1,
+    "4 et plus"
+   ],
+   "truth": "13.9",
+   "engine": "duckdb",
+   "claimed": "13,9",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by nombre_de_piece = 2",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where nombre_de_piece is 2?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    1,
+    "2"
+   ],
+   "truth": "18.1",
+   "engine": "pandas",
+   "claimed": "18,1",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by nombre_de_piece = 3",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where nombre_de_piece is 3?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    1,
+    "3"
+   ],
+   "truth": "15.5",
+   "engine": "pandas",
+   "claimed": "15,5",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by nombre_de_piece = 4 et plus",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where nombre_de_piece is 4 et plus?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    1,
+    "4 et plus"
+   ],
+   "truth": "13.9",
+   "engine": "pandas",
+   "claimed": "13,9",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by nombre_de_piece = 2",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where nombre_de_piece is 2?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    1,
+    "2"
+   ],
+   "truth": "18.1",
+   "engine": "sqlite",
+   "claimed": "18,1",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by nombre_de_piece = 3",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where nombre_de_piece is 3?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    1,
+    "3"
+   ],
+   "truth": "15.5",
+   "engine": "sqlite",
+   "claimed": "15,5",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by nombre_de_piece = 4 et plus",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where nombre_de_piece is 4 et plus?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    1,
+    "4 et plus"
+   ],
+   "truth": "13.9",
+   "engine": "sqlite",
+   "claimed": "13,9",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv median(prix_min) by nombre_de_piece = 1",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the median prix_min where nombre_de_piece is 1?",
+   "op": "median",
+   "col": 5,
+   "group": [
+    1,
+    "1"
+   ],
+   "truth": "12.4",
+   "engine": "duckdb",
+   "claimed": "12,4",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv median(prix_min) by nombre_de_piece = 3",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the median prix_min where nombre_de_piece is 3?",
+   "op": "median",
+   "col": 5,
+   "group": [
+    1,
+    "3"
+   ],
+   "truth": "8.3",
+   "engine": "duckdb",
+   "claimed": "8,3",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv median(prix_min) by nombre_de_piece = 4 et plus",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the median prix_min where nombre_de_piece is 4 et plus?",
+   "op": "median",
+   "col": 5,
+   "group": [
+    1,
+    "4 et plus"
+   ],
+   "truth": "7.6",
+   "engine": "duckdb",
+   "claimed": "7,6",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_min) by nombre_de_piece = 1",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_min where nombre_de_piece is 1?",
+   "op": "min",
+   "col": 5,
+   "group": [
+    1,
+    "1"
+   ],
+   "truth": "10.5",
+   "engine": "duckdb",
+   "claimed": "10,5",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_min) by nombre_de_piece = 3",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_min where nombre_de_piece is 3?",
+   "op": "min",
+   "col": 5,
+   "group": [
+    1,
+    "3"
+   ],
+   "truth": "7.1",
+   "engine": "duckdb",
+   "claimed": "7,1",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_min) by nombre_de_piece = 4 et plus",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_min where nombre_de_piece is 4 et plus?",
+   "op": "min",
+   "col": 5,
+   "group": [
+    1,
+    "4 et plus"
+   ],
+   "truth": "6.7",
+   "engine": "duckdb",
+   "claimed": "6,7",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_min) by nombre_de_piece = 1",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_min where nombre_de_piece is 1?",
+   "op": "min",
+   "col": 5,
+   "group": [
+    1,
+    "1"
+   ],
+   "truth": "10.5",
+   "engine": "pandas",
+   "claimed": "10,5",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_min) by nombre_de_piece = 3",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_min where nombre_de_piece is 3?",
+   "op": "min",
+   "col": 5,
+   "group": [
+    1,
+    "3"
+   ],
+   "truth": "7.1",
+   "engine": "pandas",
+   "claimed": "7,1",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_min) by nombre_de_piece = 4 et plus",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_min where nombre_de_piece is 4 et plus?",
+   "op": "min",
+   "col": 5,
+   "group": [
+    1,
+    "4 et plus"
+   ],
+   "truth": "6.7",
+   "engine": "pandas",
+   "claimed": "6,7",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_min) by nombre_de_piece = 1",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_min where nombre_de_piece is 1?",
+   "op": "min",
+   "col": 5,
+   "group": [
+    1,
+    "1"
+   ],
+   "truth": "10.5",
+   "engine": "sqlite",
+   "claimed": "10,5",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_min) by nombre_de_piece = 3",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_min where nombre_de_piece is 3?",
+   "op": "min",
+   "col": 5,
+   "group": [
+    1,
+    "3"
+   ],
+   "truth": "7.1",
+   "engine": "sqlite",
+   "claimed": "7,1",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_min) by nombre_de_piece = 4 et plus",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_min where nombre_de_piece is 4 et plus?",
+   "op": "min",
+   "col": 5,
+   "group": [
+    1,
+    "4 et plus"
+   ],
+   "truth": "6.7",
+   "engine": "sqlite",
+   "claimed": "6,7",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_min) by nombre_de_piece = 4 et plus",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_min where nombre_de_piece is 4 et plus?",
+   "op": "max",
+   "col": 5,
+   "group": [
+    1,
+    "4 et plus"
+   ],
+   "truth": "8.1",
+   "engine": "duckdb",
+   "claimed": "8,1",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_min) by nombre_de_piece = 4 et plus",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_min where nombre_de_piece is 4 et plus?",
+   "op": "max",
+   "col": 5,
+   "group": [
+    1,
+    "4 et plus"
+   ],
+   "truth": "8.1",
+   "engine": "pandas",
+   "claimed": "8,1",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_min) by nombre_de_piece = 4 et plus",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_min where nombre_de_piece is 4 et plus?",
+   "op": "max",
+   "col": 5,
+   "group": [
+    1,
+    "4 et plus"
+   ],
+   "truth": "8.1",
+   "engine": "sqlite",
+   "claimed": "8,1",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv median(prix_med) by annee_de_construction = 1946-1970",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the median prix_med where annee_de_construction is 1946-1970?",
+   "op": "median",
+   "col": 3,
+   "group": [
+    2,
+    "1946-1970"
+   ],
+   "truth": "12.5",
+   "engine": "duckdb",
+   "claimed": "12,5",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv median(prix_med) by annee_de_construction = 1971-1990",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the median prix_med where annee_de_construction is 1971-1990?",
+   "op": "median",
+   "col": 3,
+   "group": [
+    2,
+    "1971-1990"
+   ],
+   "truth": "12.3",
+   "engine": "duckdb",
+   "claimed": "12,3",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by annee_de_construction = 1991-2005",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_med where annee_de_construction is 1991-2005?",
+   "op": "min",
+   "col": 3,
+   "group": [
+    2,
+    "1991-2005"
+   ],
+   "truth": "10.1",
+   "engine": "duckdb",
+   "claimed": "10,1",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by annee_de_construction = apres 2005",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_med where annee_de_construction is apres 2005?",
+   "op": "min",
+   "col": 3,
+   "group": [
+    2,
+    "apres 2005"
+   ],
+   "truth": "10.3",
+   "engine": "duckdb",
+   "claimed": "10,3",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by annee_de_construction = 1991-2005",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_med where annee_de_construction is 1991-2005?",
+   "op": "min",
+   "col": 3,
+   "group": [
+    2,
+    "1991-2005"
+   ],
+   "truth": "10.1",
+   "engine": "pandas",
+   "claimed": "10,1",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by annee_de_construction = apres 2005",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_med where annee_de_construction is apres 2005?",
+   "op": "min",
+   "col": 3,
+   "group": [
+    2,
+    "apres 2005"
+   ],
+   "truth": "10.3",
+   "engine": "pandas",
+   "claimed": "10,3",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by annee_de_construction = 1991-2005",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_med where annee_de_construction is 1991-2005?",
+   "op": "min",
+   "col": 3,
+   "group": [
+    2,
+    "1991-2005"
+   ],
+   "truth": "10.1",
+   "engine": "sqlite",
+   "claimed": "10,1",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by annee_de_construction = apres 2005",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_med where annee_de_construction is apres 2005?",
+   "op": "min",
+   "col": 3,
+   "group": [
+    2,
+    "apres 2005"
+   ],
+   "truth": "10.3",
+   "engine": "sqlite",
+   "claimed": "10,3",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_med) by annee_de_construction = apres 2005",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_med where annee_de_construction is apres 2005?",
+   "op": "max",
+   "col": 3,
+   "group": [
+    2,
+    "apres 2005"
+   ],
+   "truth": "18.8",
+   "engine": "duckdb",
+   "claimed": "18,8",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_med) by annee_de_construction = apres 2005",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_med where annee_de_construction is apres 2005?",
+   "op": "max",
+   "col": 3,
+   "group": [
+    2,
+    "apres 2005"
+   ],
+   "truth": "18.8",
+   "engine": "pandas",
+   "claimed": "18,8",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_med) by annee_de_construction = apres 2005",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_med where annee_de_construction is apres 2005?",
+   "op": "max",
+   "col": 3,
+   "group": [
+    2,
+    "apres 2005"
+   ],
+   "truth": "18.8",
+   "engine": "sqlite",
+   "claimed": "18,8",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv median(prix_max) by annee_de_construction = 1971-1990",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the median prix_max where annee_de_construction is 1971-1990?",
+   "op": "median",
+   "col": 4,
+   "group": [
+    2,
+    "1971-1990"
+   ],
+   "truth": "14.8",
+   "engine": "duckdb",
+   "claimed": "14,8",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by annee_de_construction = 1946-1970",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where annee_de_construction is 1946-1970?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    2,
+    "1946-1970"
+   ],
+   "truth": "11.4",
+   "engine": "duckdb",
+   "claimed": "11,4",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by annee_de_construction = 1971-1990",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where annee_de_construction is 1971-1990?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    2,
+    "1971-1990"
+   ],
+   "truth": "11.6",
+   "engine": "duckdb",
+   "claimed": "11,6",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by annee_de_construction = 1991-2005",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where annee_de_construction is 1991-2005?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    2,
+    "1991-2005"
+   ],
+   "truth": "12.1",
+   "engine": "duckdb",
+   "claimed": "12,1",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by annee_de_construction = apres 2005",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where annee_de_construction is apres 2005?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    2,
+    "apres 2005"
+   ],
+   "truth": "12.4",
+   "engine": "duckdb",
+   "claimed": "12,4",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by annee_de_construction = avant 1946",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where annee_de_construction is avant 1946?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    2,
+    "avant 1946"
+   ],
+   "truth": "11.6",
+   "engine": "duckdb",
+   "claimed": "11,6",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by annee_de_construction = 1946-1970",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where annee_de_construction is 1946-1970?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    2,
+    "1946-1970"
+   ],
+   "truth": "11.4",
+   "engine": "pandas",
+   "claimed": "11,4",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by annee_de_construction = 1971-1990",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where annee_de_construction is 1971-1990?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    2,
+    "1971-1990"
+   ],
+   "truth": "11.6",
+   "engine": "pandas",
+   "claimed": "11,6",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by annee_de_construction = 1991-2005",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where annee_de_construction is 1991-2005?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    2,
+    "1991-2005"
+   ],
+   "truth": "12.1",
+   "engine": "pandas",
+   "claimed": "12,1",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by annee_de_construction = apres 2005",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where annee_de_construction is apres 2005?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    2,
+    "apres 2005"
+   ],
+   "truth": "12.4",
+   "engine": "pandas",
+   "claimed": "12,4",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by annee_de_construction = avant 1946",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where annee_de_construction is avant 1946?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    2,
+    "avant 1946"
+   ],
+   "truth": "11.6",
+   "engine": "pandas",
+   "claimed": "11,6",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by annee_de_construction = 1946-1970",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where annee_de_construction is 1946-1970?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    2,
+    "1946-1970"
+   ],
+   "truth": "11.4",
+   "engine": "sqlite",
+   "claimed": "11,4",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by annee_de_construction = 1971-1990",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where annee_de_construction is 1971-1990?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    2,
+    "1971-1990"
+   ],
+   "truth": "11.6",
+   "engine": "sqlite",
+   "claimed": "11,6",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by annee_de_construction = 1991-2005",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where annee_de_construction is 1991-2005?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    2,
+    "1991-2005"
+   ],
+   "truth": "12.1",
+   "engine": "sqlite",
+   "claimed": "12,1",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by annee_de_construction = apres 2005",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where annee_de_construction is apres 2005?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    2,
+    "apres 2005"
+   ],
+   "truth": "12.4",
+   "engine": "sqlite",
+   "claimed": "12,4",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by annee_de_construction = avant 1946",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where annee_de_construction is avant 1946?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    2,
+    "avant 1946"
+   ],
+   "truth": "11.6",
+   "engine": "sqlite",
+   "claimed": "11,6",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by annee_de_construction = 1946-1970",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where annee_de_construction is 1946-1970?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    2,
+    "1946-1970"
+   ],
+   "truth": "22.6",
+   "engine": "duckdb",
+   "claimed": "22,6",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by annee_de_construction = 1971-1990",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where annee_de_construction is 1971-1990?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    2,
+    "1971-1990"
+   ],
+   "truth": "22.7",
+   "engine": "duckdb",
+   "claimed": "22,7",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by annee_de_construction = apres 2005",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where annee_de_construction is apres 2005?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    2,
+    "apres 2005"
+   ],
+   "truth": "22.6",
+   "engine": "duckdb",
+   "claimed": "22,6",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by annee_de_construction = avant 1946",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where annee_de_construction is avant 1946?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    2,
+    "avant 1946"
+   ],
+   "truth": "22.8",
+   "engine": "duckdb",
+   "claimed": "22,8",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by annee_de_construction = 1946-1970",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where annee_de_construction is 1946-1970?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    2,
+    "1946-1970"
+   ],
+   "truth": "22.6",
+   "engine": "pandas",
+   "claimed": "22,6",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by annee_de_construction = 1971-1990",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where annee_de_construction is 1971-1990?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    2,
+    "1971-1990"
+   ],
+   "truth": "22.7",
+   "engine": "pandas",
+   "claimed": "22,7",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by annee_de_construction = apres 2005",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where annee_de_construction is apres 2005?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    2,
+    "apres 2005"
+   ],
+   "truth": "22.6",
+   "engine": "pandas",
+   "claimed": "22,6",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by annee_de_construction = avant 1946",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where annee_de_construction is avant 1946?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    2,
+    "avant 1946"
+   ],
+   "truth": "22.8",
+   "engine": "pandas",
+   "claimed": "22,8",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by annee_de_construction = 1946-1970",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where annee_de_construction is 1946-1970?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    2,
+    "1946-1970"
+   ],
+   "truth": "22.6",
+   "engine": "sqlite",
+   "claimed": "22,6",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by annee_de_construction = 1971-1990",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where annee_de_construction is 1971-1990?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    2,
+    "1971-1990"
+   ],
+   "truth": "22.7",
+   "engine": "sqlite",
+   "claimed": "22,7",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by annee_de_construction = apres 2005",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where annee_de_construction is apres 2005?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    2,
+    "apres 2005"
+   ],
+   "truth": "22.6",
+   "engine": "sqlite",
+   "claimed": "22,6",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by annee_de_construction = avant 1946",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where annee_de_construction is avant 1946?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    2,
+    "avant 1946"
+   ],
+   "truth": "22.8",
+   "engine": "sqlite",
+   "claimed": "22,8",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by meuble = true",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_med where meuble is TRUE?",
+   "op": "min",
+   "col": 3,
+   "group": [
+    6,
+    "TRUE"
+   ],
+   "truth": "10.3",
+   "engine": "duckdb",
+   "claimed": "10,3",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by meuble = true",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_med where meuble is TRUE?",
+   "op": "min",
+   "col": 3,
+   "group": [
+    6,
+    "TRUE"
+   ],
+   "truth": "10.3",
+   "engine": "pandas",
+   "claimed": "10,3",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_med) by meuble = true",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_med where meuble is TRUE?",
+   "op": "min",
+   "col": 3,
+   "group": [
+    6,
+    "TRUE"
+   ],
+   "truth": "10.3",
+   "engine": "sqlite",
+   "claimed": "10,3",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv median(prix_max) by meuble = false",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the median prix_max where meuble is FALSE?",
+   "op": "median",
+   "col": 4,
+   "group": [
+    6,
+    "FALSE"
+   ],
+   "truth": "14.8",
+   "engine": "duckdb",
+   "claimed": "14,8",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by meuble = false",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where meuble is FALSE?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    6,
+    "FALSE"
+   ],
+   "truth": "11.4",
+   "engine": "duckdb",
+   "claimed": "11,4",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by meuble = true",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where meuble is TRUE?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    6,
+    "TRUE"
+   ],
+   "truth": "12.4",
+   "engine": "duckdb",
+   "claimed": "12,4",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by meuble = false",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where meuble is FALSE?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    6,
+    "FALSE"
+   ],
+   "truth": "11.4",
+   "engine": "pandas",
+   "claimed": "11,4",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by meuble = true",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where meuble is TRUE?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    6,
+    "TRUE"
+   ],
+   "truth": "12.4",
+   "engine": "pandas",
+   "claimed": "12,4",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by meuble = false",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where meuble is FALSE?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    6,
+    "FALSE"
+   ],
+   "truth": "11.4",
+   "engine": "sqlite",
+   "claimed": "11,4",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv min(prix_max) by meuble = true",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the lowest prix_max where meuble is TRUE?",
+   "op": "min",
+   "col": 4,
+   "group": [
+    6,
+    "TRUE"
+   ],
+   "truth": "12.4",
+   "engine": "sqlite",
+   "claimed": "12,4",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by meuble = false",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where meuble is FALSE?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    6,
+    "FALSE"
+   ],
+   "truth": "22.8",
+   "engine": "duckdb",
+   "claimed": "22,8",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by meuble = false",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where meuble is FALSE?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    6,
+    "FALSE"
+   ],
+   "truth": "22.8",
+   "engine": "pandas",
+   "claimed": "22,8",
+   "text": true,
+   "why": "the right number, returned as text"
+  },
+  {
+   "id": "numeric/montpellier_rent_control_2023.csv max(prix_max) by meuble = false",
+   "set": "grouped",
+   "table": "numeric/montpellier_rent_control_2023.csv",
+   "split": "test",
+   "question": "What is the highest prix_max where meuble is FALSE?",
+   "op": "max",
+   "col": 4,
+   "group": [
+    6,
+    "FALSE"
+   ],
+   "truth": "22.8",
+   "engine": "sqlite",
+   "claimed": "22,8",
+   "text": true,
+   "why": "the right number, returned as text"
   }
  ]
 }

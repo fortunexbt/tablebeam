@@ -149,6 +149,18 @@ def claim_of(recorded: str) -> str:
     return recorded[1:-1] if recorded[:1] in "'\"" else recorded
 
 
+NUMERAL = re.compile(r"[$£€#]?\s?(-?\d{1,3}(?:,\d{3})+|-?\d+)(\.\d+)?(?:st|nd|rd|th)?")
+
+
+def right_as_text(recorded: str, truth: str, decimal: str = ".") -> bool:
+    """'£6,000,000' for 6000000, or '11,4' for 11.4 in a French file. The eval scored it wrong as a type, but the
+    number is right, so there is no mistake to find."""
+    if decimal == "," and recorded[:1] in "'\"":
+        recorded = recorded.replace(",", ".")
+    match = NUMERAL.fullmatch(claim_of(recorded).strip()) if recorded[:1] in "'\"" else None
+    return bool(match) and not truth.endswith("...") and Fraction((match.group(1) + (match.group(2) or "")).replace(",", "")) == Fraction(truth)
+
+
 def main() -> None:
     results = json.loads((EVAL / "results.json").read_text("utf-8"))
     manifest = json.loads((INPUTS / "manifest.json").read_text("utf-8"))
@@ -181,6 +193,9 @@ def main() -> None:
             item = {**base, "engine": engine, "claimed": claim_of(recorded), "text": recorded[:1] in "'\""}
             if not item["claimed"].strip():
                 skipped.append({**item, "why": "the recorded value is an empty string, so there is no number to explain"})
+                continue
+            if right_as_text(recorded, spec["reference"]):
+                skipped.append({**item, "why": "the right number, returned as text"})
                 continue
             found = cause(engine, op, rows, column, recorded) if aligned or len(agg) + len(headings) == len(body) else None
             (wrong if found else unlabelled).append({**item, "cause": found})
@@ -216,6 +231,9 @@ def main() -> None:
                     "op": op, "col": col, "group": None if group_col is None else [group_col, label],
                     "truth": spec["reference"][str(key)], "engine": engine, "claimed": claim_of(recorded), "text": recorded[:1] in "'\"",
                 }
+                if right_as_text(recorded, spec["reference"][str(key)], table["decimal_separator"]):
+                    skipped.append({**item, "why": "the right number, returned as text"})
+                    continue
                 if not item["claimed"].strip():
                     skipped.append({**item, "why": "the recorded value is an empty string, so there is no number to explain"})
                     continue
