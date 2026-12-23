@@ -202,3 +202,28 @@ fieldset label:has(:focus-visible) { outline: 2px solid #2b447f; outline-offset:
 @media (max-height: 760px) and (min-width: 761px) { .desk { padding-block: 14px 16px; } .numeral { font-size: min(118px, calc(48vw / (var(--digits, 6) * 0.52))); } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 @media (forced-colors: active) { .row > .sun, .row > .warm { outline: 2px solid Highlight; outline-offset: -3px; } }
+
+/* Pages to read: the evaluation and the 404. */
+.paper main { display: block; padding: clamp(28px, 6vw, 88px) var(--side) max(72px, env(safe-area-inset-bottom)); max-width: 1180px; }
+.paper .bar { justify-content: space-between; }
+.paper section + section { margin-top: clamp(64px, 9vw, 120px); }
+.paper h1, .paper h2 { font-size: clamp(34px, 5vw, 64px); line-height: 1; font-weight: 640; font-stretch: 92%; letter-spacing: -0.02em; max-width: 16em; text-wrap: balance; margin-bottom: 22px; }
+.paper h3 { font-size: 21px; font-weight: 620; margin-bottom: 8px; }
+.paper p, .paper li { max-width: 40em; text-wrap: pretty; }
+.paper p { margin-bottom: 18px; font-size: 18px; }
+.tally { display: block; width: 100%; height: auto; margin: 6px 0 12px; }
+.tally .sun { fill: var(--sun); } .tally .warm { fill: var(--warm); } .tally .dim { fill: none; stroke: rgb(196 212 250 / 0.42); stroke-width: 1; }
+.paper b.warm { color: var(--warm); font-weight: 620; }
+.strips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 48px; margin: 30px 0 6px; }
+.key span { display: inline-block; width: 13px; height: 13px; margin: 0 3px 0 14px; vertical-align: -1px; }
+.key span:first-child { margin-left: 0; }
+.key .sun { background: var(--sun); } .key .warm { background: var(--warm); } .key .dim { border: 1px solid rgb(196 212 250 / 0.6); }
+.wide { overflow-x: auto; margin: 0 calc(var(--side) * -1) 22px; padding: 0 var(--side); }
+.paper table { border-collapse: collapse; width: 100%; }
+.paper th, .paper td { text-align: right; padding: 10px 0 10px 26px; border-bottom: 1px solid var(--rule); vertical-align: top; font-weight: 400; }
+.paper th:first-child, .paper td:first-child, .paper .wordy th, .paper .wordy td { text-align: left; padding-left: 0; padding-right: 26px; }
+.paper thead th { color: var(--soft); border-color: rgb(196 212 250 / 0.34); }
+.paper small { display: block; font-size: 15px; color: var(--soft); }
+.paper summary { cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline 1px rgb(223 231 251 / 0.4); text-underline-offset: 0.22em; }
+.found { padding: 0; list-style: none; display: grid; gap: 14px; margin: 10px 0 0; }
+@media (max-width: 760px) { .strips { grid-template-columns: minmax(0, 1fr); } .paper th, .paper td { padding-left: 14px; } }

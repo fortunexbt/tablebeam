@@ -4,7 +4,6 @@
  "shooting": { "file": "shooting.csv", "name": "Shooting at the 2013 Bolivarian Games", "credit": "Wikipedia through WikiTableQuestions, CC BY-SA 4.0", "url": "https://en.wikipedia.org/w/index.php?oldid=585059564" },
  "eelgrass": { "file": "eelgrass.csv", "name": "Eelgrass sites", "credit": "RADAR benchmark, CC BY 4.0. Its authors planted the faults in this copy.", "url": "https://huggingface.co/datasets/kenqgu/RADAR" },
  "kickboxing": { "file": "kickboxing.csv", "name": "Kickboxing at the 2013 Asian Indoor Games", "credit": "Wikipedia through WikiTableQuestions, CC BY-SA 4.0", "url": "https://en.wikipedia.org/w/index.php?oldid=586138149" },
- "football-crowds": { "file": "football-crowds.csv", "name": "2001 Japan Football League crowds", "credit": "Wikipedia through WikiTableQuestions, CC BY-SA 4.0", "url": "https://en.wikipedia.org/w/index.php?oldid=574091514" },
  "earthquakes": { "file": "earthquakes.csv.gz", "name": "Earthquakes of magnitude 4.5 and up, 2012 to 2025", "credit": "U.S. Geological Survey, public domain", "url": "https://earthquake.usgs.gov/earthquakes/search/" },
  "exoplanets": { "file": "exoplanets.csv", "name": "Confirmed exoplanets", "credit": "NASA Exoplanet Archive, retrieved 22 October 2026", "url": "https://exoplanetarchive.ipac.caltech.edu/" },
  "penguins": { "file": "penguins.csv", "name": "Palmer penguins", "credit": "Horst, Hill and Gorman, CC0", "url": "https://allisonhorst.github.io/palmerpenguins/" }

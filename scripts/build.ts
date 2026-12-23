@@ -6,6 +6,7 @@ import { readTable, Sheet } from "../engine/index.ts";
 import { explainStream } from "../engine/reverse/index.ts";
 import { afterPoint, LIGHT_CLASS, tracks } from "../web/src/grid.ts";
 import type { Boot } from "../web/src/main.ts";
+import { evaluation } from "./evaluation.ts";
 import { reportForPage } from "../web/src/protocol.ts";
 import { fold, marks, tellClaim } from "../web/src/story.ts";
 import { answerForPage, describeTable } from "../web/src/work.ts";
@@ -54,3 +55,4 @@ const fill: Record<string, string> = {
 const page = read("web/index.html").replace('id="numeral"', `id="numeral" style="--digits:${digits}"`).replace(/<!--([a-z-]+)-->/g, (whole, name: string) => fill[name] ?? whole);
 if (/<!--[a-z-]+-->/.test(page)) throw new Error(`Nothing fills ${/<!--[a-z-]+-->/.exec(page)![0]}`);
 writeFileSync(at("web/dist/index.html"), page);
+writeFileSync(at("web/dist/evaluation.html"), evaluation(""));

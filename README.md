@@ -1,88 +1,68 @@
 # Tablebeam
 
-Tablebeam answers counts, totals, averages, medians, minimums and maximums over a CSV or a public Google Sheet. It reads every row with exact arithmetic and shows the rows behind each number. It runs on your computer, and a local model through LM Studio or Ollama is optional.
+Give Tablebeam a table and a number an AI told you. It finds the calculations that give that number, common mistakes included, says how easily the match could be luck, and shows the cells.
 
-[![The demo answering "Average mass earths by discovery method" over the NASA Exoplanet Archive, with the arithmetic and the six planets behind the astrometry figure](docs/demo.webp)](https://tablebeam-eight.vercel.app)
+[![A sales table with the number 57,240 above it. Light falls from the number onto 13 outsized orders, and the average without them, 3,371.89, stands beside it.](docs/desktop.png)](https://tablebeam-eight.vercel.app)
 
-## Try it
+That screenshot is a real case. Four AI models were asked for the average order in a sales table and answered 57,240. The arithmetic is right. But 13 outsized orders, planted in this copy by the benchmark that asked the question, carry 95% of the total. Without them the average is 3,371.89.
 
-The [live demo](https://tablebeam-eight.vercel.app) needs no install or account. It loads the app's own parser and calculation modules, copied unchanged from `src/`, into CPython and pandas running in WebAssembly. Your CSV stays in the browser tab. The runtime is about 19 MB on first load. The demo has no model, so questions outside the recognised forms get a note pointing to the desktop app.
+Try it at [tablebeam-eight.vercel.app](https://tablebeam-eight.vercel.app). Everything runs in your browser and nothing is uploaded. Open a CSV, paste cells, or use a Google Sheet that anyone with the link can view.
 
-## Run locally
+## What it does
+
+**Works backwards from a number.** It runs thousands of small calculations over the table and keeps the ones that round to the number you gave. They include mistakes: a total row added in, numbers sorted as text, a row counted twice, only the first rows read, a cell skipped because of its commas. Paste a whole answer and its numbers are explained together, which says far more than one number can.
+
+**Says when it can't tell.** Small round numbers match many things. Each match comes with the chance that a number of that size would match something as simple by luck. When that is above 1 in 10, it says so and gives the matches as possibilities.
+
+It says a number is *consistent with* a calculation. It can't know what an AI did, and a model that writes a number without running anything may have done no calculation at all.
+
+**Answers questions exactly.** `average sales by country where year is 2004`, `share of gold where nation is Peru`, `team with the most points`. Values are exact fractions until they are shown. Total rows, blanks and cells it can't read are left out and named. A question with two readings gets both answers and no pick. A question it doesn't understand is refused.
+
+**Writes a receipt.** An answer can be saved with every step and every row that was left out. A [separate verifier](verify/verify.ts), which shares no code with the engine, redoes it from the table. [The format](docs/receipt.md) is small.
+
+## For an AI agent
+
+The MCP server lets an agent check a number before it says it. It needs Node 24 and runs on your computer.
+
+```json
+{ "mcpServers": { "tablebeam": { "command": "node", "args": ["/path/to/tablebeam/cli/tablebeam.ts", "mcp"] } } }
+```
+
+- `answer` gives an exact answer with the cells used and a receipt, or every reading if there are several.
+- `check_claim` compares a number with the exact answer, and explains the difference.
+- `explain_number` works backwards from one number or several.
+
+## Run it
 
 ```bash
 git clone https://github.com/fortunexbt/tablebeam.git
-cd tablebeam
-./start.sh --demo
+cd tablebeam && npm ci
+npm start                       # the page, on http://127.0.0.1:8501
+node cli/tablebeam.ts explain web/data/shooting.csv 66 --question "total gold medals"
+node cli/tablebeam.ts ask web/data/shooting.csv "nation with the most silver"
 ```
 
-The launcher creates `.venv`, installs or updates what's missing and opens <http://localhost:8501>. On Windows, run `start.bat --demo`. `--skip-install` runs an existing environment without touching packages.
+The engine has no dependencies. `npm ci` fetches the compiler and linter.
 
-Ask in one of these forms, using your table's column names (spaces can stand in for underscores and dashes).
-
-- `How many rows are there?`
-- `Total annual revenue`
-- `Average health score by status`
-- `Count rows by owner`
-
-Sum, average, median, minimum and maximum all work, with or without `by <column>`. **Build a calculation** adds filters and lets you pick the columns directly. Each answer shows the operation, how missing values were handled, the rows used and a CSV export of them.
-
-A public Google Sheet loads from **Use a Google Sheet instead** once it's shared as "Anyone with the link". [Google Sheets guide](docs/guides/google-sheets.md).
-
-## Local models
-
-Anything the parser doesn't recognise is refused, with an **Ask AI** option. Open **AI settings**, pick LM Studio or Ollama, then **Find local models**. To point at another OpenAI-compatible server, set it before launch.
-
-```bash
-export LLM_BASE_URL=http://localhost:1234/v1
-export LLM_MODEL=your-loaded-model
-./start.sh
-```
-
-Set `LLM_API_KEY` if your server needs one. `./start.sh --ollama --demo` targets Ollama on its default port, and `--start-server` lets the launcher start the provider with its installed CLI. Tablebeam only downloads or loads a model when you click to. The model sees a sample of retrieved rows plus the table profile, not the whole table, so check its claims against the built-in calculations.
+To let a local model put your question into the table's words, set `LLM_BASE_URL` (LM Studio, Ollama or anything that speaks the OpenAI format) and optionally `LLM_MODEL` before `npm start`. The model gets the question and the column names. The engine still does the work, so the model can't put a number on the page. `docker build -t tablebeam . && docker run -p 8501:8501 tablebeam` serves the same page.
 
 ## How far to trust it
 
-[`eval/`](eval/) tests the parser and calculations without any model. `python eval/run_eval.py` regenerates [`eval/results.md`](eval/results.md) byte for byte from inputs pinned by SHA-256, and that file lists every wrong answer.
-
-On 554 [WikiTableQuestions](https://github.com/ppasupat/WikiTableQuestions) questions that are whole-table aggregates, with ground truth from [SQUALL](https://github.com/tzshi/squall)'s SQL run in DuckDB, Tablebeam answered 79.1% correctly, refused 20.6% and returned a wrong number for 0.4%. With their defaults, pandas, SQLite and DuckDB gave silently wrong results for 13.7%, 17.2% and 11.7%. On 162 calculations over four real CSVs with awkward number formats (19-digit IDs, `null` spelled out, comma decimals), Tablebeam made no errors and refused 37.0%, while the others were silently wrong on 19.8% to 38.9%.
+@@EVAL@@
 
 The main limits:
 
-- Typed questions only work in the documented forms. The parser accepted none of the 554 questions in their original wording.
-- A table with its own Total row is detected by a heuristic, and single-number answers over it are refused.
-- Comma decimals such as `18,1` are read as text, so averages over them are refused.
-- Every executor ran with its defaults. Setting column types by hand would change their numbers.
+- It only finds calculations it knows: one or two steps over one table. It can't see a join, a formula across several tables, or a wrong cell in your data unless that cell stands far apart.
+- Two mistakes that give the same number look the same. You get both.
+- Questions have to name the table's columns. Most questions in people's own words are refused.
+- A receipt shows that the arithmetic holds for this table. It isn't signed.
 
-`eval/results.md` has the intervals, the per-question results and the full rules for "correct".
+## Work it builds on
 
-## Privacy
+[AggChecker](https://arxiv.org/abs/1804.07686) (2019) had the idea of running many candidate queries and keeping those that match a claimed number, to check articles against data. [Proof-Carrying Numbers](https://arxiv.org/abs/2509.06902) (2025) had the idea of a verifier that marks a model's numbers against their source. Tablebeam looks for the mistake as well as the intended calculation, and puts a chance on each match. [CEDAR](https://www.vldb.org/pvldb/vol18/p4492-jayasekara.pdf) and [REGAL](https://www.vldb.org/pvldb/vol10/p1394-tan.pdf) are close too. I know of no other open tool that names the mistake behind a bare number, and I'd like to hear of one.
 
-Loading, calculating and exporting happen in the Tablebeam process. Loading a Google Sheet fetches it from Google. **Ask AI** sends the question, the selected rows and the table profile to the configured endpoint, which stays on your machine only if the endpoint does. The table lives in the session rather than a database, and Streamlit telemetry is off.
+## Data
 
-## API and Docker
+The tables on the page come from [RADAR](https://huggingface.co/datasets/kenqgu/RADAR) (CC BY 4.0) with the answers published by [GBDI](https://github.com/645-t/GBDI-ICLR-2027) (MIT), from [WikiTableQuestions](https://github.com/ppasupat/WikiTableQuestions) (CC BY-SA 4.0), the [USGS earthquake catalogue](https://earthquake.usgs.gov/fdsnws/event/1/), the [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/) and [Palmer penguins](https://allisonhorst.github.io/palmerpenguins/) (CC0). `node scripts/data.ts` rebuilds them and checks their hashes. The typeface is [Anek](https://github.com/EkType/Anek), under the SIL Open Font License.
 
-`python src/api_server.py` serves `/health`, `/ready` and `POST /api/v1/query` for model questions over the file in `DATA_SOURCE`. The release image is `ghcr.io/fortunexbt/tablebeam:2.0.0`, which predates the changes under Unreleased in the [changelog](CHANGELOG.md).
-
-```bash
-docker run --rm -p 8501:8501 --add-host=host.docker.internal:host-gateway \
-  -e LLM_BASE_URL=http://host.docker.internal:1234/v1 ghcr.io/fortunexbt/tablebeam:2.0.0
-```
-
-## Development
-
-```bash
-python -m pip install -r requirements-dev.txt
-pytest -q
-bash web/build.sh && python -m http.server 8000 -d web/dist
-```
-
-The tests use fake provider responses, so they need no model server. `tests/test_web_demo.py` fails if the demo's copied modules drift from `src/`.
-
-## Data and licence
-
-The demo bundles all 6,451 rows of the [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/) Planetary Systems Composite Parameters table (`pscomppars`), retrieved 22 October 2026. This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with NASA under the Exoplanet Exploration Program. It also bundles `penguins.csv` from [palmerpenguins](https://allisonhorst.github.io/palmerpenguins/) by Horst, Hill and Gorman (CC0 1.0), collected by Dr. Kristen Gorman and the Palmer Station LTER. Both are unmodified apart from column names.
-
-The evaluation uses WikiTableQuestions (Pasupat and Liang, 2015) and SQUALL (Shi et al., 2020), both CC BY-SA 4.0. It also uses the U.S. Treasury's [Debt to the Penny](https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/) (public domain), Wikidata (CC0), and the 2022 Paris and 2023 Montpellier rent-control tables from data.gouv.fr (Licence Ouverte 2.0).
-
-Tablebeam is MIT licensed. See [LICENSE](LICENSE).
+MIT licence. [Changelog](CHANGELOG.md).

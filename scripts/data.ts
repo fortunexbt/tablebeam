@@ -64,7 +64,7 @@ async function models() {
 /** Tables the evaluation already pins, copied so the page can load them. */
 function wikipedia() {
   const manifest = JSON.parse(readFileSync(at("eval/inputs/manifest.json"), "utf8")) as { wtq: { tables: Record<string, { file: string; sha256: string }> } };
-  for (const [id, name] of [["204_785", "shooting"], ["203_688", "speed-records"], ["203_561", "football-crowds"], ["204_248", "kickboxing"]]) {
+  for (const [id, name] of [["204_785", "shooting"], ["203_688", "speed-records"], ["204_248", "kickboxing"]]) {
     const { file, sha256 } = manifest.wtq.tables[id], data = readFileSync(at(`eval/inputs/${file}`));
     if (sha(data) !== sha256) throw new Error(`${file} doesn't match the manifest`);
     writeFileSync(at(`web/data/${name}.csv`), data);
