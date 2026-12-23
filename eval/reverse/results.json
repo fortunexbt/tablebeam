@@ -1,0 +1,1301 @@
+{
+ "test": {
+  "wtq": {
+   "none": {
+    "top1": {
+     "hits": 103,
+     "n": 133,
+     "rate": 0.7744,
+     "interval": [
+      0.6963,
+      0.8372
+     ]
+    },
+    "top3": {
+     "hits": 114,
+     "n": 133,
+     "rate": 0.8571,
+     "interval": [
+      0.7876,
+      0.9066
+     ]
+    },
+    "found": {
+     "hits": 128,
+     "n": 133,
+     "rate": 0.9624,
+     "interval": [
+      0.915,
+      0.9838
+     ]
+    },
+    "answered": {
+     "hits": 80,
+     "n": 133,
+     "rate": 0.6015,
+     "interval": [
+      0.5166,
+      0.6807
+     ]
+    },
+    "rightWhenAnswered": {
+     "hits": 73,
+     "n": 80,
+     "rate": 0.9125,
+     "interval": [
+      0.8302,
+      0.957
+     ]
+    },
+    "cpuMs": {
+     "median": 3.981,
+     "p95": 20.68,
+     "max": 47.68
+    },
+    "wallMs": {
+     "median": 7.677,
+     "p95": 460,
+     "max": 776.4
+    },
+    "misses": [
+     {
+      "id": "nt-871",
+      "engine": "duckdb",
+      "op": "sum",
+      "truth": "5",
+      "cause": "total_row",
+      "claimed": "10",
+      "rank": 4,
+      "answered": false,
+      "best": {
+       "text": "10 is consistent with a count of the rows, with a total row counted as data: row 10. Without the slip it comes to 9.",
+       "mistake": "total_row",
+       "chance": 0.683
+      }
+     },
+     {
+      "id": "nt-871",
+      "engine": "pandas",
+      "op": "sum",
+      "truth": "5",
+      "cause": "total_row",
+      "claimed": "10",
+      "rank": 4,
+      "answered": false,
+      "best": {
+       "text": "10 is consistent with a count of the rows, with a total row counted as data: row 10. Without the slip it comes to 9.",
+       "mistake": "total_row",
+       "chance": 0.683
+      }
+     },
+     {
+      "id": "nt-871",
+      "engine": "sqlite",
+      "op": "sum",
+      "truth": "5",
+      "cause": "total_row",
+      "claimed": "10",
+      "rank": 4,
+      "answered": false,
+      "best": {
+       "text": "10 is consistent with a count of the rows, with a total row counted as data: row 10. Without the slip it comes to 9.",
+       "mistake": "total_row",
+       "chance": 0.683
+      }
+     },
+     {
+      "id": "nt-1348",
+      "engine": "duckdb",
+      "op": "max",
+      "truth": "3",
+      "cause": "total_row",
+      "claimed": "12",
+      "rank": 4,
+      "answered": false,
+      "best": {
+       "text": "12 is consistent with League Goals added up.",
+       "mistake": null,
+       "chance": 0.17
+      }
+     },
+     {
+      "id": "nt-1348",
+      "engine": "pandas",
+      "op": "max",
+      "truth": "3",
+      "cause": "total_row",
+      "claimed": "12",
+      "rank": 4,
+      "answered": false,
+      "best": {
+       "text": "12 is consistent with League Goals added up.",
+       "mistake": null,
+       "chance": 0.17
+      }
+     },
+     {
+      "id": "nt-1348",
+      "engine": "sqlite",
+      "op": "max",
+      "truth": "3",
+      "cause": "total_row+text_order",
+      "claimed": "7",
+      "rank": null,
+      "answered": false,
+      "best": {
+       "text": "7 is consistent with the number of different Continental2 Apps values.",
+       "mistake": null,
+       "chance": 0.709
+      }
+     },
+     {
+      "id": "nt-3733",
+      "engine": "duckdb",
+      "op": "sum",
+      "truth": "9",
+      "cause": "total_row",
+      "claimed": "18",
+      "rank": 2,
+      "answered": false,
+      "best": {
+       "text": "18 is consistent with Bronze added up.",
+       "mistake": null,
+       "chance": 0.235
+      }
+     },
+     {
+      "id": "nt-3733",
+      "engine": "pandas",
+      "op": "sum",
+      "truth": "9",
+      "cause": "total_row",
+      "claimed": "18",
+      "rank": 2,
+      "answered": false,
+      "best": {
+       "text": "18 is consistent with Bronze added up.",
+       "mistake": null,
+       "chance": 0.235
+      }
+     },
+     {
+      "id": "nt-3733",
+      "engine": "sqlite",
+      "op": "sum",
+      "truth": "9",
+      "cause": "total_row",
+      "claimed": "18",
+      "rank": 2,
+      "answered": false,
+      "best": {
+       "text": "18 is consistent with Bronze added up.",
+       "mistake": null,
+       "chance": 0.235
+      }
+     },
+     {
+      "id": "nt-4671",
+      "engine": "duckdb",
+      "op": "max",
+      "truth": "3668.969999999999799911165610...",
+      "cause": "text_order",
+      "claimed": "Cancelled",
+      "rank": 2,
+      "answered": true,
+      "best": {
+       "text": "Cancelled is consistent with the Stages that comes last in alphabetical order, which compares the cells as text and not as numbers. Without the slip it comes to 21.",
+       "mistake": "text_order",
+       "chance": 0.1
+      }
+     },
+     {
+      "id": "nt-4671",
+      "engine": "pandas",
+      "op": "max",
+      "truth": "3668.969999999999799911165610...",
+      "cause": "text_order",
+      "claimed": "Cancelled",
+      "rank": 2,
+      "answered": true,
+      "best": {
+       "text": "Cancelled is consistent with the Stages that comes last in alphabetical order, which compares the cells as text and not as numbers. Without the slip it comes to 21.",
+       "mistake": "text_order",
+       "chance": 0.1
+      }
+     },
+     {
+      "id": "nt-4671",
+      "engine": "sqlite",
+      "op": "max",
+      "truth": "3668.969999999999799911165610...",
+      "cause": "text_order",
+      "claimed": "Cancelled",
+      "rank": 2,
+      "answered": true,
+      "best": {
+       "text": "Cancelled is consistent with the Stages that comes last in alphabetical order, which compares the cells as text and not as numbers. Without the slip it comes to 21.",
+       "mistake": "text_order",
+       "chance": 0.1
+      }
+     },
+     {
+      "id": "nt-5086",
+      "engine": "duckdb",
+      "op": "min",
+      "truth": "-47",
+      "cause": "text_order",
+      "claimed": "+15",
+      "rank": 6,
+      "answered": false,
+      "best": {
+       "text": "+15 is consistent with the average Wins.",
+       "mistake": null,
+       "chance": 0.231
+      }
+     },
+     {
+      "id": "nt-5086",
+      "engine": "sqlite",
+      "op": "min",
+      "truth": "-47",
+      "cause": "text_order",
+      "claimed": "+15",
+      "rank": 6,
+      "answered": false,
+      "best": {
+       "text": "+15 is consistent with the average Wins.",
+       "mistake": null,
+       "chance": 0.231
+      }
+     },
+     {
+      "id": "nt-7254",
+      "engine": "duckdb",
+      "op": "max",
+      "truth": "25",
+      "cause": "text_order",
+      "claimed": "9",
+      "rank": 4,
+      "answered": false,
+      "best": {
+       "text": "9 is consistent with the 1978 album that comes last in alphabetical order, which compares the cells as text and not as numbers. Without the slip it comes to 29.",
+       "mistake": "text_order",
+       "chance": 0.184
+      }
+     },
+     {
+      "id": "nt-7254",
+      "engine": "pandas",
+      "op": "max",
+      "truth": "25",
+      "cause": "text_order",
+      "claimed": "9",
+      "rank": 4,
+      "answered": false,
+      "best": {
+       "text": "9 is consistent with the 1978 album that comes last in alphabetical order, which compares the cells as text and not as numbers. Without the slip it comes to 29.",
+       "mistake": "text_order",
+       "chance": 0.184
+      }
+     },
+     {
+      "id": "nt-7254",
+      "engine": "sqlite",
+      "op": "max",
+      "truth": "25",
+      "cause": "text_order",
+      "claimed": "9",
+      "rank": 4,
+      "answered": false,
+      "best": {
+       "text": "9 is consistent with the 1978 album that comes last in alphabetical order, which compares the cells as text and not as numbers. Without the slip it comes to 29.",
+       "mistake": "text_order",
+       "chance": 0.184
+      }
+     },
+     {
+      "id": "nt-7463",
+      "engine": "duckdb",
+      "op": "min",
+      "truth": "2143",
+      "cause": "text_order",
+      "claimed": "17,770",
+      "rank": null,
+      "answered": true,
+      "best": {
+       "text": "17,770 is consistent with the highest Population (2009).",
+       "mistake": null,
+       "chance": 0.000811
+      }
+     },
+     {
+      "id": "nt-7463",
+      "engine": "pandas",
+      "op": "min",
+      "truth": "2143",
+      "cause": "text_order",
+      "claimed": "17,770",
+      "rank": null,
+      "answered": true,
+      "best": {
+       "text": "17,770 is consistent with the highest Population (2009).",
+       "mistake": null,
+       "chance": 0.000811
+      }
+     },
+     {
+      "id": "nt-7463",
+      "engine": "sqlite",
+      "op": "min",
+      "truth": "2143",
+      "cause": "text_order",
+      "claimed": "17,770",
+      "rank": null,
+      "answered": true,
+      "best": {
+       "text": "17,770 is consistent with the highest Population (2009).",
+       "mistake": null,
+       "chance": 0.000811
+      }
+     },
+     {
+      "id": "nt-8282",
+      "engine": "sqlite",
+      "op": "sum",
+      "truth": "28000",
+      "cause": "leading_digits",
+      "claimed": "0.0",
+      "rank": 2,
+      "answered": false,
+      "best": {
+       "text": "0.0 is consistent with the lowest Prize Money (USD).",
+       "mistake": null,
+       "chance": 0.339
+      }
+     },
+     {
+      "id": "nt-10633",
+      "engine": "duckdb",
+      "op": "sum",
+      "truth": "3",
+      "cause": "total_row",
+      "claimed": "6",
+      "rank": 2,
+      "answered": false,
+      "best": {
+       "text": "6 is consistent with the highest Lost.",
+       "mistake": null,
+       "chance": 0.434
+      }
+     },
+     {
+      "id": "nt-10633",
+      "engine": "pandas",
+      "op": "sum",
+      "truth": "3",
+      "cause": "total_row",
+      "claimed": "6",
+      "rank": 2,
+      "answered": false,
+      "best": {
+       "text": "6 is consistent with the highest Lost.",
+       "mistake": null,
+       "chance": 0.434
+      }
+     },
+     {
+      "id": "nt-10633",
+      "engine": "sqlite",
+      "op": "sum",
+      "truth": "3",
+      "cause": "total_row",
+      "claimed": "6",
+      "rank": 2,
+      "answered": false,
+      "best": {
+       "text": "6 is consistent with the highest Lost.",
+       "mistake": null,
+       "chance": 0.434
+      }
+     },
+     {
+      "id": "nt-12349",
+      "engine": "sqlite",
+      "op": "min",
+      "truth": "9",
+      "cause": "text_order",
+      "claimed": "10",
+      "rank": 4,
+      "answered": false,
+      "best": {
+       "text": "10 is consistent with the number of different Tally values.",
+       "mistake": null,
+       "chance": 0.683
+      }
+     },
+     {
+      "id": "nt-12417",
+      "engine": "sqlite",
+      "op": "max",
+      "truth": "10",
+      "cause": "text_order",
+      "claimed": "8",
+      "rank": 4,
+      "answered": true,
+      "best": {
+       "text": "8 is consistent with a count of the rows.",
+       "mistake": null,
+       "chance": 0.0807
+      }
+     },
+     {
+      "id": "nt-12547",
+      "engine": "sqlite",
+      "op": "min",
+      "truth": "5",
+      "cause": "text_order",
+      "claimed": "10",
+      "rank": null,
+      "answered": false,
+      "best": {
+       "text": "10 is consistent with a count of the rows, with a total row counted as data: row 10 (Total). Without the slip it comes to 9.",
+       "mistake": "total_row",
+       "chance": 0.683
+      }
+     },
+     {
+      "id": "nt-12697",
+      "engine": "sqlite",
+      "op": "min",
+      "truth": "5",
+      "cause": "text_order",
+      "claimed": "10",
+      "rank": 2,
+      "answered": false,
+      "best": {
+       "text": "10 is consistent with the highest Duration of follow-up years.",
+       "mistake": null,
+       "chance": 0.683
+      }
+     },
+     {
+      "id": "nt-13555",
+      "engine": "duckdb",
+      "op": "min",
+      "truth": "2",
+      "cause": "text_order",
+      "claimed": "10",
+      "rank": 4,
+      "answered": false,
+      "best": {
+       "text": "10 is consistent with a count of the rows, and one too few. Without the slip it comes to 11.",
+       "mistake": "off_by_one",
+       "chance": 0.683
+      }
+     },
+     {
+      "id": "nt-13555",
+      "engine": "sqlite",
+      "op": "min",
+      "truth": "2",
+      "cause": "text_order",
+      "claimed": "10",
+      "rank": 4,
+      "answered": false,
+      "best": {
+       "text": "10 is consistent with a count of the rows, and one too few. Without the slip it comes to 11.",
+       "mistake": "off_by_one",
+       "chance": 0.683
+      }
+     }
+    ],
+    "distinctTop1": {
+     "hits": 46,
+     "n": 61,
+     "rate": 0.7541,
+     "interval": [
+      0.6332,
+      0.8449
+     ]
+    },
+    "byCause": {
+     "total_row": {
+      "hits": 66,
+      "n": 77,
+      "rate": 0.8571,
+      "interval": [
+       0.762,
+       0.9183
+      ]
+     },
+     "text_order": {
+      "hits": 26,
+      "n": 43,
+      "rate": 0.6047,
+      "interval": [
+       0.4558,
+       0.7363
+      ]
+     },
+     "total_row+text_order": {
+      "hits": 0,
+      "n": 1,
+      "rate": 0,
+      "interval": [
+       0,
+       0.7935
+      ]
+     },
+     "total_row+joined_text": {
+      "hits": 2,
+      "n": 2,
+      "rate": 1,
+      "interval": [
+       0.3424,
+       1
+      ]
+     },
+     "joined_text": {
+      "hits": 5,
+      "n": 5,
+      "rate": 1,
+      "interval": [
+       0.5655,
+       1
+      ]
+     },
+     "total_row+leading_digits": {
+      "hits": 2,
+      "n": 2,
+      "rate": 1,
+      "interval": [
+       0.3424,
+       1
+      ]
+     },
+     "header_row": {
+      "hits": 1,
+      "n": 1,
+      "rate": 1,
+      "interval": [
+       0.2065,
+       1
+      ]
+     },
+     "leading_digits": {
+      "hits": 0,
+      "n": 1,
+      "rate": 0,
+      "interval": [
+       0,
+       0.7935
+      ]
+     },
+     "blank_zero": {
+      "hits": 1,
+      "n": 1,
+      "rate": 1,
+      "interval": [
+       0.2065,
+       1
+      ]
+     }
+    },
+    "tables": 45
+   },
+   "verbatim": {
+    "top1": {
+     "hits": 107,
+     "n": 133,
+     "rate": 0.8045,
+     "interval": [
+      0.729,
+      0.863
+     ]
+    },
+    "top3": {
+     "hits": 118,
+     "n": 133,
+     "rate": 0.8872,
+     "interval": [
+      0.8222,
+      0.9305
+     ]
+    },
+    "found": {
+     "hits": 128,
+     "n": 133,
+     "rate": 0.9624,
+     "interval": [
+      0.915,
+      0.9838
+     ]
+    },
+    "answered": {
+     "hits": 87,
+     "n": 133,
+     "rate": 0.6541,
+     "interval": [
+      0.57,
+      0.7296
+     ]
+    },
+    "rightWhenAnswered": {
+     "hits": 80,
+     "n": 87,
+     "rate": 0.9195,
+     "interval": [
+      0.8431,
+      0.9605
+     ]
+    },
+    "cpuMs": {
+     "median": 4.593,
+     "p95": 26.7,
+     "max": 54.26
+    },
+    "wallMs": {
+     "median": 13.67,
+     "p95": 545.8,
+     "max": 759.3
+    },
+    "misses": [
+     {
+      "id": "nt-871",
+      "engine": "duckdb",
+      "op": "sum",
+      "truth": "5",
+      "cause": "total_row",
+      "claimed": "10",
+      "rank": 4,
+      "answered": false,
+      "best": {
+       "text": "10 is consistent with a count of the rows, with a total row counted as data: row 10. Without the slip it comes to 9.",
+       "mistake": "total_row",
+       "chance": 0.683
+      }
+     },
+     {
+      "id": "nt-871",
+      "engine": "pandas",
+      "op": "sum",
+      "truth": "5",
+      "cause": "total_row",
+      "claimed": "10",
+      "rank": 4,
+      "answered": false,
+      "best": {
+       "text": "10 is consistent with a count of the rows, with a total row counted as data: row 10. Without the slip it comes to 9.",
+       "mistake": "total_row",
+       "chance": 0.683
+      }
+     },
+     {
+      "id": "nt-871",
+      "engine": "sqlite",
+      "op": "sum",
+      "truth": "5",
+      "cause": "total_row",
+      "claimed": "10",
+      "rank": 4,
+      "answered": false,
+      "best": {
+       "text": "10 is consistent with a count of the rows, with a total row counted as data: row 10. Without the slip it comes to 9.",
+       "mistake": "total_row",
+       "chance": 0.683
+      }
+     },
+     {
+      "id": "nt-1348",
+      "engine": "duckdb",
+      "op": "max",
+      "truth": "3",
+      "cause": "total_row",
+      "claimed": "12",
+      "rank": 4,
+      "answered": false,
+      "best": {
+       "text": "12 is consistent with League Goals added up.",
+       "mistake": null,
+       "chance": 0.17
+      }
+     },
+     {
+      "id": "nt-1348",
+      "engine": "pandas",
+      "op": "max",
+      "truth": "3",
+      "cause": "total_row",
+      "claimed": "12",
+      "rank": 4,
+      "answered": false,
+      "best": {
+       "text": "12 is consistent with League Goals added up.",
+       "mistake": null,
+       "chance": 0.17
+      }
+     },
+     {
+      "id": "nt-1348",
+      "engine": "sqlite",
+      "op": "max",
+      "truth": "3",
+      "cause": "total_row+text_order",
+      "claimed": "7",
+      "rank": null,
+      "answered": false,
+      "best": {
+       "text": "7 is consistent with the number of different Continental2 Apps values.",
+       "mistake": null,
+       "chance": 0.709
+      }
+     },
+     {
+      "id": "nt-3733",
+      "engine": "duckdb",
+      "op": "sum",
+      "truth": "9",
+      "cause": "total_row",
+      "claimed": "18",
+      "rank": 2,
+      "answered": false,
+      "best": {
+       "text": "18 is consistent with Bronze added up.",
+       "mistake": null,
+       "chance": 0.235
+      }
+     },
+     {
+      "id": "nt-3733",
+      "engine": "pandas",
+      "op": "sum",
+      "truth": "9",
+      "cause": "total_row",
+      "claimed": "18",
+      "rank": 2,
+      "answered": false,
+      "best": {
+       "text": "18 is consistent with Bronze added up.",
+       "mistake": null,
+       "chance": 0.235
+      }
+     },
+     {
+      "id": "nt-3733",
+      "engine": "sqlite",
+      "op": "sum",
+      "truth": "9",
+      "cause": "total_row",
+      "claimed": "18",
+      "rank": 2,
+      "answered": false,
+      "best": {
+       "text": "18 is consistent with Bronze added up.",
+       "mistake": null,
+       "chance": 0.235
+      }
+     },
+     {
+      "id": "nt-4671",
+      "engine": "duckdb",
+      "op": "max",
+      "truth": "3668.969999999999799911165610...",
+      "cause": "text_order",
+      "claimed": "Cancelled",
+      "rank": 2,
+      "answered": true,
+      "best": {
+       "text": "Cancelled is consistent with the Stages that comes last in alphabetical order, which compares the cells as text and not as numbers. Without the slip it comes to 21.",
+       "mistake": "text_order",
+       "chance": 0.1
+      }
+     },
+     {
+      "id": "nt-4671",
+      "engine": "pandas",
+      "op": "max",
+      "truth": "3668.969999999999799911165610...",
+      "cause": "text_order",
+      "claimed": "Cancelled",
+      "rank": 2,
+      "answered": true,
+      "best": {
+       "text": "Cancelled is consistent with the Stages that comes last in alphabetical order, which compares the cells as text and not as numbers. Without the slip it comes to 21.",
+       "mistake": "text_order",
+       "chance": 0.1
+      }
+     },
+     {
+      "id": "nt-4671",
+      "engine": "sqlite",
+      "op": "max",
+      "truth": "3668.969999999999799911165610...",
+      "cause": "text_order",
+      "claimed": "Cancelled",
+      "rank": 2,
+      "answered": true,
+      "best": {
+       "text": "Cancelled is consistent with the Stages that comes last in alphabetical order, which compares the cells as text and not as numbers. Without the slip it comes to 21.",
+       "mistake": "text_order",
+       "chance": 0.1
+      }
+     },
+     {
+      "id": "nt-5086",
+      "engine": "duckdb",
+      "op": "min",
+      "truth": "-47",
+      "cause": "text_order",
+      "claimed": "+15",
+      "rank": 6,
+      "answered": false,
+      "best": {
+       "text": "+15 is consistent with the average Wins.",
+       "mistake": null,
+       "chance": 0.231
+      }
+     },
+     {
+      "id": "nt-5086",
+      "engine": "sqlite",
+      "op": "min",
+      "truth": "-47",
+      "cause": "text_order",
+      "claimed": "+15",
+      "rank": 6,
+      "answered": false,
+      "best": {
+       "text": "+15 is consistent with the average Wins.",
+       "mistake": null,
+       "chance": 0.231
+      }
+     },
+     {
+      "id": "nt-7463",
+      "engine": "duckdb",
+      "op": "min",
+      "truth": "2143",
+      "cause": "text_order",
+      "claimed": "17,770",
+      "rank": null,
+      "answered": true,
+      "best": {
+       "text": "17,770 is consistent with the highest Population (2009).",
+       "mistake": null,
+       "chance": 0.000811
+      }
+     },
+     {
+      "id": "nt-7463",
+      "engine": "pandas",
+      "op": "min",
+      "truth": "2143",
+      "cause": "text_order",
+      "claimed": "17,770",
+      "rank": null,
+      "answered": true,
+      "best": {
+       "text": "17,770 is consistent with the highest Population (2009).",
+       "mistake": null,
+       "chance": 0.000811
+      }
+     },
+     {
+      "id": "nt-7463",
+      "engine": "sqlite",
+      "op": "min",
+      "truth": "2143",
+      "cause": "text_order",
+      "claimed": "17,770",
+      "rank": null,
+      "answered": true,
+      "best": {
+       "text": "17,770 is consistent with the highest Population (2009).",
+       "mistake": null,
+       "chance": 0.000811
+      }
+     },
+     {
+      "id": "nt-8282",
+      "engine": "sqlite",
+      "op": "sum",
+      "truth": "28000",
+      "cause": "leading_digits",
+      "claimed": "0.0",
+      "rank": 2,
+      "answered": false,
+      "best": {
+       "text": "0.0 is consistent with the lowest Prize Money (USD).",
+       "mistake": null,
+       "chance": 0.339
+      }
+     },
+     {
+      "id": "nt-10633",
+      "engine": "duckdb",
+      "op": "sum",
+      "truth": "3",
+      "cause": "total_row",
+      "claimed": "6",
+      "rank": 2,
+      "answered": false,
+      "best": {
+       "text": "6 is consistent with the highest Lost.",
+       "mistake": null,
+       "chance": 0.434
+      }
+     },
+     {
+      "id": "nt-10633",
+      "engine": "pandas",
+      "op": "sum",
+      "truth": "3",
+      "cause": "total_row",
+      "claimed": "6",
+      "rank": 2,
+      "answered": false,
+      "best": {
+       "text": "6 is consistent with the highest Lost.",
+       "mistake": null,
+       "chance": 0.434
+      }
+     },
+     {
+      "id": "nt-10633",
+      "engine": "sqlite",
+      "op": "sum",
+      "truth": "3",
+      "cause": "total_row",
+      "claimed": "6",
+      "rank": 2,
+      "answered": false,
+      "best": {
+       "text": "6 is consistent with the highest Lost.",
+       "mistake": null,
+       "chance": 0.434
+      }
+     },
+     {
+      "id": "nt-12417",
+      "engine": "sqlite",
+      "op": "max",
+      "truth": "10",
+      "cause": "text_order",
+      "claimed": "8",
+      "rank": 4,
+      "answered": true,
+      "best": {
+       "text": "8 is consistent with a count of the rows.",
+       "mistake": null,
+       "chance": 0.0807
+      }
+     },
+     {
+      "id": "nt-12547",
+      "engine": "sqlite",
+      "op": "min",
+      "truth": "5",
+      "cause": "text_order",
+      "claimed": "10",
+      "rank": null,
+      "answered": false,
+      "best": {
+       "text": "10 is consistent with a count of the rows, with a total row counted as data: row 10 (Total). Without the slip it comes to 9.",
+       "mistake": "total_row",
+       "chance": 0.683
+      }
+     },
+     {
+      "id": "nt-12697",
+      "engine": "sqlite",
+      "op": "min",
+      "truth": "5",
+      "cause": "text_order",
+      "claimed": "10",
+      "rank": 2,
+      "answered": false,
+      "best": {
+       "text": "10 is consistent with the highest Duration of follow-up years.",
+       "mistake": null,
+       "chance": 0.683
+      }
+     },
+     {
+      "id": "nt-13555",
+      "engine": "duckdb",
+      "op": "min",
+      "truth": "2",
+      "cause": "text_order",
+      "claimed": "10",
+      "rank": 4,
+      "answered": false,
+      "best": {
+       "text": "10 is consistent with a count of the rows, and one too few. Without the slip it comes to 11.",
+       "mistake": "off_by_one",
+       "chance": 0.683
+      }
+     },
+     {
+      "id": "nt-13555",
+      "engine": "sqlite",
+      "op": "min",
+      "truth": "2",
+      "cause": "text_order",
+      "claimed": "10",
+      "rank": 4,
+      "answered": false,
+      "best": {
+       "text": "10 is consistent with a count of the rows, and one too few. Without the slip it comes to 11.",
+       "mistake": "off_by_one",
+       "chance": 0.683
+      }
+     }
+    ],
+    "distinctTop1": {
+     "hits": 48,
+     "n": 61,
+     "rate": 0.7869,
+     "interval": [
+      0.6688,
+      0.871
+     ]
+    },
+    "byCause": {
+     "total_row": {
+      "hits": 66,
+      "n": 77,
+      "rate": 0.8571,
+      "interval": [
+       0.762,
+       0.9183
+      ]
+     },
+     "text_order": {
+      "hits": 30,
+      "n": 43,
+      "rate": 0.6977,
+      "interval": [
+       0.5489,
+       0.814
+      ]
+     },
+     "total_row+text_order": {
+      "hits": 0,
+      "n": 1,
+      "rate": 0,
+      "interval": [
+       0,
+       0.7935
+      ]
+     },
+     "total_row+joined_text": {
+      "hits": 2,
+      "n": 2,
+      "rate": 1,
+      "interval": [
+       0.3424,
+       1
+      ]
+     },
+     "joined_text": {
+      "hits": 5,
+      "n": 5,
+      "rate": 1,
+      "interval": [
+       0.5655,
+       1
+      ]
+     },
+     "total_row+leading_digits": {
+      "hits": 2,
+      "n": 2,
+      "rate": 1,
+      "interval": [
+       0.3424,
+       1
+      ]
+     },
+     "header_row": {
+      "hits": 1,
+      "n": 1,
+      "rate": 1,
+      "interval": [
+       0.2065,
+       1
+      ]
+     },
+     "leading_digits": {
+      "hits": 0,
+      "n": 1,
+      "rate": 0,
+      "interval": [
+       0,
+       0.7935
+      ]
+     },
+     "blank_zero": {
+      "hits": 1,
+      "n": 1,
+      "rate": 1,
+      "interval": [
+       0.2065,
+       1
+      ]
+     }
+    },
+    "tables": 45
+   },
+   "documented": {
+    "top1": {
+     "hits": 133,
+     "n": 133,
+     "rate": 1,
+     "interval": [
+      0.9719,
+      1
+     ]
+    },
+    "top3": {
+     "hits": 133,
+     "n": 133,
+     "rate": 1,
+     "interval": [
+      0.9719,
+      1
+     ]
+    },
+    "found": {
+     "hits": 133,
+     "n": 133,
+     "rate": 1,
+     "interval": [
+      0.9719,
+      1
+     ]
+    },
+    "answered": {
+     "hits": 92,
+     "n": 133,
+     "rate": 0.6917,
+     "interval": [
+      0.6088,
+      0.7639
+     ]
+    },
+    "rightWhenAnswered": {
+     "hits": 92,
+     "n": 92,
+     "rate": 1,
+     "interval": [
+      0.9599,
+      1
+     ]
+    },
+    "cpuMs": {
+     "median": 4.411,
+     "p95": 23.12,
+     "max": 44.23
+    },
+    "wallMs": {
+     "median": 10.86,
+     "p95": 399.6,
+     "max": 613.6
+    },
+    "misses": [],
+    "distinctTop1": {
+     "hits": 61,
+     "n": 61,
+     "rate": 1,
+     "interval": [
+      0.9408,
+      1
+     ]
+    },
+    "byCause": {
+     "total_row": {
+      "hits": 77,
+      "n": 77,
+      "rate": 1,
+      "interval": [
+       0.9525,
+       1
+      ]
+     },
+     "text_order": {
+      "hits": 43,
+      "n": 43,
+      "rate": 1,
+      "interval": [
+       0.918,
+       1
+      ]
+     },
+     "total_row+text_order": {
+      "hits": 1,
+      "n": 1,
+      "rate": 1,
+      "interval": [
+       0.2065,
+       1
+      ]
+     },
+     "total_row+joined_text": {
+      "hits": 2,
+      "n": 2,
+      "rate": 1,
+      "interval": [
+       0.3424,
+       1
+      ]
+     },
+     "joined_text": {
+      "hits": 5,
+      "n": 5,
+      "rate": 1,
+      "interval": [
+       0.5655,
+       1
+      ]
+     },
+     "total_row+leading_digits": {
+      "hits": 2,
+      "n": 2,
+      "rate": 1,
+      "interval": [
+       0.3424,
+       1
+      ]
+     },
+     "header_row": {
+      "hits": 1,
+      "n": 1,
+      "rate": 1,
+      "interval": [
+       0.2065,
+       1
+      ]
+     },
+     "leading_digits": {
+      "hits": 1,
+      "n": 1,
+      "rate": 1,
+      "interval": [
+       0.2065,
+       1
+      ]
+     },
+     "blank_zero": {
+      "hits": 1,
+      "n": 1,
+      "rate": 1,
+      "interval": [
+       0.2065,
+       1
+      ]
+     }
+    },
+    "tables": 45
+   }
+  }
+ }
+}
