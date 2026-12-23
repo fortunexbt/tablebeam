@@ -113,8 +113,21 @@ export function readings(sheet: Sheet, col: number): Reading[] {
   return found;
 }
 
+/** Both kinds of row are asked for once per program, so each sheet works them out once. */
+const remembered = new WeakMap<Sheet, Map<string, ReadonlySet<number>>>();
+function once(sheet: Sheet, key: string, find: () => Set<number>): ReadonlySet<number> {
+  let known = remembered.get(sheet);
+  if (!known) remembered.set(sheet, (known = new Map()));
+  let rows = known.get(key);
+  if (!rows) known.set(key, (rows = find()));
+  return rows;
+}
+
 /** Rows that sum up others, by label, by arithmetic, or in this one column. */
-export function totalRows(sheet: Sheet, col: number | null): Set<number> {
+export const totalRows = (sheet: Sheet, col: number | null) => once(sheet, `total${col}`, () => findTotals(sheet, col));
+export const headingRows = (sheet: Sheet) => once(sheet, "heading", () => findHeadings(sheet));
+
+function findTotals(sheet: Sheet, col: number | null): Set<number> {
   const { skips, doubts } = sheet.summaries, rows = new Set<number>();
   for (const skip of skips.values()) if (skip.kind === "total" || skip.kind === "average") rows.add(skip.row);
   for (const { row } of doubts) rows.add(row);
@@ -126,7 +139,7 @@ export function totalRows(sheet: Sheet, col: number | null): Set<number> {
   return rows;
 }
 
-export function headingRows(sheet: Sheet): Set<number> {
+function findHeadings(sheet: Sheet): Set<number> {
   const rows = new Set<number>();
   for (const skip of sheet.summaries.skips.values()) if (skip.kind === "heading" || skip.kind === "blank") rows.add(skip.row);
   // A section name alone in its row ("West", then its teams) among rows that are well filled.

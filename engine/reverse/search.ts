@@ -39,7 +39,7 @@ export class Search {
   private readonly deadline: number;
   private readonly shape: Record<Shape, number>;
   private readonly col: number[];
-  private readonly headings: Set<number>;
+  private readonly headings: ReadonlySet<number>;
   private readonly groupings: Grouping[] = [];
   private readonly cache = new Map<number, Reading[]>();
   private readonly measures: number[];
@@ -58,8 +58,9 @@ export class Search {
       for (const shape of Object.keys(SHAPE) as Shape[]) this.shape[shape] = asked.some((one) => one.shape === shape) ? 0 : OTHER_SHAPE;
       if (asked.some((one) => one.cols.length)) this.col = this.col.map((cost, index) => (asked.some((one) => one.cols.includes(index)) ? 0 : cost + OTHER_COLUMN));
     }
-    // Look at the asked columns first, so a tight budget is spent on them.
-    this.measures.sort((a, b) => this.col[a] - this.col[b] || a - b);
+    // Look at the asked columns first and at columns of plain numbers next, so a tight budget is spent on them.
+    const wordy = (col: number) => (sheet.columns[col].numbers ? 0 : 1);
+    this.measures.sort((a, b) => this.col[a] - this.col[b] || wordy(a) - wordy(b) || a - b);
   }
 
   private readings(col: number) {
@@ -115,15 +116,23 @@ export class Search {
   /** Runs in stages. Each one leaves the ledgers fit to report from. */
   *stages(): Generator<string> {
     const masks = this.masks();
-    this.counts(masks);
+    // The asked columns come first in measures. Counting every column can wait for them on a long table.
+    const long = this.sheet.table.rows > 3000;
+    if (!long) this.counts(masks);
     for (const col of this.measures) {
       for (const mask of masks) this.column(col, mask);
       if (this.late()) return;
+      if (long) yield "column";
     }
+    if (long) this.counts(masks);
     yield "columns";
+    if (this.late()) return;
     this.findGroupings();
     for (const grouping of this.groupings) { this.groupCounts(grouping); if (this.late()) return; }
-    for (const col of this.measures) for (const grouping of this.groupings) { this.grouped(col, grouping); if (this.late()) return; }
+    for (const col of this.measures) {
+      for (const grouping of this.groupings) { this.grouped(col, grouping); if (this.late()) return; }
+      if (long) yield "group";
+    }
     yield "groups";
     for (const col of this.measures) { this.cells(col, masks); if (this.late()) return; }
     yield "cells";
