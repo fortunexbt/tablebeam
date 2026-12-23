@@ -4,7 +4,7 @@ A spec is (operation, measure column, group column). Every executor reads the
 same CSV bytes with its own defaults, the way a person or an agent would use
 it without hand-tuning:
 
-- Tablebeam: the browser demo's engine (web/engine.py) asked the documented
+- Tablebeam: the engine (engine/, through eval/ask.ts) asked the documented
   question form, so its parser, CSV reader and calculation are all exercised.
 - pandas: ``pd.read_csv`` then the Series or GroupBy method of the same name.
 - SQLite: the sqlite3 shell's ``.import`` into a new table, which stores every
@@ -20,10 +20,11 @@ from __future__ import annotations
 
 import csv
 import io
+import json
 import math
 import re
 import sqlite3
-import sys
+import subprocess
 from dataclasses import dataclass, field
 from decimal import Decimal, InvalidOperation
 from fractions import Fraction
@@ -34,10 +35,7 @@ from typing import Any
 import duckdb
 import pandas as pd
 
-REPO = Path(__file__).resolve().parent.parent
-sys.path[:0] = [str(REPO / "src"), str(REPO / "web")]
-
-import engine  # noqa: E402  (web/engine.py, the demo's entry point)
+BRIDGE = Path(__file__).resolve().parent / "ask.ts"
 
 ALL = "(all rows)"
 OPERATIONS = ("count", "sum", "mean", "median", "min", "max")
@@ -205,37 +203,28 @@ def text(value: Any) -> str:
 # Executors ------------------------------------------------------------------
 
 
-def run_tablebeam(content: bytes, label: str, spec: Spec) -> Outcome:
-    try:
-        engine.load(content, label)
-    except ValueError as exc:
-        return Outcome(error=f"load: {exc}")
-    return ask_tablebeam(spec.question(), expected=spec)
+def ask_tablebeam(asked: list[tuple[str, str, str]]) -> list[Outcome]:
+    """Ask every (file, table title, question) in one run of the engine."""
+    lines = "".join(json.dumps({"file": f, "title": t, "question": q}) + "\n" for f, t, q in asked)
+    done = subprocess.run(["node", str(BRIDGE)], input=lines, capture_output=True, text=True, check=True)
+    said = [json.loads(line) for line in done.stdout.splitlines()]
+    if len(said) != len(asked):
+        raise RuntimeError(f"The engine answered {len(said)} of {len(asked)} questions")
+    return [read_answer(item) for item in said]
 
 
-def ask_tablebeam(question: str, expected: Spec | None = None) -> Outcome:
-    """Ask the loaded table; keep the parsed spec and answer for provenance."""
-    try:
-        answer = engine.ask(question)
-    except ValueError as exc:
-        return Outcome(error=f"calculation: {exc}")
-    if answer["kind"] != "calculation":
-        return Outcome(error="parser: question not in a supported form")
-    parsed = Spec(answer["operation"], answer["column"], answer["group_by"])
-    values = {
-        (ALL if parsed.group_by is None else group_key(row["group"])): exact_cell(row["exact"])
-        for row in answer["result"]
-    }
-    return Outcome(values=values, extra={
-        "parsed": parsed, "misparsed": expected is not None and parsed != expected, "answer": answer,
-    })
-
-
-def exact_cell(cell: str | None) -> Any:
-    """Read back web/engine.py's exact cell text: an int keeps every digit."""
-    if cell is None:
-        return None
-    return int(cell) if _INTEGER_TEXT.fullmatch(cell) else float(cell)
+def read_answer(said: dict) -> Outcome:
+    if "refused" in said:
+        return Outcome(error=said["refused"])
+    exact = lambda ratio: None if ratio is None else Fraction(ratio)  # noqa: E731
+    if said["parts"] is None:
+        values = {ALL: exact(said["exact"])}
+        shown = {ALL: said["shown"]}
+    else:
+        keys = [None if label == "(blank)" else group_key(label) for label, _, _ in said["parts"]]
+        values = {key: exact(ratio) for key, (_, ratio, _) in zip(keys, said["parts"])}
+        shown = {key: text for key, (_, _, text) in zip(keys, said["parts"])}
+    return Outcome(values=values, extra={"said": said, "shown": shown, "parsed": Spec(*said["spec"]) if said["spec"] else None})
 
 
 def run_pandas(path: Path, spec: Spec) -> Outcome:
@@ -303,16 +292,6 @@ def run_duckdb(path: Path, spec: Spec) -> Outcome:
 
 
 EXECUTORS = ("tablebeam", "pandas", "sqlite", "duckdb")
-
-
-def run_all(path: Path, spec: Spec) -> dict[str, Outcome]:
-    content = path.read_bytes()
-    return {
-        "tablebeam": run_tablebeam(content, path.name, spec),
-        "pandas": run_pandas(path, spec),
-        "sqlite": run_sqlite(content, spec),
-        "duckdb": run_duckdb(path, spec),
-    }
 
 
 # Exact reference for the real-number tables ----------------------------------

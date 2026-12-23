@@ -1,4 +1,4 @@
-"""Evaluate Tablebeam's deterministic engine against independent executors.
+"""Evaluate Tablebeam's engine against independent executors.
 
     python eval/run_eval.py
 
@@ -10,9 +10,7 @@ No model is loaded or called: only the parser and calculations are measured.
 
 from __future__ import annotations
 
-import csv
 import hashlib
-import io
 import json
 import math
 import platform
@@ -20,6 +18,7 @@ import re
 import sqlite3
 import sys
 import warnings
+from collections import Counter
 from decimal import ROUND_DOWN, ROUND_HALF_EVEN, ROUND_HALF_UP, Context, Decimal, localcontext
 from fractions import Fraction
 from pathlib import Path
@@ -30,19 +29,14 @@ import numpy
 import pandas as pd
 
 from executors import (
-    ALL, EXECUTORS, Outcome, Spec, aggregate, ask_tablebeam, classify, compare, duckdb_reference,
-    engine, group_key, number, reference, run_pandas, run_sqlite, run_duckdb, source_records, text,
+    ALL, EXECUTORS, Outcome, Spec, ask_tablebeam, classify, compare, duckdb_reference,
+    number, reference, run_pandas, run_sqlite, run_duckdb, text,
 )
 
 ROOT = Path(__file__).resolve().parent
 INPUTS = ROOT / "inputs"
-# pandas' default missing-value spellings (pandas.read_csv, na_values).
-PANDAS_MISSING = {
-    "", "#N/A", "#N/A N/A", "#NA", "-1.#IND", "-1.#QNAN", "-NaN", "-nan", "1.#IND", "1.#QNAN",
-    "<NA>", "N/A", "NA", "NULL", "NaN", "None", "n/a", "nan", "null",
-}
 SQL_COLUMN = re.compile(r"\bc\d+(?:_[a-z0-9_]+)?\b")
-NUMERAL = re.compile(r"[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?")
+SHOWN = re.compile(r"[-\u2212]?\d[\d,]*(?:\.\d+)?")
 GOLD_NUMBER = re.compile(r"[$£€]?(-?\d{1,3}(?:,\d{3})+|-?\d+)(\.\d+)?(?:st|nd|rd|th|\+)?(?:\s.*)?")
 
 
@@ -136,156 +130,43 @@ def agrees_with_gold(value: Any, gold: tuple[Fraction, int] | None) -> bool:
                    for mode in (ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_DOWN))
 
 
-# Provenance ------------------------------------------------------------------
+# Receipts and rounding -------------------------------------------------------
 
 
-def blank(record: list[str]) -> bool:
-    return all(cell in PANDAS_MISSING for cell in record)
+def receipt_failures(outcome: Outcome) -> list[str]:
+    """What the separate verifier (verify/verify.ts) found when it redid the answer from its receipt."""
+    return outcome.extra["said"]["checked"] or []
 
 
-def cell_matches(shown: str | None, source: str) -> bool:
-    """A displayed cell spells the source cell's value."""
-    if shown is None:
-        return source in PANDAS_MISSING
-    if shown == source:
-        return True
-    if shown in {"True", "False"}:
-        return source.strip().casefold() == shown.casefold()
-    if NUMERAL.fullmatch(shown) and NUMERAL.fullmatch(source.strip()):
-        return Fraction(Decimal(shown)) == Fraction(Decimal(source.strip()))
-    return False
-
-
-def export_matches(shown: str | None, exported: str) -> bool:
-    """The download spells the displayed cell, allowing its formula guard."""
-    if shown is None:
-        return exported == ""
-    return exported in {shown, "'" + shown} or cell_matches(shown, exported)
-
-
-def working_value(working: str, operation: str) -> tuple[Fraction, list[Fraction]] | None:
-    """Evaluate the evidence panel's written-out arithmetic exactly."""
-    left, _, _ = working.rpartition(" = ")
-    if operation == "count":
-        return Fraction(int(left.split()[0])), []
-    if operation == "sum":
-        terms = left.split(" + ")
-    elif operation == "mean":
-        terms = left[1:left.rindex(")")].split(" + ")
-    else:
-        terms = left[left.index("[") + 1:left.rindex("]")].split(", ")
-    values = [Fraction(Decimal(term)) for term in terms]
-    return aggregate(operation, values, len(values)), values
-
-
-def provenance(content: bytes, outcome: Outcome) -> list[str]:
-    """Check that each figure's rows, scope and arithmetic reproduce it.
-
-    Must run right after the question is asked, while the demo engine still
-    holds that answer.
-    """
-    answer, parsed = outcome.extra["answer"], outcome.extra["parsed"]
-    header, records = source_records(content)
-    kept = [record for record in records if not blank(record)]
-    failures: list[str] = []
-    if answer["filter_label"] != "All rows" or not answer["selected_rows"] == answer["total_rows"] == len(kept):
-        failures.append(f"scope: {answer['filter_label']} covers {answer['selected_rows']} of "
-                        f"{answer['total_rows']} rows; the source has {len(kept)}")
-    indices = [None] if parsed.group_by is None else range(len(answer["result"]))
-    for index in indices:
-        row = answer["result"][0 if index is None else index]
-        where = "all rows" if index is None else f"group {row['group']!r}"
-        evidence = engine.evidence(index)
-        exported = list(csv.reader(io.StringIO(engine.rows_csv(index).lstrip("﻿"), newline="")))
-        exported_header, exported_rows = exported[0], exported[1:]
-        if exported_header != [("'" + name if name[:1] in "=+-@" else name) for name in header]:
-            failures.append(f"{where}: download header differs from the source header")
-        if not evidence["count"] == len(exported_rows) == row["rows"]:
-            failures.append(f"{where}: shows {evidence['count']} rows, downloads {len(exported_rows)}, "
-                            f"result says {row['rows']}")
-
-        if parsed.group_by is None:
-            selected = list(range(len(kept)))
-        else:
-            position = header.index(parsed.group_by)
-            key = group_key(row["group"])
-            selected = [i for i, record in enumerate(kept)
-                        if group_key(None if record[position] in PANDAS_MISSING else record[position]) == key]
-        if len(selected) != row["rows"]:
-            failures.append(f"{where}: the source has {len(selected)} matching rows, the answer used {row['rows']}")
-        shown_rows = [item["row"] - 1 for item in evidence["rows"]]
-        if shown_rows != selected[:len(shown_rows)]:
-            failures.append(f"{where}: displayed row numbers {shown_rows[:5]}... are not the first matching rows")
-        for item, exported_row in zip(evidence["rows"], exported_rows):
-            source = kept[item["row"] - 1] if item["row"] - 1 < len(kept) else None
-            if source is None or not all(map(cell_matches, item["cells"], source)):
-                failures.append(f"{where}: displayed row {item['row']} differs from source row {item['row']}")
-            if not all(map(export_matches, item["cells"], exported_row)):
-                failures.append(f"{where}: displayed row {item['row']} differs from its download")
-
-        if parsed.column is None:
-            recomputed = Fraction(len(exported_rows))
-        else:
-            position = header.index(parsed.column)
-            cells = [exported_row[position].lstrip("'") for exported_row in exported_rows]
-            recomputed = aggregate(parsed.operation, [Fraction(Decimal(c)) if c else None for c in cells], len(cells))
-        value = outcome.values[ALL if parsed.group_by is None else group_key(row["group"])]
-        if classify(value, recomputed, parsed.operation) == "wrong":
-            failures.append(f"{where}: the downloaded rows give {text(recomputed)}, the answer shows {text(value)}")
-        if evidence["working"]:
-            worked, terms = working_value(evidence["working"], parsed.operation)
-            if classify(value, worked, parsed.operation) == "wrong":
-                failures.append(f"{where}: the working {evidence['working']!r} does not equal the answer")
-            if parsed.column is not None and sorted(terms) != sorted(
-                    Fraction(Decimal(c)) for c in cells if c):
-                failures.append(f"{where}: the working lists values other than the rows used")
-            if evidence["working"].rpartition(" = ")[2] != row["exact"]:
-                failures.append(f"{where}: the working's result differs from the result table")
-    return failures
-
-
-def headline_issues(outcome: Outcome, truth: dict[str | None, Fraction | None]) -> list[str]:
-    """A correct value must also display as the truth rounded the same way.
+def headline_issues(outcome: Outcome, truth: dict[str | None, Fraction | None], operation: str) -> list[str]:
+    """A correct value must also display as the truth, rounded to the digits shown.
 
     Wrong values are already counted as wrong; this isolates the rounding
     between the exact result and the number a person reads.
     """
     issues = []
-    parsed = outcome.extra["parsed"]
-    for row in outcome.extra["answer"]["result"]:
-        key = ALL if parsed.group_by is None else group_key(row["group"])
-        if key not in truth or classify(outcome.values[key], truth[key], parsed.operation) == "wrong":
+    for key, shown in outcome.extra["shown"].items():
+        value = truth.get(key)
+        if value is None or classify(outcome.values[key], value, operation) == "wrong":
             continue
-        expected = expected_display(truth[key])
-        if row["value"] not in expected:
-            issues.append(f"{key}: shows {row['value']}, the exact value rounds to {' or '.join(sorted(expected))}")
+        match = SHOWN.search(shown)
+        digits = match.group(0).replace(",", "").replace("\u2212", "-")
+        places = len(digits.partition(".")[2])
+        with localcontext(Context(prec=80)):
+            exact = Decimal(value.numerator) / Decimal(value.denominator)
+            right = any(exact.quantize(Decimal(1).scaleb(-places), rounding=mode) == Decimal(digits)
+                        for mode in (ROUND_HALF_EVEN, ROUND_HALF_UP))
+        if not right:
+            issues.append(f"{key}: shows {shown}, the exact value is {text(value)}")
     return issues
-
-
-def expected_display(value: Fraction | None) -> set[str]:
-    """answer_format.format_value's output if it rounded the exact value.
-
-    Six significant digits, half-even or half-up; a double holding those six
-    digits prints them back exactly with the same ``,.6g`` format.
-    """
-    if value is None:
-        return {"No values"}
-    if value.denominator == 1:
-        return {f"{value.numerator:,}"}
-    with localcontext(Context(prec=80)):
-        exact = Decimal(value.numerator) / Decimal(value.denominator)
-    return {f"{float(Context(prec=6, rounding=mode).plus(exact)):,.6g}" for mode in (ROUND_HALF_EVEN, ROUND_HALF_UP)}
 
 
 # Splits ----------------------------------------------------------------------
 
 
-def explain(outcome: Outcome, columns: list[dict], spec: Spec | None) -> Outcome:
-    """Name the usual reason the parser declines a documented question."""
-    if spec is not None and spec.column and outcome.error and outcome.error.startswith("parser:"):
-        if any(column["name"] == spec.column and not column["numeric"] for column in columns):
-            outcome.error = f"parser: {spec.column!r} is not a numeric column"
-    return outcome
+def half(table: str) -> str:
+    """The parser's rules were written against the "dev" half of the tables only."""
+    return "held-out" if int(hashlib.sha256(table.encode()).hexdigest(), 16) % 2 else "dev"
 
 
 def outcome_text(outcome: Outcome, keys: list[str | None]) -> dict[str, Any]:
@@ -296,10 +177,19 @@ def outcome_text(outcome: Outcome, keys: list[str | None]) -> dict[str, Any]:
         if any(k not in keys for k in outcome.values) else {})
 
 
+def names_gold(outcome: Outcome, answers: list[str]) -> bool:
+    """The answer is the name (or the list of names) the annotators gave."""
+    said, tidy = outcome.extra["said"], lambda label: " ".join(str(label).casefold().split())  # noqa: E731
+    want = {tidy(answer) for answer in answers}
+    if len(want) == 1 and {tidy(said["name"]), tidy(said["shown"])} & want:
+        return True
+    return bool(said["parts"]) and {tidy(label) for label, _, _ in said["parts"]} == want
+
+
 def run_wtq(manifest: dict) -> dict[str, Any]:
     tables = manifest["wtq"]["tables"]
     records = [json.loads(line) for line in (INPUTS / manifest["wtq"]["questions_file"]).read_text("utf-8").splitlines()]
-    questions, specs, excluded, provenance_failures, headline = [], [], [], [], []
+    questions, specs, excluded, checks, headline, kept = [], [], [], [], [], []
 
     for record in records:
         gold = gold_number(record["answer"])
@@ -319,48 +209,52 @@ def run_wtq(manifest: dict) -> dict[str, Any]:
                                                              f"WikiTableQuestions answer {record['answer']}"})
                 continue
 
-        path = INPUTS / tables[record["table"]]["file"]
-        content = path.read_bytes()
-        try:
-            columns = engine.load(content, path.name)["columns"]
-            loaded = None
-        except ValueError as exc:
-            loaded = f"load: {exc}"
+        kept.append((record, gold, truth))
 
+    asked, places = [], []
+    for record, _, _ in kept:
+        table = tables[record["table"]]
         tracks = {"verbatim": record["question"]}
         if record["stratum"] == "supported":
-            tracks["canonical"] = spec.question()
+            tracks["canonical"] = Spec(record["spec"]["operation"], record["spec"]["column"]).question()
         for track, question in tracks.items():
-            outcome = Outcome(error=loaded) if loaded else explain(ask_tablebeam(question), columns,
-                                                                  spec if track == "canonical" else None)
-            item = {"id": record["id"], "table": record["table"], "stratum": record["stratum"], "track": track,
-                    "question": question, "wtq_answer": record["answer"],
-                    "truth": text(truth) if record["stratum"] == "supported" else None}
+            asked.append((table["file"], table["wikipedia_title"], question))
+            places.append((record["id"], track))
+    answers = dict(zip(places, ask_tablebeam(asked)))
+
+    for record, gold, truth in kept:
+        path = INPUTS / tables[record["table"]]["file"]
+        content = path.read_bytes()
+        supported = record["stratum"] == "supported"
+        spec = Spec(record["spec"]["operation"], record["spec"]["column"]) if supported else None
+        for track in ("verbatim", "canonical") if supported else ("verbatim",):
+            outcome = answers[record["id"], track]
+            item = {"id": record["id"], "table": record["table"], "half": half(record["table"]), "stratum": record["stratum"],
+                    "track": track, "question": record["question"] if track == "verbatim" else spec.question(),
+                    "wtq_answer": record["answer"], "truth": text(truth) if supported else None}
             if outcome.error is not None:
-                item["outcome"] = "correct refusal" if record["stratum"] == "unsupported" else "refused"
+                item["outcome"] = "refused"
                 item["detail"] = outcome.error
             else:
-                parsed = outcome.extra["parsed"]
-                item["parsed"] = parsed.label()
-                value = outcome.values.get(ALL) if parsed.group_by is None else None
-                item["answer"] = text(value) if parsed.group_by is None else f"{len(outcome.values)} groups"
-                if record["stratum"] == "supported":
+                said = outcome.extra["said"]
+                item["reading"] = said["reading"]
+                item["answer"] = said["name"] or said["shown"]
+                value = outcome.values.get(ALL)
+                if supported:
                     right = value is not None and classify(value, truth, spec.operation) != "wrong"
                 else:
-                    right = parsed.group_by is None and agrees_with_gold(value, gold)
+                    right = names_gold(outcome, record["answer"]) or agrees_with_gold(value, gold)
                 item["outcome"] = "correct" if right else "wrong"
-                for failure in provenance(content, outcome):
-                    provenance_failures.append({"split": "wtq", "id": record["id"], "track": track, "failure": failure})
-                if record["stratum"] == "supported":
-                    for issue in headline_issues(outcome, {ALL: truth}):
-                        headline.append({"split": "wtq", "id": record["id"], "track": track, "issue": issue})
+                checks.append({"split": "wtq", "id": record["id"], "track": track, "failures": receipt_failures(outcome),
+                               "unchecked": said["unchecked"]})
+                if supported and right:
+                    headline += [{"split": "wtq", "id": record["id"], "track": track, "issue": issue}
+                                 for issue in headline_issues(outcome, {ALL: truth}, spec.operation)]
             questions.append(item)
-            if track == "canonical":
-                tablebeam = outcome
 
-        if record["stratum"] != "supported":
+        if not supported:
             continue
-        outcomes = {"tablebeam": tablebeam, "pandas": run_pandas(path, spec),
+        outcomes = {"tablebeam": answers[record["id"], "canonical"], "pandas": run_pandas(path, spec),
                     "sqlite": run_sqlite(content, spec), "duckdb": run_duckdb(path, spec)}
         expected = {ALL: truth}
         specs.append({
@@ -369,7 +263,7 @@ def run_wtq(manifest: dict) -> dict[str, Any]:
             "values": {name: outcome_text(outcomes[name], [ALL]) for name in EXECUTORS},
         })
     return {"questions": questions, "specs": specs, "excluded": excluded,
-            "provenance_failures": provenance_failures, "headline": headline}
+            "checks": checks, "headline": headline}
 
 
 def numeric_specs(table: dict) -> list[Spec]:
@@ -381,7 +275,9 @@ def numeric_specs(table: dict) -> list[Spec]:
 
 
 def run_numeric(manifest: dict) -> dict[str, Any]:
-    specs, reference_mismatches, provenance_failures, headline = [], [], [], []
+    specs, reference_mismatches, checks, headline = [], [], [], []
+    asked = [(table["file"], "", spec.question()) for table in manifest["numeric"] for spec in numeric_specs(table)]
+    answers = iter(ask_tablebeam(asked))
     for table in manifest["numeric"]:
         path = INPUTS / table["file"]
         content = path.read_bytes()
@@ -389,20 +285,16 @@ def run_numeric(manifest: dict) -> dict[str, Any]:
             truth = reference(content, spec, table)
             if spec.operation != "median" and duckdb_reference(path, spec, table) != truth:
                 reference_mismatches.append({"table": table["file"], "spec": spec.label()})
-            try:
-                columns = engine.load(content, path.name)["columns"]
-                tablebeam = explain(ask_tablebeam(spec.question(), expected=spec), columns, spec)
-            except ValueError as exc:
-                tablebeam = Outcome(error=f"load: {exc}")
+            tablebeam = next(answers)
             if tablebeam.error is None:
-                if tablebeam.extra["misparsed"]:
-                    tablebeam = Outcome(error=f"parser: read the question as {tablebeam.extra['parsed'].label()}")
+                if tablebeam.extra["parsed"] != spec:
+                    tablebeam = Outcome(error=f"parser: read the question as {tablebeam.extra['said']['reading']}")
                 else:
-                    for failure in provenance(content, tablebeam):
-                        provenance_failures.append({"split": "numeric", "id": f"{table['file']} {spec.label()}",
-                                                    "failure": failure})
-                    for issue in headline_issues(tablebeam, truth):
-                        headline.append({"split": "numeric", "id": f"{table['file']} {spec.label()}", "issue": issue})
+                    where = f"{table['file']} {spec.label()}"
+                    checks.append({"split": "numeric", "id": where, "failures": receipt_failures(tablebeam),
+                                   "unchecked": tablebeam.extra["said"]["unchecked"]})
+                    headline += [{"split": "numeric", "id": where, "issue": issue}
+                                 for issue in headline_issues(tablebeam, truth, spec.operation)]
             outcomes = {"tablebeam": tablebeam, "pandas": run_pandas(path, spec),
                         "sqlite": run_sqlite(content, spec), "duckdb": run_duckdb(path, spec)}
             keys = sorted(truth, key=lambda key: (key is not None, str(key)))
@@ -413,7 +305,7 @@ def run_numeric(manifest: dict) -> dict[str, Any]:
                 "values": {name: outcome_text(outcomes[name], keys) for name in EXECUTORS},
             })
     return {"specs": specs, "reference_mismatches": reference_mismatches,
-            "provenance_failures": provenance_failures, "headline": headline}
+            "checks": checks, "headline": headline}
 
 
 # Metrics and report ----------------------------------------------------------
@@ -424,9 +316,8 @@ def question_metrics(items: list[dict]) -> dict[str, Any]:
     count = lambda *names: sum(item["outcome"] in names for item in items)  # noqa: E731
     return {
         "n": n,
-        "accuracy": rate(count("correct", "correct refusal"), n),
-        "answered_correctly": rate(count("correct"), n),
-        "refusal": rate(count("refused", "correct refusal"), n),
+        "correct": rate(count("correct"), n),
+        "refused": rate(count("refused"), n),
         "wrong": rate(count("wrong"), n),
     }
 
@@ -466,14 +357,15 @@ def markdown(results: dict) -> str:
         "",
         "## 1. Real questions (WikiTableQuestions with SQUALL SQL)",
         "",
-        "| Track | n | Accuracy | Answered correctly | Refusal | Wrong answer |",
-        "|---|---|---|---|---|---|",
+        "| Questions | n | Correct | Refused | Wrong |",
+        "|---|---|---|---|---|",
     ]
     for name, metrics in results["questions"]["metrics"].items():
-        lines.append(f"| {name} | {metrics['n']} | {percent(metrics['accuracy'])} | "
-                     f"{percent(metrics['answered_correctly'])} | {percent(metrics['refusal'])} | "
-                     f"{percent(metrics['wrong'])} |")
-    lines += ["", "Accuracy counts a correct number or, for an unsupported question, a refusal.", ""]
+        lines.append(f"| {name} | {metrics['n']} | {percent(metrics['correct'])} | "
+                     f"{percent(metrics['refused'])} | {percent(metrics['wrong'])} |")
+    lines += ["", "Plain wording asks the same calculation in the README's form, such as `Total Gold`. The rules that "
+              "read a question were written against the dev half of the tables. The held-out half was run once, after "
+              "they were fixed.", ""]
 
     for title, key in (("2. Executors on the WikiTableQuestions specs", "wtq"),
                        ("3. Executors on real CSVs with hard number formats", "numeric"),
@@ -489,17 +381,18 @@ def markdown(results: dict) -> str:
         cells = [f"{m['silent_wrong']['count']}/{m['refused']['count']}" for m in metrics.values()]
         lines.append(f"| {table} | {metrics['tablebeam']['n']} | " + " | ".join(cells) + " |")
 
-    lines += ["", "## 5. Provenance", "",
-              f"Answers checked: {results['provenance']['answers_checked']}. Failures: "
-              f"{len(results['provenance']['failures'])}.", ""]
-    lines += [f"- {f['split']} {f['id']}{' ' + f['track'] if 'track' in f else ''}: {f['failure']}"
-              for f in results["provenance"]["failures"]]
+    receipts = results["receipts"]
+    lines += ["", "## 5. Receipts", "",
+              f"Answers: {receipts['answers']}. Redone from their receipt by the separate verifier: {receipts['checked']}. "
+              f"Failures: {len(receipts['failures'])}. Without a receipt: {receipts['answers'] - receipts['checked']}.", ""]
+    lines += [f"- {f['split']} {f['id']}{' ' + f['track'] if 'track' in f else ''}: {'; '.join(f['failures'])}"
+              for f in receipts["failures"]]
     lines += ["", "## 6. Displayed (rounded) values that differ from the exact value rounded", ""]
     lines += [f"- {h['split']} {h['id']}: {h['issue']}" for h in results["headline"]] or ["None."]
 
     lines += ["", "## 7. Every wrong Tablebeam answer to a real question", ""]
     wrong = [q for q in results["questions"]["items"] if q["outcome"] == "wrong"]
-    lines += [f"- {q['id']} ({q['track']}, table {q['table']}): {q['question']!r} parsed as {q['parsed']}, "
+    lines += [f"- {q['id']} ({q['track']}, table {q['table']}): {q['question']!r} read as {q['reading']!r}, "
               f"answered {q['answer']}, truth {q['truth']}, WikiTableQuestions answer {q['wtq_answer']}"
               for q in wrong] or ["None."]
 
@@ -558,8 +451,7 @@ def main() -> None:
     by_table = {}
     for table in manifest["numeric"]:
         by_table[table["file"]] = executor_metrics([s for s in numeric["specs"] if s["table"] == table["file"]])
-    answers = sum(q["outcome"] in {"correct", "wrong"} for q in items)
-    answers += sum(s["scores"]["tablebeam"]["status"] != "refused" for s in numeric["specs"])
+    checks = wtq["checks"] + numeric["checks"]
     results = {
         "inputs_manifest_sha256": sha256(manifest_path),
         "versions": {
@@ -568,10 +460,12 @@ def main() -> None:
         },
         "questions": {
             "metrics": {
-                "verbatim, supported": question_metrics(pick({"supported"}, "verbatim")),
-                "verbatim, unsupported": question_metrics(pick({"unsupported"}, "verbatim")),
-                "verbatim, all": question_metrics(pick({"supported", "unsupported"}, "verbatim")),
-                "documented wording, supported": question_metrics(pick({"supported"}, "canonical")),
+                f"{name}, {side}": question_metrics([q for q in pick(stratum, track) if side == "all tables" or q["half"] == side])
+                for name, stratum, track in (
+                    ("one-column calculations in plain wording", {"supported"}, "canonical"),
+                    ("one-column calculations as people asked them", {"supported"}, "verbatim"),
+                    ("other questions as people asked them", {"unsupported"}, "verbatim"))
+                for side in ("dev", "held-out", "all tables")
             },
             "items": items,
             "excluded": wtq["excluded"],
@@ -582,8 +476,9 @@ def main() -> None:
             "all": executor_metrics(wtq["specs"] + numeric["specs"]),
             "numeric_by_table": by_table,
         },
-        "provenance": {"answers_checked": answers,
-                       "failures": wtq["provenance_failures"] + numeric["provenance_failures"]},
+        "receipts": {"answers": len(checks), "checked": sum(not c["unchecked"] for c in checks),
+                     "failures": [c for c in checks if c["failures"]],
+                     "without": dict(Counter(c["unchecked"] for c in checks if c["unchecked"]))},
         "headline": wtq["headline"] + numeric["headline"],
         "specs": {"wtq": wtq["specs"], "numeric": numeric["specs"]},
         "reference_mismatches": numeric["reference_mismatches"],
@@ -591,13 +486,13 @@ def main() -> None:
     (ROOT / "results.json").write_text(json.dumps(results, ensure_ascii=False, indent=1, sort_keys=True) + "\n", "utf-8")
     (ROOT / "results.md").write_text(markdown(results), "utf-8")
     for name, metrics in results["questions"]["metrics"].items():
-        print(f"{name}: n={metrics['n']} accuracy {percent(metrics['accuracy'])} "
-              f"refusal {percent(metrics['refusal'])} wrong {percent(metrics['wrong'])}")
+        print(f"{name}: n={metrics['n']} correct {percent(metrics['correct'])} "
+              f"refused {percent(metrics['refused'])} wrong {percent(metrics['wrong'])}")
     for key in ("wtq", "numeric"):
         for name, metrics in results["executors"][key].items():
             print(f"{key} {name}: exact {percent(metrics['exact'])} correct {percent(metrics['correct'])} "
                   f"silent wrong {percent(metrics['silent_wrong'])} refused {percent(metrics['refused'])}")
-    print(f"provenance failures {len(results['provenance']['failures'])} of {answers} answers; "
+    print(f"receipt failures {len(results['receipts']['failures'])} of {results['receipts']['checked']} checked; "
           f"display mismatches {len(results['headline'])}; excluded {len(wtq['excluded'])}")
 
 

@@ -2,107 +2,104 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tablebeam, ask a spreadsheet a question and check the rows behind the answer</title>
-<meta name="description" content="Tablebeam answers totals, averages and counts from a CSV by reading every row, and shows the arithmetic and the rows behind each number. This demo runs the app's own Python in your browser.">
-<meta name="theme-color" content="#edf0f4">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Tablebeam: how did it get that number?</title>
+<meta name="description" content="Give it a table and a number an AI told you. It finds the calculations that give that number, mistakes included, and shows the cells.">
+<meta name="theme-color" content="#22376b">
+<meta property="og:title" content="How did it get that number?">
+<meta property="og:description" content="Give Tablebeam a table and a number an AI told you. It finds the calculations that give it, mistakes included, and shows the cells.">
+<meta property="og:image" content="https://tablebeam-eight.vercel.app/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tablebeam-eight.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tablebeam-eight.vercel.app/">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:title" content="Tablebeam">
-<meta property="og:description" content="Ask a spreadsheet a question, then check the answer. Totals and comparisons computed exactly, in your browser.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://tablebeam-eight.vercel.app/">
-<meta property="og:image" content="https://tablebeam-eight.vercel.app/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 </head>
-<body>
-<a class="skip" href="#question">Skip to the question</a>
-
-<header class="topbar">
-  <a class="wordmark" href="/"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22"><rect class="beam" x="8" y="1" width="6" height="20" rx="1"/><path d="M2 5h18M2 11h18M2 17h18" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>Tablebeam</a>
-  <h1>Ask a spreadsheet a question, then check the rows behind the answer.</h1>
-  <p class="runtime" id="runtime">Starting CPython and pandas in a background thread…</p>
-  <a class="source-link" href="https://github.com/fortunexbt/tablebeam">Source on GitHub</a>
+<body class="app">
+<canvas id="light" aria-hidden="true"></canvas>
+<header class="bar">
+  <a class="mark" href="/">Tablebeam</a>
+  <h1>Give it a table and a number an AI told you. It works out how the number came about.</h1>
+  <nav>
+    <button type="button" id="open">Open your table</button>
+    <a href="/evaluation">How often it’s right</a>
+    <a href="https://github.com/fortunexbt/tablebeam">Source</a>
+  </nav>
 </header>
-
 <main>
-  <section class="console" aria-label="Table and question">
-    <div class="picker">
-      <h2 class="hint" id="table-heading">Table</h2>
-      <div class="sources" id="sources" role="group" aria-labelledby="table-heading"></div>
-      <label class="file">
-        <input type="file" id="file" accept=".csv,text/csv" aria-describedby="file-note">
-        <span>Open your own CSV</span>
-      </label>
-      <p class="shape" id="table-shape-line" hidden><span id="table-shape"></span> <span id="table-parse"></span></p>
-    </div>
-
-    <form id="ask-form" autocomplete="off">
-      <label class="hint" for="question">Question</label>
-      <div class="field">
-        <input id="question" name="question" type="text" enterkeyhint="go" spellcheck="false"
-               aria-describedby="forms" placeholder="Average mass earths by discovery method">
-        <button type="submit" id="submit">Answer it</button>
+  <section class="desk" aria-label="The number and where it comes from">
+    <form id="form" autocomplete="off">
+      <div class="ask">
+        <label class="unseen" for="question">Question</label>
+        <textarea id="question" rows="1" placeholder="Ask the table, for example: total sales by country" spellcheck="false" enterkeyhint="go"><!--question--></textarea>
+      </div>
+      <div class="claim">
+        <label for="claim" id="who"><!--who--></label>
+        <div class="numeral" id="numeral"><span aria-hidden="true" id="ghost"><!--claim--></span><input id="claim" value="<!--claim-->" placeholder="a number" spellcheck="false" enterkeyhint="go"></div>
+        <div class="claims" id="claims" role="group" aria-label="Numbers from the same answer" hidden></div>
+        <button type="button" class="quiet" id="paste">Paste a whole answer</button>
       </div>
     </form>
-    <div class="chips" id="chips" role="group" aria-label="Suggested questions"></div>
-    <p class="failure" id="failure" role="alert" hidden></p>
-  </section>
-
-  <section class="bench" id="answer" aria-labelledby="restated" hidden>
-    <div class="result">
-      <h2 class="restated" id="restated"></h2>
-      <p class="total" id="total" hidden></p>
-      <div class="groups" id="groups" role="group" aria-label="Result by group. Choose one to see its rows." hidden></div>
-      <p class="timing" id="timing"></p>
-      <div class="parsed">
-        <h3>Parsed as</h3>
-        <pre id="parsed"></pre>
-      </div>
-    </div>
-
-    <section class="evidence" aria-labelledby="evidence-of">
-      <div class="evidence-head">
-        <h3 id="evidence-of">Rows behind this number</h3>
-        <button type="button" id="download">Download these rows as CSV</button>
-      </div>
-      <p class="working" id="working" hidden></p>
-      <div class="scroll"><table id="evidence" class="sheet"><thead></thead><tbody></tbody></table></div>
-      <p class="caption" id="evidence-caption"></p>
-    </section>
-
-    <div class="receipt">
-      <h3>Method</h3>
-      <div id="method"></div>
+    <div class="told" aria-live="polite" id="told">
+      <p class="finding" id="finding"><!--finding--></p>
+      <p class="odds" id="odds"><!--odds--></p>
+      <ul class="offers" id="offers" hidden></ul>
+      <button type="button" class="other" id="other" aria-pressed="false"><strong><!--other--></strong> <span><!--other-label--></span></button>
     </div>
   </section>
-
-  <section class="about" aria-labelledby="about-heading">
-    <div id="table-card" hidden>
-      <h2 id="about-heading"><span id="table-name"></span></h2>
-      <p class="note" id="table-note"></p>
-      <ul class="columns" id="columns"></ul>
-      <p class="caption" id="columns-caption"></p>
-      <ul class="warnings" id="warnings" hidden></ul>
+  <section class="sheet" aria-label="The table">
+    <div class="tools">
+      <p id="table-name"><!--table-name--></p>
+      <button type="button" id="fold" aria-pressed="true"><!--fold--></button>
+      <button type="button" id="more"><!--more--></button>
     </div>
-    <div class="fineprint">
-      <p id="forms">Questions it recognises look like <span class="mono">Count rows</span>, or <span class="mono">Total</span>, <span class="mono">Sum</span>, <span class="mono">Average</span>, <span class="mono">Median</span>, <span class="mono">Minimum</span> or <span class="mono">Maximum</span> followed by a column, each optionally ending in <span class="mono">by &lt;column&gt;</span>. In the desktop app, other questions can go to a model you run locally with LM Studio or Ollama. This page runs no model.</p>
-      <p id="file-note">Your own CSV is read in this tab by the same parser the app uses. Nothing is uploaded.</p>
+    <div class="grid folded" id="grid" role="grid" aria-label="Table" style="<!--grid-style-->">
+      <div class="scroller"><div class="spacer"><div class="view"><div class="plane"><!--rows--></div></div></div></div>
+      <canvas class="map" aria-hidden="true"></canvas>
     </div>
   </section>
 </main>
+<nav class="cases" aria-label="Examples">
+  <!--cases-->
+</nav>
 
-<footer>
-  <p>The demo's answers come from <span class="mono">src/question_actions.py</span>, <span class="mono">src/table_analysis.py</span> and <span class="mono">src/answer_format.py</span>, copied unmodified into the page. <a href="https://github.com/fortunexbt/tablebeam">Source on GitHub</a>.</p>
-  <p class="credits" id="credits"></p>
-</footer>
+<div class="menu" id="menu" role="dialog" aria-label="Ask about this" popover></div>
 
-<script src="/app.js" type="module"></script>
+<dialog id="opener" aria-labelledby="opener-title">
+  <form method="dialog">
+    <h2 id="opener-title">Open your table</h2>
+    <p>It stays in this tab. The page has no server to send it to.</p>
+    <label class="drop" id="drop"><input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values"><span>Choose a CSV file, or drop one anywhere on the page</span></label>
+    <label for="paste-table">Or paste cells from a spreadsheet, or a Google Sheets link</label>
+    <textarea id="paste-table" rows="6" spellcheck="false"></textarea>
+    <p class="trouble" id="open-trouble" role="alert"></p>
+    <div class="row-of"><button value="cancel" class="quiet">Cancel</button><button type="submit" id="use-table" value="use">Use this table</button></div>
+  </form>
+</dialog>
+
+<dialog id="answer" aria-labelledby="answer-title">
+  <form method="dialog">
+    <h2 id="answer-title">Paste the whole answer</h2>
+    <p>Several numbers from one answer pin down a calculation far better than one does. Tick the ones to explain.</p>
+    <label class="unseen" for="answer-text">The answer</label>
+    <textarea id="answer-text" rows="7" placeholder="Total sales were 66, up from 41 the year before…"></textarea>
+    <fieldset id="found" hidden><legend class="unseen">Numbers to explain</legend></fieldset>
+    <div class="row-of"><button value="cancel" class="quiet">Cancel</button><button type="submit" id="use-answer" value="use" disabled>Explain</button></div>
+  </form>
+</dialog>
+
+<dialog id="detail" aria-labelledby="detail-title">
+  <form method="dialog">
+    <h2 id="detail-title">Behind this</h2>
+    <div id="detail-body"></div>
+    <div class="row-of"><button type="button" class="quiet" id="save-rows">Save the lit rows</button><button type="button" class="quiet" id="save-receipt">Save a receipt</button><button value="cancel">Close</button></div>
+  </form>
+</dialog>
+<p class="toast" id="toast" role="status"></p>
+<script type="application/json" id="boot"><!--boot--></script>
+<script type="module" src="/main.js"></script>
 </body>
 </html>

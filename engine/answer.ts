@@ -40,6 +40,8 @@ export interface Answer {
   name: string | null;
   parts: Part[];
   partCount: number;
+  /** Groups that hold no value, so they have no part. */
+  empty: string[];
   beam: Beam;
   left: LeftOut[];
   notes: Note[];
@@ -366,11 +368,11 @@ export class Run {
 const cols = (filters: Filter[]) => [...new Set(filters.flatMap((filter) => (filter.kind === "columns" ? [filter.col, filter.other] : [filter.col])))];
 const LABELS = { sum: "total", mean: "average", median: "median", min: "lowest value", max: "highest value" } as const;
 
-function solve(run: Run): Pick<Answer, "figure" | "name" | "parts" | "partCount" | "beam" | "working"> {
+function solve(run: Run): Pick<Answer, "figure" | "name" | "parts" | "partCount" | "empty" | "beam" | "working"> {
   const { plan } = run;
   const chose = cols(plan.filters);
   const done = (figureValue: Figure, beam: Beam, extra: Partial<Answer> = {}) =>
-    ({ figure: figureValue, name: null, parts: [], partCount: 0, working: null, beam, ...extra });
+    ({ figure: figureValue, name: null, parts: [], partCount: 0, empty: [], working: null, beam, ...extra });
   const none = (what: string): never => { throw new Refused(what); };
   const needRows = (rows: number[]) => rows.length || none("No row meets those conditions.");
 
@@ -553,7 +555,7 @@ function finishGroups(
   else if (run.column(group.col).year && !group.part) live.sort((a, b) => a.label.localeCompare(b.label, "en", { numeric: true }));
   const beam = (rows: number[]): Beam => ({ rows: [...rows].sort((a, b) => a - b), used, chose: [...new Set(chose)] });
   const parts = live.slice(0, MAX_PARTS).map((item): Part => ({ label: item.label, figure: figure(item.amount, unit, readable), beam: beam(item.rows) }));
-  const base = { parts, partCount: live.length, working: null };
+  const base = { parts, partCount: live.length, empty: empty.map((item) => item.label), working: null };
   if (then === "most" || then === "least") {
     const best = live.reduce((a, b) => ((then === "most" ? compare(b.amount, a.amount) > 0 : compare(b.amount, a.amount) < 0) ? b : a));
     const tied = live.filter((item) => equal(item.amount, best.amount));
@@ -657,7 +659,7 @@ export function decides(sheet: Sheet, plan: Plan, answer: Pick<Answer, "beam" | 
     part += BigInt(mantissas[row]);
     taken.push(row);
   }
-  if (taken.length * 2 >= used.length) return null;
+  if (plan.op !== "sum" || taken.length * 4 > used.length) return null;
   return { rows: taken, text: `${plural(taken.length, "row")} of ${used.length.toLocaleString("en-US")} ${taken.length === 1 ? "makes" : "make"} up more than half the total.` };
 }
 

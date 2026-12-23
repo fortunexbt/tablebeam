@@ -1,28 +1,20 @@
-FROM python:3.11-slim
-
-ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1 \
-    PIP_NO_CACHE_DIR=1 \
-    LLM_BASE_URL=http://host.docker.internal:1234/v1
-
+FROM node:24-slim AS build
 WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
 
-COPY src/requirements.txt /app/src/requirements.txt
-RUN python -m pip install --upgrade pip --disable-pip-version-check \
-    && python -m pip install -r /app/src/requirements.txt --disable-pip-version-check
-
-COPY src/ /app/src/
-COPY assets/ /app/assets/
-COPY .streamlit/ /app/.streamlit/
-COPY sample_data.csv README.md /app/
-
-RUN useradd --create-home --uid 1000 appuser \
-    && chown -R appuser:appuser /app
-
-USER appuser
+FROM node:24-slim
+WORKDIR /app
+COPY --from=build /app/package.json ./
+COPY --from=build /app/engine engine
+COPY --from=build /app/verify verify
+COPY --from=build /app/mcp mcp
+COPY --from=build /app/cli cli
+COPY --from=build /app/web/dist web/dist
+USER node
 EXPOSE 8501
-
-HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
-    CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)"
-
-CMD ["streamlit", "run", "src/app.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true", "--theme.base=light"]
+HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
+    CMD node -e "fetch('http://127.0.0.1:8501/healthz').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
+CMD ["node", "cli/tablebeam.ts", "serve", "--host", "0.0.0.0"]
