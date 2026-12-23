@@ -15,7 +15,7 @@ Tablebeam now works backwards. Give it a table and a number, and it finds the ca
 - Write a receipt for an answer, and check receipts with a verifier that shares no code with the engine.
 - Add an MCP server with `answer`, `check_claim` and `explain_number`, and a command line.
 - Replace the page. It has no Python runtime to download, draws 100,000 rows, and lights the cells behind a number.
-- Move the evaluation onto the new engine, with a held-out half, and add tests of the backwards search.
+- Score the backwards search on recorded wrong values from pandas, SQLite and DuckDB, with held-out tables. The question-answering evaluation in `eval/results.md` is from the Python engine and hasn't been repeated.
 
 Removed: the Streamlit app, its launchers and settings, the Python API server (`/health`, `/ready` and `/api/v1/query`), and model answers over retrieved rows. A local model can still put a question into the table's words. The Docker image now serves the page on the same port, 8501, and its health check is `/healthz`.
 

@@ -74,7 +74,7 @@ Tablebeam takes a table and a number someone was given, and finds the calculatio
 - Say a number is "consistent with" a calculation. Never say what an AI did, because nobody saw it.
 - Don't rank calculations by matching words in a claim against words in the table. The question goes through `parse.ts` and nothing else.
 - A new mistake needs a test in `tests/reverse.test.ts` and an estimate of how often it matches by luck.
-- Parser rules are written against the `dev` half of the tables (see `half` in `eval/run_eval.py`). Report the held-out half as it comes out.
+- `eval/reverse/` splits its tables into dev and test. Tune on dev only and report test as it comes out.
 - Numbers in the README and on the page come from `eval/`. Rerun it when the engine changes and publish what gets worse.
 
 ## Working on it

@@ -48,7 +48,16 @@ To let a local model put your question into the table's words, set `LLM_BASE_URL
 
 ## How far to trust it
 
-@@EVAL@@
+pandas, SQLite and DuckDB gave wrong answers to real [WikiTableQuestions](https://github.com/ppasupat/WikiTableQuestions) questions, and each wrong value was traced to what the program does with the file. [`eval/reverse/`](eval/reverse/) gives the search the table, the wrong number and the question, and hides the cause. On 45 tables held out while it was built:
+
+| 133 recorded wrong values | First explanation is the true cause | In the first three |
+|---|---|---|
+| with the question | 80.5% (107) | 88.7% (118) |
+| with only the table and the number | 77.4% (103) | 85.7% (114) |
+
+With the question, it was sure enough to answer 87 times and right in 80 of those. The three programs often give the same wrong value. Counting each once, the first explanation is right for 48 of 61.
+
+Not measured: how often it explains a number that means nothing, how it does on mistakes made by AI models, and how the exact answers do on questions in people's own words. `eval/results.md` is from the previous Python engine and is kept for the wrong values it records.
 
 The main limits:
 

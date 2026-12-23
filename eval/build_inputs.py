@@ -1,10 +1,10 @@
 """Download the public sources and write the pinned inputs under eval/inputs/.
 
-Run once with network access; run_eval.py then works offline from the
+Run once with network access; the evaluations then work offline from the
 committed files. Static sources are checked against fixed SHA-256 digests.
 The Wikidata and US Treasury files come from live services, so a rebuild can
 change them; their digests are recorded in the manifest and checked by
-run_eval.py before anything is measured.
+the evaluations before anything is measured.
 
     python eval/build_inputs.py --cache /tmp/tablebeam-eval-cache
 """

@@ -55,4 +55,4 @@ const fill: Record<string, string> = {
 const page = read("web/index.html").replace('id="numeral"', `id="numeral" style="--digits:${digits}"`).replace(/<!--([a-z-]+)-->/g, (whole, name: string) => fill[name] ?? whole);
 if (/<!--[a-z-]+-->/.test(page)) throw new Error(`Nothing fills ${/<!--[a-z-]+-->/.exec(page)![0]}`);
 writeFileSync(at("web/dist/index.html"), page);
-try { writeFileSync(at("web/dist/evaluation.html"), evaluation()); } catch (error) { console.error("No evaluation page yet:", (error as Error).message); }
+writeFileSync(at("web/dist/evaluation.html"), evaluation());
