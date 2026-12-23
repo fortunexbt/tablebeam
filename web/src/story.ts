@@ -7,6 +7,7 @@ type Cells = [number, number][];
 export interface Light { warm: Cells; sun: Cells }
 
 export interface Other { text: string; label: string; light: Light }
+/** With a question, choosing it asks that. Without one it only moves the light. */
 export interface Offer { label: string; value: string; question: string; light: Light | null }
 
 export interface Story {
@@ -23,8 +24,12 @@ export interface Story {
   offers: Offer[];
   /** "wrong" and "unsure" are lit warm, "right" in sun. */
   tone: "wrong" | "right" | "unsure" | "none";
+  /** What the big number shows, and whose it is, when the table is answering. */
+  figure: string;
+  whose: string;
 }
 
+const GROUPS = 4;
 const NONE: Light = { warm: [], sun: [] };
 const count = (n: number, one: string, many = `${one}s`) => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
 /** The sentences a second number on the page already says are left out here. */
@@ -56,7 +61,7 @@ function refusalOffers(answer: PageAnswer): Offer[] {
 export function tellAnswer(answer: PageAnswer): Story {
   if (answer.kind === "refusal") {
     return {
-      finding: answer.reason, details: [], other: null, odds: "", offers: refusalOffers(answer), tone: "none",
+      finding: answer.reason, details: [], other: null, odds: "", figure: claimed[0], whose: "", offers: refusalOffers(answer), tone: "none", figure: "", whose: "No answer to that",
       light: { warm: answer.cells.col === null ? [] : answer.cells.rows.map((row) => [row, answer.cells.col!]), sun: [] },
     };
   }
@@ -64,9 +69,17 @@ export function tellAnswer(answer: PageAnswer): Story {
   const details = [...left.map((item) => item.text), ...notes.map((note) => note.text)];
   if (decides) details.push(decides.text);
   if (!figure.complete) details.push(`Exactly, that is ${figure.exact}.`);
+  if (answer.parts.length && !figure.ratio) {
+    const [first] = answer.parts, own = (part: typeof first): Light => ({ warm: [], sun: part.beam.rows.flatMap((row): Cells => (beam.used.length ? beam.used : beam.chose).map((col) => [row, col])) });
+    return {
+      finding: `${reading}, from ${count(beam.rows.length, "row")}.`, details, light: own(first), other: null, odds: "", tone: "right",
+      figure: first.figure.ratio ? first.figure.text : first.label, whose: first.figure.ratio ? `${first.label}, 1 of ${count(answer.partCount, "group")}` : `1 of ${answer.partCount.toLocaleString("en-US")}`,
+      offers: answer.parts.slice(1, 1 + GROUPS).map((part) => ({ label: part.label, value: part.figure.text, question: "", light: own(part) })),
+    };
+  }
   const totals = left.filter((item) => item.kind === "total").flatMap((item) => item.rows), whole = answerLight(answer);
   return {
-    finding: `${reading}, from ${count(beam.rows.length, "row")}.`, details, light: whole, odds: "", offers: [], tone: "right",
+    finding: `${reading}, from ${count(beam.rows.length, "row")}.`, details, light: whole, odds: "", offers: [], tone: "right", figure: answer.name ?? figure.text, whose: answer.name ? `The table says, with ${figure.text}` : "The table says",
     other: naive && totals.length
       ? { text: naive, label: `with ${count(totals.length, "total row")} counted as data`, light: { warm: totals.flatMap((row): Cells => beam.used.map((col) => [row, col])), sun: whole.sun } } : null,
   };
