@@ -657,7 +657,7 @@ export function decides(sheet: Sheet, plan: Plan, answer: Pick<Answer, "beam" | 
     part += BigInt(mantissas[row]);
     taken.push(row);
   }
-  if (taken.length * 2 >= used.length) return null;
+  if (plan.op !== "sum" || taken.length * 4 > used.length) return null;
   return { rows: taken, text: `${plural(taken.length, "row")} of ${used.length.toLocaleString("en-US")} ${taken.length === 1 ? "makes" : "make"} up more than half the total.` };
 }
 

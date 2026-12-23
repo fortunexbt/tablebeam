@@ -24,7 +24,7 @@ type Step<T> = [T, number];
 
 const FILLER = new Set(("the a an there is are was were be been being did do does has have had having it its this that these those here all "
   + "overall altogether listed shown recorded included table chart list sheet spreadsheet file data please ever s get got receive received "
-  + "win won score scored earn earned their his her our they he she we i me of combined").split(" "));
+  + "awarded given win won score scored earn earned their his her our they he she we i me of combined").split(" "));
 const JOINERS = new Set(["where", "with", "whose", "which", "when", "and", "but", "who", "for", "if", "that"]);
 const PLACES = new Set(["in", "from", "for", "of", "at", "on", "to", "by", "with", "against", "during", "within", "among", "as", "is", "are", "was", "were"]);
 const ROWS = new Set(["row", "entry", "record", "line", "item"]);
