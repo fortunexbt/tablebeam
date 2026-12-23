@@ -44,6 +44,7 @@ export function answerLight(answer: Extract<PageAnswer, { kind: "answer" }>): Li
 
 export function odds(chance: number): string {
   if (chance < 0.0001) return "Fewer than 1 number in 10,000 of this size would match something this simple by luck.";
+  if (chance >= 0.95) return "Nearly any number of this size would match something this simple by luck.";
   if (chance >= 0.4) return `About ${Math.round(chance * 10)} numbers in 10 of this size would match something this simple by luck.`;
   const n = 1 / chance;
   return `About 1 number in ${(n < 20 ? Math.round(n) : Number(n.toPrecision(2))).toLocaleString("en-US")} of this size would match something this simple by luck.`;
