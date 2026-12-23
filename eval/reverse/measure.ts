@@ -1,10 +1,10 @@
 /** Scores the reverse search. It never sees a label: it gets the table, the claimed number and at most the question.
  *
- *     node eval/reverse/measure.ts dev [recorded right decoys injected joint] [-v]
- *     node eval/reverse/measure.ts test --write
+ *     node eval/reverse/measure.ts dev [wtq numeric grouped right decoys injected joint speed gbdi] [--write] [-v]
+ *     node eval/reverse/measure.ts test gbdi --gbdi=<folder made by gbdi.py> --write
  */
 
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { CANNOT_TELL as CANNOT, explain, explainSheet, explainStream, toSheet, type Explanation, type SearchReport } from "../../engine/reverse/index.ts";
 import { readAsked } from "../../engine/reverse/asked.ts";
 import { readClaim } from "../../engine/reverse/claim.ts";
@@ -19,11 +19,19 @@ interface Joint { id: string; table: string; split: string; cause: string; detai
 const [split, ...flags] = process.argv.slice(2), verbose = flags.includes("-v"), wanted = flags.filter((flag) => !flag.startsWith("-"));
 if (split !== "dev" && split !== "test") throw new Error("Name a split: dev or test.");
 const say = (text: string) => process.stdout.write(`${text}\n`);
-const BUDGET = 5000;
+// No limit: a search cut short by a busy machine would score the machine. The speed section says how long it takes.
+const BUDGET = 3600000;
 const cpu = () => { const { user, system } = process.cpuUsage(); return (user + system) / 1000; };
 const share = (hits: number, n: number) => ({ hits, n, rate: hits / Math.max(n, 1), interval: wilson(hits, n) });
-const out: Record<string, unknown> = {};
-const section = (name: string, run: () => unknown) => { if (!wanted.length || wanted.includes(name)) out[name] = run(); };
+/** Saved as soon as a section is done, so the parts can run as separate short jobs. */
+function section(name: string, run: () => unknown) {
+  if (wanted.length && !wanted.includes(name)) return;
+  const result = run(), file = `${here}results.json`;
+  if (!flags.includes("--write")) return;
+  const known = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) as Record<string, object> : {};
+  known[split] = { ...known[split], [name]: result };
+  writeFileSync(file, `${JSON.stringify(known, (_, value) => (typeof value === "number" && !Number.isInteger(value) ? Number(value.toPrecision(4)) : value), 1)}\n`);
+}
 
 /** The first call compiles the code. Nobody's second question pays for that. */
 for (const item of cases.right.slice(0, 40)) explain({ table: tableOf(item.table), claimed: item.truth, budgetMs: BUDGET });
@@ -62,10 +70,9 @@ const showMisses = (t: Tally) => { if (verbose) for (const miss of t.misses) say
 
 const WORDING = { none: () => "", verbatim: (item: Case) => item.question, documented: plainly };
 
-section("recorded", () => Object.fromEntries((["wtq", "numeric", "grouped"] as const).flatMap((set) => {
+for (const set of ["wtq", "numeric", "grouped"] as const) {
   const list = cases.wrong.filter((item) => item.split === split && item.set === set);
-  if (!list.length) return [];
-  return [[set, Object.fromEntries(Object.entries(WORDING).flatMap(([wording, ask]) => {
+  if (list.length) section(set, () => Object.fromEntries(Object.entries(WORDING).flatMap(([wording, ask]) => {
     // The questions for these tables were written in the documented wording to begin with.
     if (set !== "wtq" && wording === "verbatim") return [];
     const all = tally(), byCause = new Map<string, Tally>(), apart = new Map<string, boolean>();
@@ -84,8 +91,8 @@ section("recorded", () => Object.fromEntries((["wtq", "numeric", "grouped"] as c
     say(`    counting each question and wrong value once: ${rate(distinct.hits, distinct.n)}`);
     showMisses(all);
     return [[wording, { ...summary(all), distinctTop1: distinct, byCause: Object.fromEntries([...byCause].map(([cause, t]) => [cause, share(t.top1, t.n)])), tables: new Set(list.map((item) => item.table)).size }]];
-  }))]];
-})));
+  })));
+}
 
 /** A right answer as it would be written down: long averages to two places. */
 const figure = ({ truth }: Case) => (/\.\d{4}/.test(truth) ? Number(truth.replace("...", "")).toFixed(2) : truth);
@@ -271,11 +278,3 @@ if (folder) section("gbdi", () => {
   }
   return result;
 });
-
-if (flags.includes("--write")) {
-  const file = `${here}results.json`;
-  let known: Record<string, unknown> = {};
-  try { known = JSON.parse(readFileSync(file, "utf8")); } catch { /* the first run */ }
-  known[split] = { ...(known[split] as object), ...out };
-  writeFileSync(file, `${JSON.stringify(known, (_, value) => (typeof value === "number" && !Number.isInteger(value) ? Number(value.toPrecision(4)) : value), 1)}\n`);
-}
