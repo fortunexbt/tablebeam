@@ -127,6 +127,8 @@ button.th:hover { color: var(--sun); }
 .cases p { color: var(--soft); }
 .cases p + button { margin-left: -12px; }
 .cases button { min-height: 44px; font-size: 17px; }
+.cases a { color: var(--soft); }
+.cases a:hover { color: var(--page); }
 .cases .said { font-size: 24px; font-weight: 600; color: var(--soft); font-stretch: 92%; }
 .cases button:hover { color: var(--page); }
 .cases button[aria-pressed="true"] { color: var(--warm); }
@@ -174,7 +176,7 @@ fieldset label:has(:focus-visible) { outline: 2px solid #2b447f; outline-offset:
 .toast.on { opacity: 1; }
 .dropping::after { content: "Drop the table"; position: fixed; inset: 12px; display: grid; place-items: center; font-size: 48px; font-weight: 640; border: 3px dashed var(--sun); background: rgb(34 55 107 / 0.86); z-index: 9; }
 
-@media (pointer: coarse) { :root { --row: 44px; } .tools button, .quiet, .bar nav a, .bar nav button { min-height: 44px; display: inline-flex; align-items: center; } }
+@media (pointer: coarse) { :root { --row: 44px; } .tools button, .quiet, .bar nav a, .bar nav button, .cases a { min-height: 44px; display: inline-flex; align-items: center; } }
 
 @media (max-width: 1080px) { .bar h1 { display: none; } .bar { justify-content: space-between; } }
 

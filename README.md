@@ -71,4 +71,6 @@ The main limits:
 
 The tables on the page come from [RADAR](https://huggingface.co/datasets/kenqgu/RADAR) (CC BY 4.0) with the answers published by [GBDI](https://github.com/645-t/GBDI-ICLR-2027) (MIT), from [WikiTableQuestions](https://github.com/ppasupat/WikiTableQuestions) (CC BY-SA 4.0), the [USGS earthquake catalogue](https://earthquake.usgs.gov/fdsnws/event/1/), the [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/) and [Palmer penguins](https://allisonhorst.github.io/palmerpenguins/) (CC0). `node scripts/data.ts` rebuilds them and checks their hashes. The typeface is [Anek](https://github.com/EkType/Anek), under the SIL Open Font License.
 
+If Tablebeam is useful to you, you can [support this project](https://fortunexbt.com/support).
+
 MIT licence. [Changelog](CHANGELOG.md).
