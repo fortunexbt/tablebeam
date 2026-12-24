@@ -101,7 +101,9 @@ export class Grid {
   /** Scrolls sideways just far enough to show a column. */
   reveal(col: number) {
     const edge = this.edges[col + 1], pinned = this.edges[0].width, { scrollLeft } = this.scroller;
-    if (edge.left + edge.width > scrollLeft + this.size.width) this.scroller.scrollLeft = edge.left + edge.width - this.size.width;
+    const least = edge.left + edge.width - this.size.width;
+    // Stop at a column's edge, so the first one showing is whole.
+    if (least > scrollLeft) this.scroller.scrollLeft = (this.edges.slice(1, col + 2).find(({ left }) => left - pinned >= least) ?? edge).left - pinned;
     else if (edge.left - pinned < scrollLeft) this.scroller.scrollLeft = edge.left - pinned;
   }
 
