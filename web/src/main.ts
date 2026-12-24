@@ -109,6 +109,11 @@ function show(next: Story, travel: boolean) {
 function shine(next: Light, travel: boolean, only = false) {
   const { table, info } = state;
   if (!table) return;
+  // The search reports early and again when it's done. The second report mustn't cut the light short.
+  if (!travel && !only && next !== light && $("grid").classList.contains("arriving")) {
+    if (JSON.stringify(next) === JSON.stringify(light)) return;
+    travel = true;
+  }
   light = next;
   lit = marks(next, info.rows, info.columns.length);
   const order = state.folded ? fold(lit, info.rows, info.columns.length) : null;
