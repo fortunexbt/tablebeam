@@ -2,6 +2,8 @@
 
 Give Tablebeam a table and a number an AI told you. It finds the calculations that give that number, common mistakes included, says how easily the match could be luck, and shows the cells.
 
+**Zero dependencies.** The engine, the page, the command line and the MCP server import no packages, only Node's own modules and Tablebeam's own files. TypeScript, esbuild, ESLint and Playwright build and test it, and none of them ship.
+
 [![A sales table with the number 57,240 above it. Light falls from the number onto 13 outsized orders, and the average without them, 3,371.89, stands beside it.](docs/desktop.png)](https://tablebeam-eight.vercel.app)
 
 That screenshot is a real case. Four AI models were asked for the average order in a sales table and answered 57,240. The arithmetic is right. But 13 outsized orders, planted in this copy by the benchmark that asked the question, carry 95% of the total. Without them the average is 3,371.89.
@@ -42,7 +44,7 @@ node cli/tablebeam.ts explain web/data/shooting.csv 66 --question "total gold me
 node cli/tablebeam.ts ask web/data/shooting.csv "nation with the most silver"
 ```
 
-The engine has no dependencies. `npm ci` fetches the compiler and linter.
+`npm ci` fetches only the build and test tools. npm runs none of their install scripts and picks no version younger than 7 days.
 
 To let a local model put your question into the table's words, set `LLM_BASE_URL` (LM Studio, Ollama or anything that speaks the OpenAI format) and optionally `LLM_MODEL` before `npm start`. The model gets the question and the column names. The engine still does the work, so the model can't put a number on the page. `docker build -t tablebeam . && docker run -p 8501:8501 tablebeam` serves the same page.
 
@@ -70,5 +72,7 @@ The main limits:
 ## Data
 
 The tables on the page come from [RADAR](https://huggingface.co/datasets/kenqgu/RADAR) (CC BY 4.0) with the answers published by [GBDI](https://github.com/645-t/GBDI-ICLR-2027) (MIT), from [WikiTableQuestions](https://github.com/ppasupat/WikiTableQuestions) (CC BY-SA 4.0), the [USGS earthquake catalogue](https://earthquake.usgs.gov/fdsnws/event/1/), the [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/) and [Palmer penguins](https://allisonhorst.github.io/palmerpenguins/) (CC0). `node scripts/data.ts` rebuilds them and checks their hashes. The typeface is [Anek](https://github.com/EkType/Anek), under the SIL Open Font License.
+
+If Tablebeam is useful to you, you can [support this project](https://fortunexbt.com/support).
 
 MIT licence. [Changelog](CHANGELOG.md).
