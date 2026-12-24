@@ -44,7 +44,7 @@ async function drive(name: string, browser: typeof chromium, size: keyof typeof 
 
   await check("first", () => page.goto(url), /13 cells.*3,371\.89/s);
   await check("other number", () => press("#other"), /Back to 57,240/);
-  await check("all rows", () => press("#fold"), null);
+  await check("all rows", async () => { await press("#other"); await press("#fold"); }, null);
   await check("speed", () => press("[data-case=speed]"), /alphabetical.*4,510/s);
   await check("total row", () => press("[data-case=shooting]"), /total row counted.*33/s);
   await check("cannot tell", () => press("[data-case=kickboxing]"), /can.t tell/i);

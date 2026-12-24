@@ -140,7 +140,8 @@ function retell(travel: boolean) {
     const part = state.report.explanations[state.pick]?.parts?.[state.part];
     if (part) {
       const gone = new Set(part.blame.map(([row, col]) => `${row},${col}`));
-      next = { ...next, finding: part.text.replace(/ Without the slip it comes to .+$/, ""), light: { warm: part.blame.length ? part.blame : part.cells, sun: part.blame.length ? part.cells.filter(([row, col]) => !gone.has(`${row},${col}`)) : [] },
+      const together = /^All [^.]+\. /.exec(state.report.explanations[state.pick].text)?.[0] ?? "";
+      next = { ...next, finding: together + part.text.replace(/ Without the slip it comes to .+$/, ""), light: { warm: part.blame.length ? part.blame : part.cells, sun: part.blame.length ? part.cells.filter(([row, col]) => !gone.has(`${row},${col}`)) : [] },
         other: part.corrected ? { text: part.corrected, label: "without the slip", light: { warm: [], sun: part.cells.filter(([row, col]) => !gone.has(`${row},${col}`)) } } : null };
       if (state.report.reason) next.odds = state.report.reason;
     }
