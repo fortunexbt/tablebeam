@@ -1,2 +1,0 @@
-# Kept as a discoverable alias for older setup instructions.
--r requirements.txt
