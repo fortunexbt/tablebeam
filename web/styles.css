@@ -209,6 +209,7 @@ fieldset label:has(:focus-visible) { outline: 2px solid #2b447f; outline-offset:
   .cases p + button { margin-left: -8px; }
   dialog form { padding: 20px 18px; }
 }
+@media (max-width: 370px) { .bar, .bar nav { gap: 10px; } .bar nav { font-size: 13px; } .mark { font-size: 17px; } }
 @media (max-height: 760px) and (min-width: 761px) { .desk { padding-block: 14px 16px; } .numeral { font-size: min(118px, calc(48vw / (var(--digits, 6) * 0.52))); } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 @media (forced-colors: active) { .row > .sun, .row > .warm { outline: 2px solid Highlight; outline-offset: -3px; } }
