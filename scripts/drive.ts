@@ -45,7 +45,18 @@ async function drive(name: string, browser: typeof chromium, size: keyof typeof 
   await check("first", () => page.goto(url), /13 cells.*3,371\.89/s);
   await check("other number", () => press("#other"), /Back to 57,240/);
   await check("all rows", async () => { await press("#other"); await press("#fold"); }, null);
+  await page.evaluate(() => {
+    const grid = document.getElementById("grid")!, seen = { left: 0, took: 0 };
+    Object.assign(window, { seen });
+    new MutationObserver(() => {
+      if (grid.classList.contains("arriving")) seen.left ||= performance.now();
+      else if (seen.left && !seen.took) seen.took = performance.now() - seen.left;
+    }).observe(grid, { attributeFilter: ["class"] });
+  });
   await check("speed", () => press("[data-case=speed]"), /alphabetical.*4,510/s);
+  // The light needs 260 ms to reach the cells. Less means that something cut it short.
+  const took = await page.evaluate(() => (window as unknown as { seen: { took: number } }).seen.took);
+  if (!reduced && took < 240) wrong.push(`${name}, speed: the light took ${Math.round(took)} ms to arrive, so it was cut short`);
   await check("total row", () => press("[data-case=shooting]"), /total row counted.*33/s);
   await check("cannot tell", () => press("[data-case=kickboxing]"), /can.t tell/i);
   await check("behind it", async () => { await press("#more"); await page.waitForSelector("#detail[open]"); }, null);
