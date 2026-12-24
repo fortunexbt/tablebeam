@@ -127,6 +127,7 @@ function shine(next: Light, travel: boolean, only = false) {
   const root = $("grid");
   root.classList.toggle("arriving", travel);
   root.classList.remove("landed");
+  if (travel) { const [shown] = next.warm.length ? next.warm : next.sun; if (shown) grid.reveal(shown[1]); }
   grid.light(lit, order, start);
   if (travel) beam.travel(still.matches, () => { root.classList.add("landed"); root.classList.remove("arriving"); setTimeout(() => root.classList.remove("landed"), 260); });
   else if (!only) beam.travel(true, () => {});

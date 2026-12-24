@@ -16,7 +16,7 @@ export interface Run { left: number; top: number; width: number; height: number;
 
 /** Column widths as CSS grid tracks. Pure, so the build can lay out the first screen the same way. */
 export function tracks(info: TableInfo): { template: string; least: number } {
-  const sizes = info.columns.map((column) => Math.round(Math.min(Math.max(column.width * (column.type === "number" ? 10.4 : 8.6), Math.min(column.name.length, 22) * 9.4 + 6, 44), 250) + 30));
+  const sizes = info.columns.map((column) => Math.round(Math.min(Math.max(column.width * (column.type === "number" ? 10.4 : 8.6), Math.min(column.name.length, 22) * 10.4 + 6, 44), 250) + 30));
   const first = Math.max(String(info.rows).length * 9 + 26, 48);
   return { template: `${first}px ${sizes.map((size, i) => `minmax(${size}px, ${info.columns[i].type === "number" ? size : Math.round(size * 1.5)}fr)`).join(" ")}`, least: first + sizes.reduce((a, b) => a + b, 0) };
 }
@@ -96,6 +96,13 @@ export class Grid {
     if (start !== undefined) this.scroller.scrollTop = start * this.size.row;
     this.render();
     this.drawMap();
+  }
+
+  /** Scrolls sideways just far enough to show a column. */
+  reveal(col: number) {
+    const edge = this.edges[col + 1], pinned = this.edges[0].width, { scrollLeft } = this.scroller;
+    if (edge.left + edge.width > scrollLeft + this.size.width) this.scroller.scrollLeft = edge.left + edge.width - this.size.width;
+    else if (edge.left - pinned < scrollLeft) this.scroller.scrollLeft = edge.left - pinned;
   }
 
   scrollTo(position: number, smooth: boolean) {
@@ -194,12 +201,13 @@ export class Grid {
 
   /** The whole table in one strip, with a mark wherever there is light. */
   private drawMap() {
-    const { map, info, marks } = this, ratio = Math.min(devicePixelRatio, 2), height = map.clientHeight, width = map.clientWidth;
-    if (!info || !height) return;
+    const { map, info, marks } = this, ratio = Math.min(devicePixelRatio, 2), height = this.size.height - this.size.head, width = 8;
+    if (!info || height <= 0) return;
     map.width = width * ratio; map.height = height * ratio;
     const pen = map.getContext("2d")!, cols = info.columns.length, count = this.rows;
     // Nothing to find when every row is already in view.
-    if (!marks || count * this.size.row + this.size.head <= this.size.height) return;
+    map.hidden = count * this.size.row + this.size.head <= this.size.height;
+    if (!marks || map.hidden) return;
     const found = new Uint8Array(map.height);
     for (let at = 0; at < count; at++) {
       const row = this.order ? this.order[at] : at;

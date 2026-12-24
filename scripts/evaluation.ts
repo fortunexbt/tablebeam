@@ -26,7 +26,7 @@ interface Score { top1: Share; top3: Share; answered: Share; rightWhenAnswered: 
 type Backwards = { wtq: Record<"none" | "verbatim" | "documented", Score & { distinctTop1: Share; tables: number }> };
 
 const of = ({ hits, n }: Share) => `<b>${percent(hits, n)}</b> (${whole(hits)} of ${whole(n)})`;
-const strip = (share: Share, what: string) => `<div class="strip">${cells([{ kind: "sun", count: share.hits }, { kind: "dim", count: share.n - share.hits }], `${what}: ${share.hits} of ${share.n}`)}<p>${what}: ${of(share)}</p></div>`;
+const strip = (share: Share, what: string) => `<div class="strip">${cells([{ kind: "sun", count: share.hits }, { kind: "dim", count: share.n - share.hits }], `${what}: ${share.hits} of ${share.n}`, Math.ceil(share.n / 2))}<p>${what}: ${of(share)}</p></div>`;
 
 /** Every figure here is from the half of the tables the search was not tuned on. */
 function backwards(): string {

@@ -83,7 +83,7 @@ textarea::placeholder, input::placeholder { color: var(--soft); opacity: 0.8; }
 .waiting .finding, .waiting .odds, .waiting .other, .waiting .offers { opacity: 0.45; transition: opacity 120ms 160ms; }
 
 .sheet { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); min-height: 0; }
-.tools { display: flex; align-items: baseline; justify-content: flex-end; gap: 26px; padding: 0 var(--side) 8px; color: var(--soft); font-size: 16px; }
+.tools { display: flex; align-items: baseline; justify-content: flex-end; gap: 26px; padding: 0 var(--side) 8px; color: var(--page); font-size: 16px; }
 .tools p { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tools button { text-decoration: underline 1px rgb(169 185 228 / 0.5); text-underline-offset: 0.22em; white-space: nowrap; }
 .tools button:hover { color: var(--page); }
@@ -192,7 +192,10 @@ fieldset label:has(:focus-visible) { outline: 2px solid #2b447f; outline-offset:
   .finding { font-size: 16.5px; line-height: 1.32; }
   .odds { font-size: 15px; color: var(--page); }
   .tools { justify-content: flex-start; color: var(--page); }
-  .tools p { flex: 1; }
+  .tools { flex-wrap: wrap; row-gap: 0; }
+  .tools p { flex: 1 0 100%; font-size: 14px; }
+  #who, #paste { font-size: 15px; }
+  #who { margin-right: 10px; }
   .other strong { font-size: 40px; }
   .claims { font-size: 20px; }
   .tools { gap: 18px; padding-bottom: 0; font-size: 15px; }
